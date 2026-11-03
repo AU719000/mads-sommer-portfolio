@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="t d">
+<title id="t">Soft wearable tactile prototype illustration</title><desc id="d">An abstract textile armband with touch pads and a haptic signal on a purple background.</desc>
+<defs>
+ <pattern id="p" width="39" height="39" patternUnits="userSpaceOnUse"><path d="M39 0H0V39" fill="none" stroke="#978ccb" stroke-width="1" opacity=".28"/></pattern>
+ <filter id="shadow" x="-20%" y="-30%" width="145%" height="170%"><feDropShadow dx="22" dy="28" stdDeviation="16" flood-color="#4b4175" flood-opacity=".33"/></filter>
+ <pattern id="fabric" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0H14M0 7H14" stroke="#faf5e7" stroke-width=".7" opacity=".15"/></pattern>
+</defs>
+<rect width="1200" height="850" fill="#d5c9f4"/><rect width="1200" height="850" fill="url(#p)"/>
+<circle cx="986" cy="134" r="104" fill="#ff7257"/><circle cx="986" cy="134" r="68" fill="none" stroke="#161b24" stroke-width="3" stroke-dasharray="6 12"/>
+<text x="79" y="112" font-family="Arial,sans-serif" font-weight="800" font-size="37" letter-spacing="-2" fill="#172039">TANGIBLE</text>
+<text x="81" y="145" font-family="monospace" font-size="19" letter-spacing="1" fill="#172039">INTERACTION STUDIES / 01</text>
+<g transform="translate(576 465) rotate(-19)" filter="url(#shadow)">
+ <rect x="-488" y="-173" width="976" height="346" rx="84" fill="#171c32"/>
+ <rect x="-470" y="-160" width="940" height="320" rx="70" fill="url(#fabric)"/>
+ <rect x="-451" y="-142" width="902" height="284" rx="55" fill="none" stroke="#edc39c" stroke-dasharray="7 11" stroke-width="4"/>
+ <rect x="-430" y="-98" width="860" height="196" rx="29" fill="#34364c" stroke="#716477" stroke-width="4"/>
+ <rect x="-428" y="-98" width="860" height="196" rx="29" fill="url(#fabric)"/>
+ <rect x="-280" y="-124" width="558" height="248" rx="29" fill="#f6efe4" stroke="#151a26" stroke-width="12"/>
+ <path d="M-244 74H244" stroke="#d4c8b8" stroke-width="2"/>
+ <g transform="translate(-155 0)"><rect x="-64" y="-60" width="128" height="120" rx="23" fill="#d4c8ff" stroke="#171c32" stroke-width="6"/><path d="M-27 12C-17-12 12-15 27-6M-34-17C-15-45 21-43 36-25" stroke="#171c32" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="0" cy="30" r="9" fill="#171c32"/></g>
+ <g transform="translate(0 0)"><rect x="-64" y="-60" width="128" height="120" rx="23" fill="#dbff5f" stroke="#171c32" stroke-width="6"/><path d="M-29 0H29M0-29V29" stroke="#171c32" stroke-width="10" stroke-linecap="round"/></g>
+ <g transform="translate(155 0)"><rect x="-64" y="-60" width="128" height="120" rx="23" fill="#ff7658" stroke="#171c32" stroke-width="6"/><path d="M-25 17C-25-11 25-11 25 17M-25-11C-25-39 25-39 25-11" stroke="#171c32" stroke-width="7" fill="none"/><circle cx="0" cy="26" r="8" fill="#171c32"/></g>
+ <g fill="#c9b6aa"><circle cx="-350" cy="0" r="10"/><circle cx="350" cy="0" r="10"/><circle cx="390" cy="0" r="10"/></g>
+</g>
+<g fill="none" stroke="#171c32" stroke-linecap="round"><path d="M915 492C1034 457 1049 413 1038 365" stroke-width="4" stroke-dasharray="8 10"/><path d="M1023 384L1038 362L1054 384" stroke-width="4"/><path d="M288 698C200 713 173 679 175 620" stroke-width="4" stroke-dasharray="8 10"/></g>
+<rect x="915" y="523" width="215" height="103" rx="4" fill="#d8fb66" stroke="#172039" stroke-width="3" transform="rotate(6 915 523)"/>
+<text x="933" y="565" font-family="monospace" font-size="18" fill="#151b2a" transform="rotate(6 933 565)">TOUCH INPUT</text><text x="933" y="591" font-family="monospace" font-size="18" font-weight="bold" fill="#151b2a" transform="rotate(6 933 591)">→ HAPTIC OUTPUT</text>
+<path d="M111 672L153 680L128 718" fill="none" stroke="#171c32" stroke-width="6" stroke-linecap="round"/>
+<text x="82" y="789" font-family="Arial,sans-serif" font-size="100" font-weight="800" letter-spacing="-7" fill="#171c32">FEEL THE</text><text x="661" y="789" font-family="Arial,sans-serif" font-size="100" font-weight="800" letter-spacing="-7" fill="#4a57de">SIGNAL.</text>
+</svg>

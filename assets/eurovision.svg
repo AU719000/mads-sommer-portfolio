@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="t d">
+<title id="t">Eurovision geographical data visualization illustration</title><desc id="d">A graphic network of connected points representing an interactive voting relationship visualization.</desc>
+<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#7880a9" stroke-opacity=".18" stroke-width="1"/></pattern><radialGradient id="glow"><stop stop-color="#4753b0" stop-opacity=".45"/><stop offset="1" stop-color="#151c32" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="850" fill="#151c32"/><rect width="1200" height="850" fill="url(#grid)"/><circle cx="635" cy="425" r="440" fill="url(#glow)"/>
+<text x="75" y="112" font-family="Arial,sans-serif" font-size="38" font-weight="800" fill="#f6f2e9" letter-spacing="-2">EUROVISION</text><text x="77" y="147" font-family="monospace" font-size="19" fill="#a8b2e8">VOTING / GEOGRAPHY / CONNECTIONS</text>
+<g fill="none" stroke-width="4" stroke-linecap="round" opacity=".9">
+ <path d="M175 447Q441 104 774 242" stroke="#f6b5e1"/>
+ <path d="M175 447Q470 531 918 380" stroke="#90e7ff"/>
+ <path d="M333 287Q570 151 920 549" stroke="#e7ff78"/>
+ <path d="M333 287Q544 650 731 659" stroke="#8b9aff"/>
+ <path d="M774 242Q541 280 492 590" stroke="#ff7b63"/>
+ <path d="M492 590Q735 393 918 380" stroke="#c2a6ff"/>
+ <path d="M333 287Q484 299 623 403" stroke="#89f5cc"/>
+ <path d="M175 447Q342 647 731 659" stroke="#ff7b63"/>
+ <path d="M623 403Q795 466 920 549" stroke="#f6b5e1"/>
+ <path d="M623 403Q756 294 774 242" stroke="#e7ff78"/>
+ <path d="M492 590Q583 490 623 403" stroke="#8b9aff"/>
+ <path d="M774 242Q972 239 1052 326" stroke="#90e7ff"/>
+ <path d="M731 659Q927 704 1052 326" stroke="#d7ff73"/>
+</g>
+<g stroke="#f6f2e9" stroke-width="4" fill="#151c32">
+ <circle cx="175" cy="447" r="17"/><circle cx="333" cy="287" r="17"/><circle cx="774" cy="242" r="17"/><circle cx="918" cy="380" r="17"/><circle cx="920" cy="549" r="17"/><circle cx="731" cy="659" r="17"/><circle cx="492" cy="590" r="17"/><circle cx="623" cy="403" r="17"/><circle cx="1052" cy="326" r="17"/>
+</g>
+<g fill="#e7ff78"><circle cx="175" cy="447" r="8"/><circle cx="774" cy="242" r="8"/><circle cx="920" cy="549" r="8"/></g>
+<g fill="#ff7b63"><circle cx="333" cy="287" r="8"/><circle cx="623" cy="403" r="8"/><circle cx="731" cy="659" r="8"/></g>
+<g fill="#90e7ff"><circle cx="918" cy="380" r="8"/><circle cx="492" cy="590" r="8"/><circle cx="1052" cy="326" r="8"/></g>
+<g font-family="monospace" font-size="17" fill="#f1ecdf">
+ <text x="124" y="412">POINT A</text><text x="290" y="246">POINT B</text><text x="789" y="217">POINT C</text><text x="933" y="362">POINT D</text><text x="945" y="585">POINT E</text><text x="738" y="695">POINT F</text><text x="413" y="624">POINT G</text><text x="609" y="365">POINT H</text>
+</g>
+<g transform="translate(69 690)"><rect width="290" height="92" fill="#d7ff66" transform="rotate(-5 145 46)"/><text x="20" y="33" font-size="16" font-family="monospace" font-weight="bold" fill="#1e2539" transform="rotate(-5 20 33)">FIND THE PATTERNS.</text><text x="20" y="60" font-size="15" font-family="monospace" fill="#1e2539" transform="rotate(-5 20 60)">FOLLOW THE VOTES ↗</text></g>
+<rect x="966" y="681" width="160" height="99" fill="#252d49" stroke="#8c96bc"/><text x="986" y="713" fill="#b2bce7" font-family="monospace" font-size="12">EXPLORE BY</text><text x="986" y="741" fill="#f6f2e9" font-family="monospace" font-size="15">YEAR / TYPE</text><text x="986" y="760" fill="#f6f2e9" font-family="monospace" font-size="15">COUNTRY</text>
+</svg>

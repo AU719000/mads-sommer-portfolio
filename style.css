@@ -87,12 +87,13 @@ button { font: inherit; color: inherit; }
   line-height: 1.5;
 }
 .intro-photo {
+  --photo-tilt: 5deg;
   position: relative;
   margin: 0 5px 0 0;
   padding: clamp(5px, .75vw, 10px);
   background: var(--card);
   box-shadow: 2px 4px 12px rgb(28 29 25 / 16%);
-  transform: rotate(5deg);
+  transform: rotate(var(--photo-tilt));
   transition: transform .2s ease;
 }
 .intro-photo:hover { transform: rotate(1deg); }
@@ -183,11 +184,28 @@ button { font: inherit; color: inherit; }
 }
 .about-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(120px, 22vw, 220px);
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 35%, 390px);
   align-items: start;
   gap: clamp(20px, 5vw, 64px);
 }
-.about-header:has(.intro-photo[hidden]) { grid-template-columns: 1fr; }
+.about-header:has(.about-photos[hidden]) { grid-template-columns: 1fr; }
+.about-photos:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 2vw, 22px);
+  padding: 8px;
+}
+.about-photos .intro-photo {
+  --photo-tilt: -4deg;
+  margin: 0;
+  padding-bottom: clamp(12px, 2vw, 20px);
+}
+.about-photos .intro-photo:nth-child(even) {
+  --photo-tilt: 5deg;
+  margin-top: 16px;
+}
+.about-photos .intro-photo:only-child { grid-column: 2; }
 .about-lead { max-width: 36rem; margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.35rem); line-height: 1.55; }
 .about-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .about-details p { max-width: 34rem; line-height: 1.6; }
@@ -328,7 +346,8 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 520px) {
   .about-header, .about-details { grid-template-columns: 1fr; }
-  .about-header .intro-photo { width: min(45%, 160px); margin-left: 6px; }
+  .about-photos { width: min(100%, 340px); }
+  .about-photos .intro-photo:only-child { grid-column: 1; }
   .about-details { gap: 0; }
   .project-grid { grid-template-columns: 1fr; gap: 18px; }
   .project { padding: 12px; }
@@ -339,7 +358,7 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-photo { transition: none; }
-  .intro-photo:hover { transform: rotate(5deg); }
+  .intro-photo:hover { transform: rotate(var(--photo-tilt)); }
   .project { transition: none; }
   .project:hover, .project:focus-within { transform: none; }
 }

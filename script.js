@@ -12,9 +12,12 @@ const site = {
   photo: 'assets/mads-tivoli.jpg', // Brug '' for at skjule fotoet.
   photoAlt: 'Mads in sunglasses and a pink shirt blowing soap bubbles at Tivoli',
   // ABOUT ME — bio, arbejdsform, frivilligt engagement og kontakt.
-  // Siden genbruger fotoet ovenfor. Tomme kontaktfelter viser pladsholdere.
+  // About Me viser forsidefotoet og dette ekstra foto. Brug '' for at skjule det ekstra.
+  aboutPhoto: 'assets/mads-doorway.jpg',
+  aboutPhotoAlt: 'Mads in a pink striped shirt standing in a doorway',
+  // Tomme kontaktfelter viser pladsholdere.
   about: 'I’m Mads, an IT Product Development student at Aarhus University. I like taking an idea from a rough sketch to something people can hold, try, and respond to.',
-  aboutMaking: 'For my bachelor project, TeamaGotchi, I designed and built handheld devices that help study groups check in before working together. I made the casings, assembled the electronics, and helped shape how people use the devices. I enjoy working across physical prototypes, interfaces, and design research.',
+  aboutMaking: 'For my bachelor project, TeamaGotchi, I designed and built handheld devices that help study groups check in before working together. I made the casings, assembled the electronics, and helped shape how people use the devices. Across my group projects, my role often centers on building the prototype so we have something concrete to try together.',
   aboutCommunity: 'I’m involved in student life through IT tutoring, IT-camp for piger, SOFA, and Kapsejlads planning. I received the Årets Ildsjæl award at Frivillig Galla 2026 for my voluntary work.',
   email: 'madssomski@gmail.com',
   phone: '+4520164271', // Skriv fx et nummer inkl. landekode.
@@ -44,31 +47,37 @@ const volunteerRoles = [
   {
     title: 'IT-camp for piger',
     category: '2026',
-    summary: 'IT camp for girls',
-    intro: 'I volunteered at IT-camp for piger in 2026.',
-    gallery: [{ src: 'assets/itcamp.png', alt: 'IT camp team at Aarhus University. Mads is in the back row, just left of center.', caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },{ src: 'assets/itcamp2.png', alt: 'Four IT camp volunteers around a table. Mads is second from the left.', caption: 'The IT camp team', arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } }],
+    summary: 'Branding, print and merchandise',
+    intro: 'I was responsible for the visual identity for IT-camp for piger in 2026. I designed the posters and brochure, then carried the same look through to T-shirts, tote bags, keyrings and stickers.',
+    gallery: [
+      { src: 'assets/web/itcamp.webp', alt: 'IT camp team at Aarhus University. Mads is in the back row, just left of center.', caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },
+      { src: 'assets/web/itcamp2.webp', alt: 'Four IT camp volunteers around a table. Mads is second from the left.', caption: 'The IT camp team', arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } },
+      { src: 'assets/web/itcamp-poster.webp', alt: 'Olive and pink IT-Camp poster with retro computer illustrations', caption: 'The poster I designed for the 2026 camp.' },
+      { src: 'assets/web/itcamp-keyrings.webp', alt: 'Pink carabiner with colorful acrylic IT-Camp charms', caption: 'Keyrings from the camp merchandise.' },
+      { src: 'assets/web/itcamp-stickers.webp', alt: 'Printed IT-Camp stickers with retro computer motifs', caption: 'Printed stickers using the camp’s visual identity.' },
+    ],
   },
   {
     title: 'IT-Tutor',
     category: '2024–present',
     summary: 'Student tutoring',
     intro: 'I have volunteered as an IT-Tutor since 2024.',
-    gallery: [{ src: 'assets/tutor.png', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
+    gallery: [{ src: 'assets/web/tutor.webp', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
 
   },
   {
     title: 'SOFA',
     category: '2025–present',
-    summary: 'Social events for IT Product Development',
-    intro: 'I have been part of SOFA, the social events association for IT Product Development, since 2025.',
-    gallery: [{ src: 'assets/sofa.png', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
+    summary: 'Website and information screen',
+    intro: 'I look after the website for SOFA, the social events association for IT Product Development. I keep the site up to date and build pages for the programme’s information screen.',
+    gallery: [{ src: 'assets/web/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
   },
   {
     title: 'KapselKOOR',
     category: '2026–2027',
-    summary: 'Kapsejlads planning',
-    intro: 'I am part of the team planning Kapsejlads for 2026–2027.',
-    gallery: [{ src: 'assets/kapsel.png', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
+    summary: 'PR for Kapsejlads',
+    intro: 'I’m on the KapselKOOR PR team for 2026–2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.',
+    gallery: [{ src: 'assets/web/kapsel.webp', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
   },
 ];
 
@@ -104,16 +113,16 @@ const currentProjects = [
     imageAlt: "YourTurn wristbands worn during a group conversation",
     category: 'Physical computing / Interaction design',
     title: "Soft Wearables: YourTurn",
-    image: 'assets/wearable.png',
+    image: 'assets/web/wearable.webp',
     imageCaption: 'Trying the YourTurn wristbands in a group conversation.',
     gallery: [
       { src: 'assets/yourturn-pointer.jpg', alt: "A wearer adjusting the leather pointer on a wristband", caption: "The movable pointer snaps into different positions to select a signal." },
       { src: 'assets/yourturn-leather.jpg', alt: "Cut leather pieces and wristband shells on a work surface", caption: "We tried different ways to cut, layer and fasten the leather." },
-      { src: 'assets/yourturn-electronics.jpg', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
+      { src: 'assets/web/yourturn-electronics.webp', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
     ],
     intro: "YourTurn is a set of three wirelessly connected leather wristbands. Wearers can ask for a turn, signal agreement or disagreement, or request a break. The wristbands pass these signals through vibration.",
     challenge: "In a group conversation, asking to speak or reacting can interrupt the person talking. We wanted to see whether a tactile interface could make those intentions easier to share without drawing attention to a screen.",
-    process: "We tried early interactions on our own bodies, explored how to cut and layer leather, and built three working wristbands with ESP32 boards. A movable leather pointer snaps into different positions, while buttons beneath the leather register agreement and disagreement. We tried the bands in two of our own meetings and ran a guided session with one external participant.",
+    process: "We tried early interactions on our own bodies and explored how to cut and layer leather. I helped turn those material tests into three working wristbands with ESP32 boards. A movable leather pointer snaps into different positions, while buttons beneath the leather register agreement and disagreement. We tried the bands in two of our own meetings and ran a guided session with one external participant.",
     outcome: "People could feel the vibrations, but several patterns were difficult to tell apart while talking. Our familiarity with the devices had made them seem more intuitive than they were. The tests also showed that layering the leather around the electronics made some parts of the bands stiffer than we expected.",
     note: "University group project with Mikkel Lassen and Anton Emil Juhl.",
   },
@@ -123,7 +132,7 @@ const currentProjects = [
     imageAlt: 'Illustrated network of Eurovision voting relationships',
     category: 'Data visualization / Interactive web',
     title: 'Eurovision Geography',
-    image: 'assets/eurovision.png',
+    image: 'assets/web/eurovision.webp',
     imageCaption: 'The interactive map shows how Eurovision voting varies across countries.',
     intro: 'Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.',
     challenge: 'Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?',
@@ -155,7 +164,7 @@ const previousProjects = [
     cardCategory: 'Bachelor project',
     summary: 'A handheld check-in system that helps university study groups talk about workload and how they are working together.',
     title: 'TeamaGotchi',
-    image: 'assets/bachelor.png',
+    image: 'assets/web/bachelor.webp',
     imageCaption: 'One of the handheld TeamaGotchi check-in devices.',
     imageAlt: 'TeamaGotchi bachelor project preview',
     gallery: [
@@ -187,7 +196,7 @@ const previousProjects = [
     category: 'Shape-Changing Objects and Spaces',
     summary: "A bathroom mirror that changes shape to hint that a roommate is waiting outside.",
     title: 'Shape-Changing Mirror',
-    image: 'assets/mirror.png',
+    image: 'assets/web/mirror.webp',
     imageCaption: 'The mirror distorts the reflection as its surface changes shape.',
     gallery: [
       { src: 'assets/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
@@ -196,7 +205,7 @@ const previousProjects = [
     imageAlt: "Prototype of the shape-changing bathroom mirror",
     intro: "This mirror uses movement and reflected light to communicate that someone is waiting outside a shared bathroom. Small ripples suggest someone is nearby, while stronger movements signal more urgency.",
     challenge: "Knocking on a bathroom door can feel intrusive, but it can also be awkward to wait without knowing when the room will be free. We wanted to make someone’s presence noticeable while respecting the privacy of the person inside.",
-    process: "We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. We built a flexible reflective surface with four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.",
+    process: "We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. I helped build the working mirror, which uses a flexible reflective surface, four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.",
     outcome: "In our prototype explorations, small rhythmic movements were often enough to make someone’s presence felt. Stronger deformations could feel more unsettling. The mirror received Prototype of the Year at the 2026 SOFA Awards at Aarhus University.",
     note: "University group project with Anton Emil Juhl and Lea Marie R. Nielsen.",
   },
@@ -204,7 +213,7 @@ const previousProjects = [
     category: 'Multimodal Interaction',
     summary: "A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.",
     title: "BrickBattle: A Multimodal Icebreaker for LEGO",
-    image: 'assets/lego.png',
+    image: 'assets/web/lego.webp',
     imageCaption: 'The BrickBattle prototype in its simulated hybrid test setup.',
     gallery: [
       { src: 'assets/brickbattle-hardware.jpg', alt: "Two brick-framed LED grids and two feedback towers connected to prototype electronics", caption: "The physical kits for the two players." },
@@ -221,11 +230,11 @@ const previousProjects = [
     category: 'Design som Produkter, Services, Systemer og Oplevelser',
     summary: "A series of hair dryer redesigns exploring different design movements and a repairable alternative.",
     title: 'Designing a Hair Dryer for Different Time Periods',
-    image: 'assets/designas.png',
+    image: 'assets/web/designas.webp',
     imageCaption: 'The Ulm School study shows variations on the same hair dryer concept.',
     gallery: [
       { src: 'assets/dryer-bauhaus.jpg', alt: "Bauhaus-inspired hair dryer concept with geometric forms", caption: "Bauhaus study: reducing the dryer to simple geometric forms." },
-      { src: 'assets/dryer-post.png', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
+      { src: 'assets/web/dryer-post.webp', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
       { src: 'assets/dryer-eco-design.jpg', alt: "Eco-design proposal with a modular hair dryer and repair notes", caption: "Eco-design study: a dryer designed for repair and disassembly." },
     ],
     imageAlt: "Hair dryer concepts from the design course",
@@ -241,7 +250,7 @@ const previousProjects = [
     category: "Eksperimentel Systemudvikling",
     summary: "A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.",
     title: 'Designing an App for Vinstuen, Aarhus',
-    image: 'assets/vinstuen.png',
+    image: 'assets/web/vinstuen.webp',
     imageCaption: 'A selection of screens from the Vinstuen app design.',
     imageAlt: "A group of mobile screens from the Vinstuen app design",
     gallery: [
@@ -259,7 +268,7 @@ const previousProjects = [
     category: 'Physical Computing',
     summary: "A physical code-breaking game where solving a four-color sequence unlocks a vault.",
     title: "ColorVault: Designing and Building a Toy",
-    image: 'assets/codebreaker.png',
+    image: 'assets/web/codebreaker.webp',
     imageCaption: "The ColorVault prototype with its display, vault door and colored blocks.",
     imageAlt: "Two views of the completed ColorVault toy",
     gallery: [
@@ -269,7 +278,7 @@ const previousProjects = [
     ],
     intro: "ColorVault is a puzzle toy for ages ten and up, inspired by Mastermind. Players place four colored blocks to guess a hidden sequence. The display reports how many colors are correct and how many are in the right positions. Solving the code unlocks the vault.",
     challenge: "We wanted a physical toy that rewards reasoning and pattern recognition. Players needed enough feedback to make their next guess while still having a puzzle to solve.",
-    process: "We designed the vault enclosure and block holder, then integrated four color sensors, a display and a motorized lock. Two microcontrollers split the work of reading the blocks and controlling the game.",
+    process: "I helped build the physical vault and turn the game rules into a working prototype with four color sensors, a display and a motorized lock. Two microcontrollers split the work of reading the blocks and controlling the game.",
     outcome: "We built a working prototype that turns a correct guess into a physical reward: the vault opens. The project ended before testing with children, so the clarity of the interface and the reliability of the color readings were still open questions.",
     note: "Physical Computing group project, 2024. Developed with Anton Juhl.",
   },
@@ -277,7 +286,7 @@ const previousProjects = [
     category: 'IT Produktdesignprojekt',
     summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
     title: 'GlazeMate - a Glazing Organizing System',
-    image: 'assets/glaze.png',
+    image: 'assets/web/glaze.webp',
     imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
     imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
     gallery: [
@@ -287,7 +296,7 @@ const previousProjects = [
     ],
     intro: "GlazeMate helps people find and return glaze buckets at a shared ceramics workshop. Pick a glaze on the website and its shelf position lights up. When you return it, green or red feedback tells you if it is in the right spot.",
     challenge: "Students at Uldum Højskole spent time searching shelves for particular glazes, while teachers had to keep the shared storage organized. We wanted to make the right bucket and its place on the shelf easier to find.",
-    process: "We observed a ceramics class and interviewed students and the teacher. We built a shelf prototype with tagged buckets, RFID readers, ESP32 controllers and LEDs, plus a website for selecting glazes.",
+    process: "We observed a ceramics class and interviewed students and the teacher. I helped build the working shelf prototype, which combines tagged buckets, RFID readers, ESP32 controllers and LEDs with a website for selecting glazes.",
     outcome: "Two former ceramics students tried the prototype and found it fairly easy to use. They said they would have liked to have it in class. The next steps were to improve the website and find a cheaper hardware setup for a full workshop.",
     note: "IT Product Design group project. Developed with Anton Juhl, Emma Jespersen and Lea Nielsen.",
   },
@@ -295,7 +304,7 @@ const previousProjects = [
     category: 'Grundlæggende IT-produktdesign',
     summary: "A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.",
     title: 'Study Lamp for LynFabrikken',
-    image: 'assets/lampe.png',
+    image: 'assets/web/lampe.webp',
     imageCaption: 'The study lamp prototype at LynFabrikken.',
     imageAlt: "The suspended planter-shaped lamp with greenery and spotlights",
     gallery: [
@@ -303,7 +312,7 @@ const previousProjects = [
     ],
     intro: "We designed a study lamp for LynFabrikken, a café and study spot. The prototype brings the feel of its planted rooftop terrace indoors with three spotlights, greenery and a leaf-shaped pull control.",
     challenge: "We wanted to add light for studying while keeping the relaxed atmosphere people liked about the café. The control also needed to make it clear that the leaf could be pulled.",
-    process: "We observed the space and interviewed two visitors. After grouping our observations and sketching alternatives, we built a planter-shaped lamp. A sliding potentiometer sits inside the foam leaf, and a downward-pointing wooden arrow shows how to move it.",
+    process: "We observed the space and interviewed two visitors. After grouping our observations and sketching alternatives, I helped build the planter-shaped lamp. A sliding potentiometer sits inside the foam leaf, and a downward-pointing wooden arrow shows how to move it.",
     outcome: "We built the lamp with three adjustable spots and a string of lights for softer background lighting. One spotlight was unreliable, and the dimmer responded with a delay. A further iteration would make the brightness respond immediately and make the pull control clearer.",
     note: "IT Product Design group project. Developed with Anton Juhl, Lea Nilsen and Victoria Divya Pilegaard Thomsen.",
   },
@@ -338,14 +347,21 @@ if (page === 'about') {
   document.getElementById('about-text').textContent = site.about;
   document.getElementById('about-making').textContent = site.aboutMaking;
   document.getElementById('about-community').textContent = site.aboutCommunity;
-  if (site.photo) {
-    const figure = document.getElementById('about-photo');
+  const aboutPhotos = document.getElementById('about-photos');
+  for (const { src, alt } of [
+    { src: site.photo, alt: site.photoAlt },
+    { src: site.aboutPhoto, alt: site.aboutPhotoAlt },
+  ]) {
+    if (!src) continue;
+    const figure = document.createElement('figure');
+    figure.className = 'intro-photo';
     const photo = document.createElement('img');
-    photo.src = site.photo;
-    photo.alt = site.photoAlt;
+    photo.src = src;
+    photo.alt = alt;
     figure.append(photo);
-    figure.hidden = false;
+    aboutPhotos.append(figure);
   }
+  aboutPhotos.hidden = !aboutPhotos.childElementCount;
 
   const contacts = document.getElementById('contact-links');
   const contactLinks = [
@@ -431,10 +447,12 @@ function annotatePhoto(image, arrow, fit) {
   wrapper.append(image, overlay);
 }
 
-function renderProjects(projects, grid) {
-  for (const project of projects) {
+function renderProjects(projects, grid, eagerCount = 0) {
+  for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector('img');
+    image.loading = index < eagerCount ? 'eager' : 'lazy';
+    image.decoding = 'async';
     setProjectImage(image, project);
     const coverArrow = !project.image && project.gallery?.[0]?.arrow;
     if (coverArrow) annotatePhoto(image, coverArrow, 'slice');
@@ -529,7 +547,7 @@ function openProject(project, button) {
 }
 
 if (page === 'work') {
-  renderProjects(currentProjects, document.getElementById('current-projects'));
+  renderProjects(currentProjects, document.getElementById('current-projects'), 3);
   renderProjects(previousProjects, document.getElementById('previous-projects'));
 } else if (page === 'volunteer') {
   const awardButton = document.getElementById('award-title');
@@ -539,7 +557,7 @@ if (page === 'work') {
   const awardImage = document.getElementById('award-image');
   awardImage.src = volunteerAward.image;
   awardImage.alt = volunteerAward.imageAlt;
-  renderProjects(volunteerRoles, document.getElementById('volunteer-roles'));
+  renderProjects(volunteerRoles, document.getElementById('volunteer-roles'), 2);
 }
 
 if (dialog) {

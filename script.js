@@ -523,6 +523,7 @@ function openProject(project, button) {
     content.append(note);
   }
 
+  clearPointerTrail();
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -547,4 +548,115 @@ if (dialog) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => opener?.focus());
+}
+
+// Musesporet bliver bredere ved hurtige strøg og forsvinder, når musen står stille.
+const trailMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const trailCanvas = document.createElement('canvas');
+trailCanvas.className = 'pointer-trail';
+trailCanvas.setAttribute('aria-hidden', 'true');
+document.body.prepend(trailCanvas);
+
+const trailContext = trailCanvas.getContext('2d');
+const trailLifetime = 390;
+const trailPoints = [];
+let trailFrame = 0;
+let trailWidth = 0;
+let trailHeight = 0;
+
+function clearPointerTrail() {
+  trailPoints.length = 0;
+  cancelAnimationFrame(trailFrame);
+  trailFrame = 0;
+  trailContext?.clearRect(0, 0, trailWidth, trailHeight);
+}
+
+function resizePointerTrail() {
+  clearPointerTrail();
+  trailWidth = window.innerWidth;
+  trailHeight = window.innerHeight;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  trailCanvas.width = Math.round(trailWidth * scale);
+  trailCanvas.height = Math.round(trailHeight * scale);
+  trailContext.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+// Tegn hele sporet som én afrundet form, så delstrøgene ikke overlapper.
+function fillTrailRibbon(edges, scale, color) {
+  const edgePoint = (point, side) => ({
+    x: point.x + point.nx * point.radius * scale * side,
+    y: point.y + point.ny * point.radius * scale * side,
+  });
+  const outline = [
+    ...edges.map(point => edgePoint(point, 1)),
+    ...[...edges].reverse().map(point => edgePoint(point, -1)),
+  ];
+
+  trailContext.beginPath();
+  const first = outline[0];
+  trailContext.moveTo(first.x, first.y);
+  for (let index = 1; index < outline.length - 1; index++) {
+    const point = outline[index];
+    const next = outline[index + 1];
+    trailContext.quadraticCurveTo(point.x, point.y, (point.x + next.x) / 2, (point.y + next.y) / 2);
+  }
+  trailContext.closePath();
+  trailContext.fillStyle = color;
+  trailContext.fill();
+}
+
+function drawPointerTrail(now) {
+  trailContext.clearRect(0, 0, trailWidth, trailHeight);
+  while (trailPoints.length && now - trailPoints[0].time >= trailLifetime) {
+    trailPoints.shift();
+  }
+
+  if (trailPoints.length > 1) {
+    const edges = trailPoints.map((point, index) => {
+      const before = trailPoints[Math.max(0, index - 1)];
+      const after = trailPoints[Math.min(trailPoints.length - 1, index + 1)];
+      let dx = after.x - before.x;
+      let dy = after.y - before.y;
+      if (!dx && !dy) {
+        dx = point.x - before.x;
+        dy = point.y - before.y;
+      }
+      const length = Math.hypot(dx, dy) || 1;
+      const life = Math.min(1, 1 - (now - point.time) / trailLifetime);
+      const taper = Math.min(1, (index + 0.25) / 4, (trailPoints.length - index) / 2);
+      return { x: point.x, y: point.y, nx: -dy / length, ny: dx / length, radius: point.width * life * taper / 2 };
+    });
+    const opacity = Math.min(1, 1 - (now - trailPoints.at(-1).time) / trailLifetime);
+    fillTrailRibbon(edges, 2.2, `rgb(255 54 155 / ${opacity * 0.10})`);
+    fillTrailRibbon(edges, 1, `rgb(235 34 133 / ${opacity * 0.45})`);
+  }
+
+  trailFrame = trailPoints.length > 1 ? requestAnimationFrame(drawPointerTrail) : 0;
+}
+
+if (trailContext) {
+  resizePointerTrail();
+  window.addEventListener('resize', resizePointerTrail);
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !trailMotion.matches || dialog?.open) {
+      clearPointerTrail();
+      return;
+    }
+
+    const time = performance.now();
+    const previous = trailPoints.at(-1);
+    const distance = previous ? Math.hypot(event.clientX - previous.x, event.clientY - previous.y) : 0;
+    const elapsed = previous ? time - previous.time : 0;
+    if (elapsed > trailLifetime || distance > 220) clearPointerTrail();
+    else if (previous && distance < 3) return;
+
+    const width = Math.min(14, 2 + distance / Math.max(elapsed, 8) * 3);
+    trailPoints.push({ x: event.clientX, y: event.clientY, time, width });
+    if (trailPoints.length > 72) trailPoints.shift();
+    if (!trailFrame && trailPoints.length > 1) trailFrame = requestAnimationFrame(drawPointerTrail);
+  }, { passive: true });
+
+  document.documentElement.addEventListener('pointerleave', clearPointerTrail);
+  window.addEventListener('blur', clearPointerTrail);
+  trailMotion.addEventListener('change', clearPointerTrail);
 }

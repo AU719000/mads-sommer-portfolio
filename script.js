@@ -30,6 +30,7 @@ const volunteerAward = {
   category: 'Frivillig Galla 2026',
   intro: 'I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work. On this page, you can see some of the communities I volunteer with, from student tutoring and IT-camp for piger to SOFA and Kapsejlads planning.',
   image: 'assets/aarets-ildsjael-2026.jpg',
+  imageCaption: 'Frivillig Galla 2026.',
   imageAlt: 'Mads holding a bouquet at Frivillig Galla 2026',
 };
 
@@ -67,7 +68,7 @@ const volunteerRoles = [
     category: '2026–2027',
     summary: 'Kapsejlads planning',
     intro: 'I am part of the team planning Kapsejlads for 2026–2027.',
-    gallery: [{ src: 'assets/kapsel.png', alt: 'Beskrivelse af billedet', caption: 'Valgfri billedtekst' }],
+    gallery: [{ src: 'assets/kapsel.png', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
   },
 ];
 
@@ -80,6 +81,7 @@ const volunteerRoles = [
 // summary       Den korte beskrivelse på kortet.
 // image         Billedsti til både kort og case. Brug '' for at vise pladsholderen.
 // imageAlt      Kort beskrivelse af billedet til skærmlæsere.
+// imageCaption  Tekst under forsidebilledet, når man åbner casen.
 // gallery       Ekstra billeder i casen. Indsæt fx dette lige under imageAlt:
 //               gallery: [
 //                 { src: 'assets/prototype.jpg', alt: 'Prototype set fra siden', caption: 'Første prototype' },
@@ -98,27 +100,22 @@ const volunteerRoles = [
 const currentProjects = [
   {
     cardCategory: 'Creating Wearables',
-    summary: 'Textile prototypes that use touch and vibration to communicate.',
-    imageAlt: 'Illustration of a textile armband with touch controls',
+    summary: "Three connected leather wristbands for taking turns and reacting without interrupting a conversation.",
+    imageAlt: "YourTurn wristbands worn during a group conversation",
     category: 'Physical computing / Interaction design',
-    title: 'Soft Wearables',
+    title: "Soft Wearables: YourTurn",
     image: 'assets/wearable.png',
+    imageCaption: 'Trying the YourTurn wristbands in a group conversation.',
     gallery: [
-  {
-    src: 'assets/bachelor.png',
-    alt: 'Prototypen set fra siden',
-    caption: 'Første fungerende prototype',
-  },
-  {
-    src: 'assets/mirror.png',
-    alt: 'Tre tidlige skitser',
-  },
-],
-    intro: 'Exploring how we can communicate through textiles, subtle gestures and haptic feedback instead of another screen.',
-    challenge: 'How might wearable technology make communication feel more natural and less disruptive? The project explored soft, body-worn interfaces that can receive input and deliver tactile feedback.',
-    process: 'We experimented with conductive textiles, pressure inputs, wearable form factors and vibration. Our prototypes included a belt-and-vest communication concept and experiments with a magnetic, turn-taking armband.',
-    outcome: 'A set of physical prototypes and design iterations that helped us investigate comfort, deliberate interactions, placement and tactile feedback.',
-    note: 'University group project. The image is a concept illustration.',
+      { src: 'assets/yourturn-pointer.jpg', alt: "A wearer adjusting the leather pointer on a wristband", caption: "The movable pointer snaps into different positions to select a signal." },
+      { src: 'assets/yourturn-leather.jpg', alt: "Cut leather pieces and wristband shells on a work surface", caption: "We tried different ways to cut, layer and fasten the leather." },
+      { src: 'assets/yourturn-electronics.jpg', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
+    ],
+    intro: "YourTurn is a set of three wirelessly connected leather wristbands. Wearers can ask for a turn, signal agreement or disagreement, or request a break. The wristbands pass these signals through vibration.",
+    challenge: "In a group conversation, asking to speak or reacting can interrupt the person talking. We wanted to see whether a tactile interface could make those intentions easier to share without drawing attention to a screen.",
+    process: "We tried early interactions on our own bodies, explored how to cut and layer leather, and built three working wristbands with ESP32 boards. A movable leather pointer snaps into different positions, while buttons beneath the leather register agreement and disagreement. We tried the bands in two of our own meetings and ran a guided session with one external participant.",
+    outcome: "People could feel the vibrations, but several patterns were difficult to tell apart while talking. Our familiarity with the devices had made them seem more intuitive than they were. The tests also showed that layering the leather around the electronics made some parts of the bands stiffer than we expected.",
+    note: "University group project with Mikkel Lassen and Anton Emil Juhl.",
   },
   {
     cardCategory: 'Data visualization',
@@ -127,6 +124,7 @@ const currentProjects = [
     category: 'Data visualization / Interactive web',
     title: 'Eurovision Geography',
     image: 'assets/eurovision.png',
+    imageCaption: 'The interactive map shows how Eurovision voting varies across countries.',
     intro: 'Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.',
     challenge: 'Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?',
     process: 'We worked with Eurovision voting data from 1956–2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.',
@@ -141,6 +139,7 @@ const currentProjects = [
     category: 'Sustainable design / Research',
     title: 'Water Awareness in Nye, Aarhus',
     image: 'assets/water.svg',
+    imageCaption: 'Concept illustration of the shared garden in Nye.',
     intro: 'Can a community make everyday water use more understandable without asking residents to constantly look at a dashboard?',
     challenge: 'Nye, near Aarhus, has a dual-water system. Everyday water use can feel invisible — particularly when sustainable infrastructure works quietly in the background.',
     process: 'Our work involved field research, conversations with stakeholders, user journeys, service blueprints and systems mapping. One explored concept was a shared, anonymous flower garden that visually responds to household water use.',
@@ -157,6 +156,7 @@ const previousProjects = [
     summary: 'A handheld check-in system that helps university study groups talk about workload and how they are working together.',
     title: 'TeamaGotchi',
     image: 'assets/bachelor.png',
+    imageCaption: 'One of the handheld TeamaGotchi check-in devices.',
     imageAlt: 'TeamaGotchi bachelor project preview',
     gallery: [
       {
@@ -185,82 +185,127 @@ const previousProjects = [
   },
   {
     category: 'Shape-Changing Objects and Spaces',
-    summary: '',
+    summary: "A bathroom mirror that changes shape to hint that a roommate is waiting outside.",
     title: 'Shape-Changing Mirror',
     image: 'assets/mirror.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: 'The mirror distorts the reflection as its surface changes shape.',
+    gallery: [
+      { src: 'assets/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
+      { src: 'assets/mirror-controls.jpg', alt: "Browser control panel for tuning mirror movement", caption: "We used the control panel to adjust movement and timing during prototyping." },
+    ],
+    imageAlt: "Prototype of the shape-changing bathroom mirror",
+    intro: "This mirror uses movement and reflected light to communicate that someone is waiting outside a shared bathroom. Small ripples suggest someone is nearby, while stronger movements signal more urgency.",
+    challenge: "Knocking on a bathroom door can feel intrusive, but it can also be awkward to wait without knowing when the room will be free. We wanted to make someone’s presence noticeable while respecting the privacy of the person inside.",
+    process: "We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. We built a flexible reflective surface with four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.",
+    outcome: "In our prototype explorations, small rhythmic movements were often enough to make someone’s presence felt. Stronger deformations could feel more unsettling. The mirror received Prototype of the Year at the 2026 SOFA Awards at Aarhus University.",
+    note: "University group project with Anton Emil Juhl and Lea Marie R. Nielsen.",
   },
   {
     category: 'Multimodal Interaction',
-    summary: '',
-    title: 'Multimodal Icebreaker for LEGO',
+    summary: "A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.",
+    title: "BrickBattle: A Multimodal Icebreaker for LEGO",
     image: 'assets/lego.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: 'The BrickBattle prototype in its simulated hybrid test setup.',
+    gallery: [
+      { src: 'assets/brickbattle-hardware.jpg', alt: "Two brick-framed LED grids and two feedback towers connected to prototype electronics", caption: "The physical kits for the two players." },
+      { src: 'assets/brickbattle-interface.jpg', alt: "Browser interface with two game grids", caption: "Players place bricks and choose a cell in the browser." },
+    ],
+    imageAlt: "BrickBattle prototype for hybrid meetings",
+    intro: "BrickBattle is a two-player icebreaker for hybrid meetings at The LEGO Group. Players place digital bricks and take turns guessing each other’s positions. They get feedback through matching LED boards, animated towers and sound.",
+    challenge: "When some people are in a meeting room and others join remotely, the people in the room pick up more social cues. We wanted to give both sides an active role and the same feedback during a short game before the meeting.",
+    process: "I built the browser interface, designed and 3D-printed the physical components, and programmed the Arduino controls for the LED grid and feedback tower. Anton developed the game backend and led the study questionnaires. We compared light, sound and combined feedback with 14 participants in a simulated hybrid setup.",
+    outcome: "Sound was particularly helpful for noticing game events. Combining sound and light gave participants the strongest overall experience in our study. We tested in a simulated setup, so the next step would be to try it in real hybrid meetings.",
+    note: "University group project with Anton Emil Juhl.",
   },
   {
     category: 'Design som Produkter, Services, Systemer og Oplevelser',
-    summary: '',
+    summary: "A series of hair dryer redesigns exploring different design movements and a repairable alternative.",
     title: 'Designing a Hair Dryer for Different Time Periods',
     image: 'assets/designas.png',
+    imageCaption: 'The Ulm School study shows variations on the same hair dryer concept.',
+    gallery: [
+      { src: 'assets/dryer-bauhaus.jpg', alt: "Bauhaus-inspired hair dryer concept with geometric forms", caption: "Bauhaus study: reducing the dryer to simple geometric forms." },
+      { src: 'assets/dryer-post.png', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
+      { src: 'assets/dryer-eco-design.jpg', alt: "Eco-design proposal with a modular hair dryer and repair notes", caption: "Eco-design study: a dryer designed for repair and disassembly." },
+    ],
+    imageAlt: "Hair dryer concepts from the design course",
     link: 'assets/design-as.pdf',
     linkLabel: 'Open project PDF ↗',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    intro: "I used the hair dryer as a starting point for a series of design studies. Each one asked what would change if a different set of values shaped the same familiar appliance.",
+    challenge: "A hair dryer has practical constraints: it needs to sit comfortably in the hand, direct airflow, and handle heat safely. I wanted to explore how different approaches to form, materials and use could change the experience of that everyday object.",
+    process: "I worked through Arts & Crafts, Bauhaus, Streamline, the Ulm School and Postmodernism using mood boards, sketches and concept renderings. I also explored the appliance through service design and analyzed an existing low-cost dryer to see what made it difficult to repair and recycle.",
+    outcome: "The final portfolio shows how different design priorities change the same object. The eco-design proposal makes the trade-offs concrete: screwed construction, a washable filter and replaceable parts make the dryer easier to maintain and take apart.",
+    note: "Individual design coursework, 2025.",
   },
-   {
-    category: 'Experimentel Systemudvikling',
-    summary: '',
+  {
+    category: "Eksperimentel Systemudvikling",
+    summary: "A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.",
     title: 'Designing an App for Vinstuen, Aarhus',
     image: 'assets/vinstuen.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: 'A selection of screens from the Vinstuen app design.',
+    imageAlt: "A group of mobile screens from the Vinstuen app design",
+    gallery: [
+      { src: 'assets/vinstuen-research.jpg', alt: "Sticky notes grouped on a wall", caption: "We grouped observations and interview notes to identify common needs." },
+      { src: 'assets/vinstuen-implementation.jpg', alt: "Pairs of mobile app screens comparing Figma with the implemented app", caption: "From Figma to Flask: login, home and bartender profile screens." },
+      { src: 'assets/vinstuen-contact.jpg', alt: "Contact view with reservations, messages and lost-property items", caption: "The staff view brings common guest requests together." },
+    ],
+    intro: "We designed a web app for Vinstuen, a bar in Aarhus. It gives bartenders a way to manage reservations, messages and lost property, and gives guests access to bartender profiles and drinks.",
+    challenge: "Guest requests came through different channels, making them easy to lose track of between shifts. We wanted to give staff a shared overview while keeping the personal character of the bar.",
+    process: "We observed work at Vinstuen, interviewed staff and ran a Future Workshop with bartenders. We turned those insights into Figma wireframes, then built a working Flask and SQLite prototype with separate staff and guest views.",
+    outcome: "Four bartenders evaluated the prototype. They saw value in bringing reservations, messages and lost property together, and wanted to reply directly to lost-property reports. They liked the personal profiles, while the drinks leaderboard drew mixed reactions.",
+    note: "Experimental Systems Development group project, 2025. Developed with Anton Juhl, Marie Olesen and Pernille Lund.",
   },
-   {
+  {
     category: 'Physical Computing',
-    summary: '',
-    title: 'Designing and Building a Toy',
+    summary: "A physical code-breaking game where solving a four-color sequence unlocks a vault.",
+    title: "ColorVault: Designing and Building a Toy",
     image: 'assets/codebreaker.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: "The ColorVault prototype with its display, vault door and colored blocks.",
+    imageAlt: "Two views of the completed ColorVault toy",
+    gallery: [
+      { src: 'assets/colorvault-exploded.jpg', alt: "Exploded model of the ColorVault enclosure", caption: "The enclosure laid out as an exploded model." },
+      { src: 'assets/colorvault-door.jpg', alt: "Close-up of the vault door and decorative gears", caption: "A close-up of the vault door and gears." },
+      { src: 'assets/colorvault-blocks.jpg', alt: "Colored blocks arranged in the black input tray", caption: "Players arrange colored blocks to enter their guesses." },
+    ],
+    intro: "ColorVault is a puzzle toy for ages ten and up, inspired by Mastermind. Players place four colored blocks to guess a hidden sequence. The display reports how many colors are correct and how many are in the right positions. Solving the code unlocks the vault.",
+    challenge: "We wanted a physical toy that rewards reasoning and pattern recognition. Players needed enough feedback to make their next guess while still having a puzzle to solve.",
+    process: "We designed the vault enclosure and block holder, then integrated four color sensors, a display and a motorized lock. Two microcontrollers split the work of reading the blocks and controlling the game.",
+    outcome: "We built a working prototype that turns a correct guess into a physical reward: the vault opens. The project ended before testing with children, so the clarity of the interface and the reliability of the color readings were still open questions.",
+    note: "Physical Computing group project, 2024. Developed with Anton Juhl.",
   },
-    {
+  {
     category: 'IT Produktdesignprojekt',
-    summary: '',
+    summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
     title: 'GlazeMate - a Glazing Organizing System',
     image: 'assets/glaze.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
+    imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
+    gallery: [
+      { src: 'assets/glazemate-workshop.jpg', alt: "Shelves with many glaze containers in the ceramics workshop", caption: "The existing glaze storage at Uldum Højskole." },
+      { src: 'assets/glazemate-rfid.jpg', alt: "Close-up of the RFID reader hardware", caption: "The RFID reader checks which bucket has been returned." },
+      { src: 'assets/glazemate-interface.jpg', alt: "Website listing ceramic glaze options", caption: "Selecting a glaze on the website lights up its position on the shelf." },
+    ],
+    intro: "GlazeMate helps people find and return glaze buckets at a shared ceramics workshop. Pick a glaze on the website and its shelf position lights up. When you return it, green or red feedback tells you if it is in the right spot.",
+    challenge: "Students at Uldum Højskole spent time searching shelves for particular glazes, while teachers had to keep the shared storage organized. We wanted to make the right bucket and its place on the shelf easier to find.",
+    process: "We observed a ceramics class and interviewed students and the teacher. We built a shelf prototype with tagged buckets, RFID readers, ESP32 controllers and LEDs, plus a website for selecting glazes.",
+    outcome: "Two former ceramics students tried the prototype and found it fairly easy to use. They said they would have liked to have it in class. The next steps were to improve the website and find a cheaper hardware setup for a full workshop.",
+    note: "IT Product Design group project. Developed with Anton Juhl, Emma Jespersen and Lea Nielsen.",
   },
-    {
+  {
     category: 'Grundlæggende IT-produktdesign',
-    summary: '',
+    summary: "A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.",
     title: 'Study Lamp for LynFabrikken',
     image: 'assets/lampe.png',
-    intro: 'Add a short project introduction here.',
-    challenge: 'What did you set out to solve?',
-    process: 'How did you approach the project?',
-    outcome: 'What did you make or learn?',
-    note: '',
+    imageCaption: 'The study lamp prototype at LynFabrikken.',
+    imageAlt: "The suspended planter-shaped lamp with greenery and spotlights",
+    gallery: [
+      { src: 'assets/lynfabrikken-lamp-process.jpg', alt: "Collage of observations, sketches and early tests of the leaf-shaped control", caption: "From observations at LynFabrikken to testing the leaf-shaped pull control." },
+    ],
+    intro: "We designed a study lamp for LynFabrikken, a café and study spot. The prototype brings the feel of its planted rooftop terrace indoors with three spotlights, greenery and a leaf-shaped pull control.",
+    challenge: "We wanted to add light for studying while keeping the relaxed atmosphere people liked about the café. The control also needed to make it clear that the leaf could be pulled.",
+    process: "We observed the space and interviewed two visitors. After grouping our observations and sketching alternatives, we built a planter-shaped lamp. A sliding potentiometer sits inside the foam leaf, and a downward-pointing wooden arrow shows how to move it.",
+    outcome: "We built the lamp with three adjustable spots and a string of lights for softer background lighting. One spotlight was unreliable, and the dimmer responded with a delay. A further iteration would make the brightness respond immediately and make the pull control clearer.",
+    note: "IT Product Design group project. Developed with Anton Juhl, Lea Nilsen and Victoria Divya Pilegaard Thomsen.",
   },
 ];
 
@@ -407,17 +452,20 @@ function renderProjects(projects, grid) {
 function renderGallery(gallery, project) {
   const photos = [...(project.gallery || [])];
   if (project.image || !photos.length) {
-    photos.unshift({ src: project.image || placeholderImage, alt: project.imageAlt });
+    photos.unshift({ src: project.image || placeholderImage, alt: project.imageAlt, caption: project.imageCaption });
   }
 
-  for (const [index, photo] of photos.entries()) {
+  const shown = new Set();
+  for (const photo of photos) {
+    if (shown.has(photo.src)) continue;
+    shown.add(photo.src);
     const frame = document.createElement('figure');
     frame.className = 'case-polaroid';
 
     const image = document.createElement('img');
     image.src = photo.src;
     image.alt = photo.alt || '';
-    image.loading = index === 0 ? 'eager' : 'lazy';
+    image.loading = shown.size === 1 ? 'eager' : 'lazy';
     image.decoding = 'async';
     frame.append(image);
     if (photo.arrow) annotatePhoto(image, photo.arrow, 'meet');

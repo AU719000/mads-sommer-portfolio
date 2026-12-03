@@ -59,7 +59,7 @@ const volunteerRoles = [
   },
   {
     title: 'IT-Tutor',
-    category: '2024–present',
+    category: 'Since 2024',
     summary: 'Student tutoring',
     intro: 'I have volunteered as an IT-Tutor since 2024.',
     gallery: [{ src: 'assets/web/tutor.webp', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
@@ -67,16 +67,16 @@ const volunteerRoles = [
   },
   {
     title: 'SOFA',
-    category: '2025–present',
+    category: 'Since 2025',
     summary: 'Website and information screen',
     intro: 'I look after the website for SOFA, the social events association for IT Product Development. I keep the site up to date and build pages for the programme’s information screen.',
     gallery: [{ src: 'assets/web/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
   },
   {
     title: 'KapselKOOR',
-    category: '2026–2027',
+    category: '2026 to 2027',
     summary: 'PR for Kapsejlads',
-    intro: 'I’m on the KapselKOOR PR team for 2026–2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.',
+    intro: 'I’m on the KapselKOOR PR team for 2026 to 2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.',
     gallery: [{ src: 'assets/web/kapsel.webp', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
   },
 ];
@@ -134,26 +134,38 @@ const currentProjects = [
     title: 'Eurovision Geography',
     image: 'assets/web/eurovision.webp',
     imageCaption: 'The interactive map shows how Eurovision voting varies across countries.',
+    gallery: [
+      { src: 'assets/web/eurovision-voting-blocs.webp', alt: 'Voting matrix with outlined clusters and a map of the voting blocs', caption: 'Voting blocs: the matrix groups countries that tend to give one another higher scores.' },
+      { src: 'assets/web/eurovision-bloc-points.webp', alt: 'Grouped bar chart comparing extra points awarded within voting blocs', caption: 'Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.' },
+      { src: 'assets/web/eurovision-jury-televote.webp', alt: 'Scatter plot comparing jury and televote scores, with Sweden selected', caption: 'Jury versus televote: the diagonal marks equal scores from the two voting groups.' },
+    ],
     intro: 'Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.',
     challenge: 'Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?',
-    process: 'We worked with Eurovision voting data from 1956–2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.',
+    process: 'We worked with Eurovision voting data from 1956 to 2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.',
     outcome: 'An interactive web visualization where people can explore geographic patterns in Eurovision voting.',
     note: 'University group project. The image is an illustration of voting relationships.',
     link: 'https://mikkelflassen.github.io/DataViz/index.html', linkLabel: 'Open live project ↗',
   },
   {
     cardCategory: 'Sustainable Interaction Design',
-    summary: 'A shared garden concept that makes household water use visible.',
-    imageAlt: 'Illustration of the shared garden concept',
+    summary: 'A shape-changing display and app that show how a household in Nye uses its two water supplies.',
+    imageAlt: 'Concept sketch of blue and lilac accordion forms rising to different heights on a shared base',
     category: 'Sustainable design / Research',
-    title: 'Water Awareness in Nye, Aarhus',
-    image: 'assets/water.svg',
-    imageCaption: 'Concept illustration of the shared garden in Nye.',
-    intro: 'Can a community make everyday water use more understandable without asking residents to constantly look at a dashboard?',
-    challenge: 'Nye, near Aarhus, has a dual-water system. Everyday water use can feel invisible — particularly when sustainable infrastructure works quietly in the background.',
-    process: 'Our work involved field research, conversations with stakeholders, user journeys, service blueprints and systems mapping. One explored concept was a shared, anonymous flower garden that visually responds to household water use.',
-    outcome: 'A research-informed speculative design direction for more subtle, community-oriented feedback about water. The garden is a concept, not a deployed installation.',
-    note: 'University project. The illustration shows the garden concept.',
+    title: 'Water Portrait: Water Awareness in Nye',
+    image: 'assets/web/water-portrait-display.webp',
+    imageCaption: 'The blue form shows drinking water use and the lilac form shows secondary water use. Both rise on the same scale as litres add up during the week.',
+    gallery: [
+      { src: 'assets/web/water-portrait-nye.webp', alt: 'Homes in Nye beside a pond surrounded by greenery', caption: 'Nye, Aarhus, the neighbourhood the project was designed for.' },
+      { src: 'assets/web/water-portrait-mechanism.webp', alt: 'Sketch of a scissor lift under a folding surface', caption: 'An early sketch of a possible mechanism for raising each form.' },
+      { src: 'assets/web/water-portrait-overview.webp', alt: 'App overview showing example water readings and the two display forms', caption: 'The app overview shows exact litres for both supplies using example readings.' },
+      { src: 'assets/web/water-portrait-history.webp', alt: 'App history view with a bar chart of water use', caption: 'The history view lets residents compare their use with an earlier week.' },
+      { src: 'assets/web/water-portrait-goal.webp', alt: 'App screen for setting an optional weekly water goal', caption: 'Households can set an optional goal for their combined weekly use.' },
+    ],
+    intro: 'Water Portrait pairs a physical display with a companion app. Two folded forms rise as the household uses water and reset at the start of each week. The display gives a quick comparison, while the app shows exact litres, past readings and an optional goal.',
+    challenge: 'In Nye, treated rainwater and surface water are supplied separately for toilets and laundry. Residents can use both supplies without changing their routines, so the difference is easy to miss. I wanted people to be able to check their water use when it mattered to them.',
+    process: 'I visited Nye, spoke informally with residents and mapped how household routines connect to the water service. Those conversations helped me decide what the display should show at a glance and what belonged in the app. I sketched a possible lifting mechanism and prototyped the app views with example readings.',
+    outcome: 'The project produced a display concept, an app prototype and a plan for a household pilot. The pilot would compare the same app with and without the display to see how each setup changes when people check their water use. Water savings have yet to be measured.',
+    note: 'Individual project in Sustainable Interaction Design, 2026.',
   },
 ];
 
@@ -285,7 +297,7 @@ const previousProjects = [
   {
     category: 'IT Produktdesignprojekt',
     summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
-    title: 'GlazeMate - a Glazing Organizing System',
+    title: 'GlazeMate: Organizing Ceramic Glazes',
     image: 'assets/web/glaze.webp',
     imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
     imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
@@ -322,7 +334,7 @@ const previousProjects = [
 const fullName = `${site.firstName} ${site.lastName}`;
 const page = document.body.dataset.page;
 const pageTitle = { work: 'Portfolio', about: 'About', volunteer: 'Voluntary Work' };
-document.title = `${fullName} — ${pageTitle[page]}`;
+document.title = `${fullName} | ${pageTitle[page]}`;
 document.querySelector('meta[name="description"]').content =
   page === 'about' ? site.about : page === 'volunteer' ? `Volunteer work by ${fullName}` : site.description;
 document.getElementById('location').textContent = site.location;
@@ -339,6 +351,7 @@ if (page === 'work') {
     photo.src = site.photo;
     photo.alt = site.photoAlt;
     figure.append(photo);
+    makePhotoZoomable(photo);
     figure.hidden = false;
   }
 }
@@ -359,14 +372,15 @@ if (page === 'about') {
     photo.src = src;
     photo.alt = alt;
     figure.append(photo);
+    makePhotoZoomable(photo);
     aboutPhotos.append(figure);
   }
   aboutPhotos.hidden = !aboutPhotos.childElementCount;
 
   const contacts = document.getElementById('contact-links');
   const contactLinks = [
-    { title: 'Email', label: site.email, href: site.email && `mailto:${site.email}`, placeholder: 'name@example.com' },
-    { title: 'Phone', label: site.phone, href: site.phone && `tel:${site.phone.replaceAll(' ', '')}`, placeholder: '+45 12 34 56 78' },
+    { title: 'Email', label: site.email, href: site.email && `mailto:${site.email}`, placeholder: 'name@example.com', copy: true },
+    { title: 'Phone', label: site.phone, href: site.phone && `tel:${site.phone.replaceAll(' ', '')}`, placeholder: '+45 12 34 56 78', copy: true },
     { title: 'LinkedIn', label: 'View profile ↗', href: site.linkedin, placeholder: 'Profile link coming soon' },
     { title: 'CV', label: 'Read my CV ↗', href: site.cv, placeholder: 'CV coming soon' },
   ];
@@ -381,6 +395,24 @@ if (page === 'about') {
       link.href = contact.href;
       link.textContent = contact.label;
       value.append(link);
+      if (contact.copy) {
+        const button = document.createElement('button');
+        const status = document.getElementById('contact-copy-status');
+        button.type = 'button';
+        button.className = 'contact-copy';
+        button.title = `Copy ${contact.title.toLowerCase()}`;
+        button.setAttribute('aria-label', button.title);
+        button.addEventListener('click', async () => {
+          status.textContent = '';
+          try {
+            await navigator.clipboard.writeText(contact.label);
+            status.textContent = `${contact.title} copied.`;
+          } catch {
+            status.textContent = 'Could not copy. You can select and copy the text manually.';
+          }
+        });
+        value.append(button);
+      }
     } else {
       value.textContent = contact.placeholder;
     }
@@ -456,10 +488,11 @@ function renderProjects(projects, grid, eagerCount = 0) {
     setProjectImage(image, project);
     const coverArrow = !project.image && project.gallery?.[0]?.arrow;
     if (coverArrow) annotatePhoto(image, coverArrow, 'slice');
+    if (page === 'volunteer') makePhotoZoomable(image, project.title);
     card.querySelector('.project-type').textContent = project.cardCategory || project.category;
     card.querySelector('.project-copy p').textContent = project.summary;
 
-    const button = card.querySelector('button');
+    const button = card.querySelector('.project-copy button');
     button.prepend(`${project.title} `);
     button.addEventListener('click', () => openProject(project, button));
     grid.append(card);
@@ -487,6 +520,7 @@ function renderGallery(gallery, project) {
     image.decoding = 'async';
     frame.append(image);
     if (photo.arrow) annotatePhoto(image, photo.arrow, 'meet');
+    if (photo.src !== placeholderImage) makePhotoZoomable(image, photo.caption || project.title);
 
     if (photo.caption) {
       const caption = document.createElement('figcaption');
@@ -557,6 +591,7 @@ if (page === 'work') {
   const awardImage = document.getElementById('award-image');
   awardImage.src = volunteerAward.image;
   awardImage.alt = volunteerAward.imageAlt;
+  makePhotoZoomable(awardImage);
   renderProjects(volunteerRoles, document.getElementById('volunteer-roles'), 2);
 }
 
@@ -565,8 +600,55 @@ if (dialog) {
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('close', () => {
+    if (!opener) return;
+    opener.focus();
+    const card = opener.closest('.project, .award-photo');
+    if (!card?.matches(':hover')) return;
+    card.classList.add('suppress-hover');
+    card.addEventListener('pointerleave', () => card.classList.remove('suppress-hover'), { once: true });
+  });
 }
+
+// Én billedviser deles af forsiden, About Me og alle åbne cases.
+const photoViewer = document.createElement('dialog');
+photoViewer.className = 'photo-viewer';
+photoViewer.setAttribute('aria-label', 'Enlarged photo');
+photoViewer.innerHTML = `
+  <button class="photo-viewer-close" type="button" aria-label="Close photo" autofocus>×</button>
+  <button class="photo-viewer-image" type="button" aria-label="Close enlarged photo"><img alt=""></button>`;
+document.body.append(photoViewer);
+const enlargedPhoto = photoViewer.querySelector('img');
+let photoOpener = null;
+
+function makePhotoZoomable(image, label) {
+  const preview = image.closest('.annotated-photo') || image;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'photo-zoom';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-label', `Enlarge photo: ${label || image.alt || 'Portfolio photo'}`);
+  preview.replaceWith(button);
+  button.append(preview);
+  button.addEventListener('click', () => {
+    photoOpener = button;
+    enlargedPhoto.src = image.currentSrc || image.src;
+    enlargedPhoto.alt = image.alt;
+    clearPointerTrail();
+    photoViewer.showModal();
+  });
+}
+
+for (const button of photoViewer.querySelectorAll('button')) {
+  button.addEventListener('click', () => photoViewer.close());
+}
+photoViewer.addEventListener('click', event => {
+  if (event.target === photoViewer) photoViewer.close();
+});
+photoViewer.addEventListener('close', () => {
+  enlargedPhoto.removeAttribute('src');
+  photoOpener?.focus();
+});
 
 // Musesporet bliver bredere ved hurtige strøg og forsvinder, når musen står stille.
 const trailMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
@@ -656,7 +738,7 @@ if (trailContext) {
   resizePointerTrail();
   window.addEventListener('resize', resizePointerTrail);
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !trailMotion.matches || dialog?.open) {
+    if (event.pointerType !== 'mouse' || !trailMotion.matches || dialog?.open || photoViewer.open) {
       clearPointerTrail();
       return;
     }
@@ -678,3 +760,27 @@ if (trailContext) {
   window.addEventListener('blur', clearPointerTrail);
   trailMotion.addEventListener('change', clearPointerTrail);
 }
+
+// Farven følger musen inden for den store overskrift, den er over.
+let highlightedTitle = null;
+function clearTitleSpotlight() {
+  highlightedTitle?.classList.remove('title-spotlight');
+  highlightedTitle = null;
+}
+
+document.addEventListener('pointermove', event => {
+  const title = event.pointerType === 'mouse'
+    ? event.target.closest('.intro h1, .detail-page h1, .case-content h2')
+    : null;
+  if (title !== highlightedTitle) clearTitleSpotlight();
+  if (!title) return;
+
+  const bounds = title.getBoundingClientRect();
+  title.style.setProperty('--title-x', `${event.clientX - bounds.left}px`);
+  title.style.setProperty('--title-y', `${event.clientY - bounds.top}px`);
+  title.classList.add('title-spotlight');
+  highlightedTitle = title;
+});
+document.documentElement.addEventListener('pointerleave', clearTitleSpotlight);
+window.addEventListener('blur', clearTitleSpotlight);
+dialog?.addEventListener('close', clearTitleSpotlight);

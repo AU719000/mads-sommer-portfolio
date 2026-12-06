@@ -507,7 +507,6 @@ function renderProjects(projects, grid, eagerCount = 0) {
     setProjectImage(image, project);
     const coverArrow = !project.image && project.gallery?.[0]?.arrow;
     if (coverArrow) annotatePhoto(image, coverArrow, 'slice');
-    if (page === 'volunteer') makePhotoZoomable(image, project.title);
     card.querySelector('.project-type').textContent = project.cardCategory || project.category;
     card.querySelector('.project-copy p').textContent = project.summary;
 
@@ -610,7 +609,6 @@ if (page === 'work') {
   const awardImage = document.getElementById('award-image');
   awardImage.src = volunteerAward.image;
   awardImage.alt = volunteerAward.imageAlt;
-  makePhotoZoomable(awardImage);
   renderProjects(volunteerRoles, document.getElementById('volunteer-roles'), 2);
 }
 

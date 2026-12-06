@@ -308,7 +308,12 @@ button { font: inherit; color: inherit; }
 }
 .site-footer { border-top: 1px solid var(--line); }
 
+html { scrollbar-gutter: stable; }
+html:has(:is(.case-dialog, .photo-viewer)[open]),
+body:has(:is(.case-dialog, .photo-viewer)[open]) { overflow: hidden; }
+
 .case-dialog {
+  overscroll-behavior: contain;
   width: min(760px, calc(100% - 32px));
   max-height: 88vh;
   padding: 0;
@@ -395,9 +400,8 @@ button { font: inherit; color: inherit; }
   background: transparent;
   cursor: zoom-in;
 }
-.volunteer-grid .photo-zoom, .award-photo .photo-zoom { position: relative; z-index: 1; }
-.volunteer-grid .project::before, .award-photo::before { z-index: 2; }
 .photo-viewer {
+  overscroll-behavior: contain;
   position: fixed;
   inset: 0;
   width: 100%;

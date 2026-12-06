@@ -91,6 +91,7 @@ const volunteerRoles = [
 // image         Billedsti til både kort og case. Brug '' for at vise pladsholderen.
 // imageAlt      Kort beskrivelse af billedet til skærmlæsere.
 // imageCaption  Tekst under forsidebilledet, når man åbner casen.
+// imageFit      Sæt til 'contain' for at vise hele forsidebilledet uden beskæring.
 // gallery       Ekstra billeder i casen. Indsæt fx dette lige under imageAlt:
 //               gallery: [
 //                 { src: 'assets/prototype.jpg', alt: 'Prototype set fra siden', caption: 'Første prototype' },
@@ -220,6 +221,23 @@ const previousProjects = [
     process: "We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. I helped build the working mirror, which uses a flexible reflective surface, four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.",
     outcome: "In our prototype explorations, small rhythmic movements were often enough to make someone’s presence felt. Stronger deformations could feel more unsettling. The mirror received Prototype of the Year at the 2026 SOFA Awards at Aarhus University.",
     note: "University group project with Anton Emil Juhl and Lea Marie R. Nielsen.",
+  },
+  {
+    title: 'Graduation Poster 2026',
+    category: 'Graphic design / Aarhus University',
+    cardCategory: 'Poster design',
+    summary: 'A graduation poster for the 2026 IT Product Development master’s graduates at Aarhus University.',
+    image: 'assets/web/graduation-poster-2026.webp',
+    imageFit: 'contain',
+    imageAlt: 'Graduation poster with a shopping cart full of objects beneath a bird and a disco ball',
+    imageCaption: 'The finished poster for the IT Product Development MSc Class of 2026.',
+    intro: 'I worked with Pernille Lund and Lea Nielsen on the 2026 graduation poster for the IT Product Development master’s graduates at Aarhus University.',
+    challenge: 'We wanted the poster to bring back memories of studying together, from late nights debugging to the friendships that grew through shared projects.',
+    process: 'We built the composition around a shopping cart filled with objects. The details give graduates things to spot and connect to their own memories of the programme.',
+    outcome: 'Aarhus University published the finished design in its graduation poster archive.',
+    note: 'Designed by Mads Sommer, Pernille Lund and Lea Nielsen.',
+    link: 'https://cs.au.dk/education/graduation/graduation-posters#c71315',
+    linkLabel: 'See the poster at Aarhus University ↗',
   },
   {
     category: 'Multimodal Interaction',
@@ -483,6 +501,7 @@ function renderProjects(projects, grid, eagerCount = 0) {
   for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector('img');
+    if (project.imageFit === 'contain') image.classList.add('project-image-contained');
     image.loading = index < eagerCount ? 'eager' : 'lazy';
     image.decoding = 'async';
     setProjectImage(image, project);

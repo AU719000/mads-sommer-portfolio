@@ -1,7 +1,7 @@
 // INDHOLD TIL PORTFOLIOET
 // Redigér værdierne mellem anførselstegn. Skriv almindelig tekst, uden HTML.
 // Brug dobbelte anførselstegn, hvis teksten indeholder en apostrof.
-// Læg nye billeder i assets-mappen, og skriv stien her, fx 'assets/mit-projekt.png'.
+// Læg nye billeder i assets-mappen, og skriv stien her, fx 'assets/projects/mit-projekt/cover.webp'.
 
 // FORSIDEN — navn, tekst og foto ved overskriften.
 const site = {
@@ -9,11 +9,11 @@ const site = {
   lastName: 'Sommer',
   location: 'Aarhus, Denmark',
   intro: 'IT Product Development student at Aarhus University. I work with physical prototypes, UX/UI and design research.',
-  photo: 'assets/mads-tivoli.jpg', // Brug '' for at skjule fotoet.
+  photo: 'assets/site/mads-tivoli.jpg', // Brug '' for at skjule fotoet.
   photoAlt: 'Mads in sunglasses and a pink shirt blowing soap bubbles at Tivoli',
   // ABOUT ME — bio, arbejdsform, frivilligt engagement og kontakt.
   // About Me viser forsidefotoet og dette ekstra foto. Brug '' for at skjule det ekstra.
-  aboutPhoto: 'assets/mads-doorway.jpg',
+  aboutPhoto: 'assets/site/mads-doorway.jpg',
   aboutPhotoAlt: 'Mads in a pink striped shirt standing in a doorway',
   // Tomme kontaktfelter viser pladsholdere.
   about: 'I’m Mads, an IT Product Development student at Aarhus University. I like taking an idea from a rough sketch to something people can hold, try, and respond to.',
@@ -22,9 +22,9 @@ const site = {
   email: 'madssomski@gmail.com',
   phone: '+4520164271', // Skriv fx et nummer inkl. landekode.
   linkedin: 'https://www.linkedin.com/in/madshsommer/',
-  cv: '', // Skriv fx 'assets/cv.pdf', når filen ligger i assets/.
+  cv: '', // Skriv fx 'assets/site/cv.pdf', når filen ligger i assets/.
   description: 'Mads Sommer, IT Product Development student at Aarhus University. Selected work in physical computing, data visualization and design research.',
-  favicon: '', // Valgfrit faneikon, fx 'assets/favicon.png'.
+  favicon: '', // Valgfrit faneikon, fx 'assets/site/favicon.png'.
 };
 
 // PRIS — fremhæves over de frivillige roller.
@@ -32,7 +32,7 @@ const volunteerAward = {
   title: 'Årets Ildsjæl',
   category: 'Frivillig Galla 2026',
   intro: 'I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work. On this page, you can see some of the communities I volunteer with, from student tutoring and IT-camp for piger to SOFA and Kapsejlads planning.',
-  image: 'assets/aarets-ildsjael-2026.jpg',
+  image: 'assets/volunteer/aarets-ildsjael/cover.jpg',
   imageCaption: 'Frivillig Galla 2026.',
   imageAlt: 'Mads holding a bouquet at Frivillig Galla 2026',
 };
@@ -40,9 +40,9 @@ const volunteerAward = {
 // VOLUNTARY WORK — felterne her udfylder både kort og case.
 // category vises som årstal/periode. summary står på kortet, intro i casevinduet.
 // image er valgfrit. Uden image bruges det første foto fra gallery som forsidebillede.
-// Læg billeder i assets/, og tilføj en linje per billede i gallery, fx:
+// Læg billeder i den relevante mappe under assets/volunteer/, og tilføj en linje per billede i gallery, fx:
 // arrow er valgfri. viewBox beskriver billedformatet, og path tegner pilen oven på fotoet.
-// { src: 'assets/it-camp-1.jpg', alt: 'Beskrivelse af billedet', caption: 'Valgfri billedtekst' },
+// { src: 'assets/volunteer/it-camp/it-camp-1.jpg', alt: 'Beskrivelse af billedet', caption: 'Valgfri billedtekst' },
 const volunteerRoles = [
   {
     title: 'IT-camp for piger',
@@ -50,11 +50,11 @@ const volunteerRoles = [
     summary: 'Branding, print and merchandise',
     intro: 'I was responsible for the visual identity for IT-camp for piger in 2026. I designed the posters and brochure, then carried the same look through to T-shirts, tote bags, keyrings and stickers.',
     gallery: [
-      { src: 'assets/web/itcamp.webp', alt: 'IT camp team at Aarhus University. Mads is in the back row, just left of center.', caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },
-      { src: 'assets/web/itcamp2.webp', alt: 'Four IT camp volunteers around a table. Mads is second from the left.', caption: 'The IT camp team', arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } },
-      { src: 'assets/web/itcamp-poster.webp', alt: 'Olive and pink IT-Camp poster with retro computer illustrations', caption: 'The poster I designed for the 2026 camp.' },
-      { src: 'assets/web/itcamp-keyrings.webp', alt: 'Pink carabiner with colorful acrylic IT-Camp charms', caption: 'Keyrings from the camp merchandise.' },
-      { src: 'assets/web/itcamp-stickers.webp', alt: 'Printed IT-Camp stickers with retro computer motifs', caption: 'Printed stickers using the camp’s visual identity.' },
+      { src: 'assets/volunteer/it-camp/itcamp.webp', alt: 'IT camp team at Aarhus University. Mads is in the back row, just left of center.', caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },
+      { src: 'assets/volunteer/it-camp/itcamp2.webp', alt: 'Four IT camp volunteers around a table. Mads is second from the left.', caption: 'The IT camp team', arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } },
+      { src: 'assets/volunteer/it-camp/itcamp-poster.webp', alt: 'Olive and pink IT-Camp poster with retro computer illustrations', caption: 'The poster I designed for the 2026 camp.' },
+      { src: 'assets/volunteer/it-camp/itcamp-keyrings.webp', alt: 'Pink carabiner with colorful acrylic IT-Camp charms', caption: 'Keyrings from the camp merchandise.' },
+      { src: 'assets/volunteer/it-camp/itcamp-stickers.webp', alt: 'Printed IT-Camp stickers with retro computer motifs', caption: 'Printed stickers using the camp’s visual identity.' },
     ],
   },
   {
@@ -62,7 +62,7 @@ const volunteerRoles = [
     category: 'Since 2024',
     summary: 'Student tutoring',
     intro: 'I have volunteered as an IT-Tutor since 2024.',
-    gallery: [{ src: 'assets/web/tutor.webp', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
+    gallery: [{ src: 'assets/volunteer/it-tutor/tutor.webp', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
 
   },
   {
@@ -70,14 +70,14 @@ const volunteerRoles = [
     category: 'Since 2025',
     summary: 'Website and information screen',
     intro: 'I look after the website for SOFA, the social events association for IT Product Development. I keep the site up to date and build pages for the programme’s information screen.',
-    gallery: [{ src: 'assets/web/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
+    gallery: [{ src: 'assets/volunteer/sofa/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
   },
   {
     title: 'KapselKOOR',
     category: '2026 to 2027',
     summary: 'PR for Kapsejlads',
     intro: 'I’m on the KapselKOOR PR team for 2026 to 2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.',
-    gallery: [{ src: 'assets/web/kapsel.webp', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
+    gallery: [{ src: 'assets/volunteer/kapselkoor/kapsel.webp', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
   },
 ];
 
@@ -94,16 +94,16 @@ const volunteerRoles = [
 // imageFit      Sæt til 'contain' for at vise hele forsidebilledet uden beskæring.
 // gallery       Ekstra billeder i casen. Indsæt fx dette lige under imageAlt:
 //               gallery: [
-//                 { src: 'assets/prototype.jpg', alt: 'Prototype set fra siden', caption: 'Første prototype' },
-//                 { src: 'assets/skitse.png', alt: 'Skitse med tre forslag' },
+//                 { src: 'assets/projects/mit-projekt/prototype.jpg', alt: 'Prototype set fra siden', caption: 'Første prototype' },
+//                 { src: 'assets/projects/mit-projekt/skitse.png', alt: 'Skitse med tre forslag' },
 //               ],
 //               Læg én linje ind per billede i den rækkefølge, du vil vise dem.
 //               caption er valgfri. Forsidebilledet vises automatisk først i casen.
-// videos        Valgfri liste med videoer. Læg MP4-filerne i assets/ og skriv fx:
+// videos        Valgfri liste med videoer. Læg MP4-filerne i projektets mappe og skriv fx:
 //               videos: [
-//                 { src: 'assets/demo.mp4', title: 'Prototype demo', caption: 'A quick walkthrough.' },
+//                 { src: 'assets/projects/mit-projekt/demo.mp4', title: 'Prototype demo', caption: 'A quick walkthrough.' },
 //               ],
-//               Du kan også angive poster: 'assets/demo.jpg' og captions: 'assets/demo.vtt'.
+//               Du kan også angive poster: 'assets/projects/mit-projekt/demo.jpg' og captions: 'assets/projects/mit-projekt/demo.vtt'.
 //               captionsLang styrer sproget for undertekster. Standard er 'en'.
 //               Brug portrait: true til videoer optaget på højkant.
 //               Brug withSound: true, hvis videoen skal starte med lyd.
@@ -123,12 +123,12 @@ const currentProjects = [
     imageAlt: "YourTurn wristbands worn during a group conversation",
     category: 'Physical computing / Interaction design',
     title: "Soft Wearables: YourTurn",
-    image: 'assets/web/wearable.webp',
+    image: 'assets/projects/yourturn/cover.webp',
     imageCaption: 'Trying the YourTurn wristbands in a group conversation.',
     gallery: [
-      { src: 'assets/yourturn-pointer.jpg', alt: "A wearer adjusting the leather pointer on a wristband", caption: "The movable pointer snaps into different positions to select a signal." },
-      { src: 'assets/yourturn-leather.jpg', alt: "Cut leather pieces and wristband shells on a work surface", caption: "We tried different ways to cut, layer and fasten the leather." },
-      { src: 'assets/web/yourturn-electronics.webp', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
+      { src: 'assets/projects/yourturn/yourturn-pointer.jpg', alt: "A wearer adjusting the leather pointer on a wristband", caption: "The movable pointer snaps into different positions to select a signal." },
+      { src: 'assets/projects/yourturn/yourturn-leather.jpg', alt: "Cut leather pieces and wristband shells on a work surface", caption: "We tried different ways to cut, layer and fasten the leather." },
+      { src: 'assets/projects/yourturn/yourturn-electronics.webp', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
     ],
     intro: "YourTurn is a set of three wirelessly connected leather wristbands. Wearers can ask for a turn, signal agreement or disagreement, or request a break. The wristbands pass these signals through vibration.",
     challenge: "In a group conversation, asking to speak or reacting can interrupt the person talking. We wanted to see whether a tactile interface could make those intentions easier to share without drawing attention to a screen.",
@@ -142,12 +142,12 @@ const currentProjects = [
     imageAlt: 'Illustrated network of Eurovision voting relationships',
     category: 'Data visualization / Interactive web',
     title: 'Eurovision Geography',
-    image: 'assets/web/eurovision.webp',
+    image: 'assets/projects/eurovision/cover.webp',
     imageCaption: 'The interactive map shows how Eurovision voting varies across countries.',
     gallery: [
-      { src: 'assets/web/eurovision-voting-blocs.webp', alt: 'Voting matrix with outlined clusters and a map of the voting blocs', caption: 'Voting blocs: the matrix groups countries that tend to give one another higher scores.' },
-      { src: 'assets/web/eurovision-bloc-points.webp', alt: 'Grouped bar chart comparing extra points awarded within voting blocs', caption: 'Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.' },
-      { src: 'assets/web/eurovision-jury-televote.webp', alt: 'Scatter plot comparing jury and televote scores, with Sweden selected', caption: 'Jury versus televote: the diagonal marks equal scores from the two voting groups.' },
+      { src: 'assets/projects/eurovision/eurovision-voting-blocs.webp', alt: 'Voting matrix with outlined clusters and a map of the voting blocs', caption: 'Voting blocs: the matrix groups countries that tend to give one another higher scores.' },
+      { src: 'assets/projects/eurovision/eurovision-bloc-points.webp', alt: 'Grouped bar chart comparing extra points awarded within voting blocs', caption: 'Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.' },
+      { src: 'assets/projects/eurovision/eurovision-jury-televote.webp', alt: 'Scatter plot comparing jury and televote scores, with Sweden selected', caption: 'Jury versus televote: the diagonal marks equal scores from the two voting groups.' },
     ],
     intro: 'Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.',
     challenge: 'Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?',
@@ -162,14 +162,14 @@ const currentProjects = [
     imageAlt: 'Concept sketch of blue and lilac accordion forms rising to different heights on a shared base',
     category: 'Sustainable design / Research',
     title: 'Water Portrait: Water Awareness in Nye',
-    image: 'assets/web/water-portrait-display.webp',
+    image: 'assets/projects/water-portrait/cover.webp',
     imageCaption: 'The blue form shows drinking water use and the lilac form shows secondary water use. Both rise on the same scale as litres add up during the week.',
     gallery: [
-      { src: 'assets/web/water-portrait-nye.webp', alt: 'Homes in Nye beside a pond surrounded by greenery', caption: 'Nye, Aarhus, the neighbourhood the project was designed for.' },
-      { src: 'assets/web/water-portrait-mechanism.webp', alt: 'Sketch of a scissor lift under a folding surface', caption: 'An early sketch of a possible mechanism for raising each form.' },
-      { src: 'assets/web/water-portrait-overview.webp', alt: 'App overview showing example water readings and the two display forms', caption: 'The app overview shows exact litres for both supplies using example readings.' },
-      { src: 'assets/web/water-portrait-history.webp', alt: 'App history view with a bar chart of water use', caption: 'The history view lets residents compare their use with an earlier week.' },
-      { src: 'assets/web/water-portrait-goal.webp', alt: 'App screen for setting an optional weekly water goal', caption: 'Households can set an optional goal for their combined weekly use.' },
+      { src: 'assets/projects/water-portrait/water-portrait-nye.webp', alt: 'Homes in Nye beside a pond surrounded by greenery', caption: 'Nye, Aarhus, the neighbourhood the project was designed for.' },
+      { src: 'assets/projects/water-portrait/water-portrait-mechanism.webp', alt: 'Sketch of a scissor lift under a folding surface', caption: 'An early sketch of a possible mechanism for raising each form.' },
+      { src: 'assets/projects/water-portrait/water-portrait-overview.webp', alt: 'App overview showing example water readings and the two display forms', caption: 'The app overview shows exact litres for both supplies using example readings.' },
+      { src: 'assets/projects/water-portrait/water-portrait-history.webp', alt: 'App history view with a bar chart of water use', caption: 'The history view lets residents compare their use with an earlier week.' },
+      { src: 'assets/projects/water-portrait/water-portrait-goal.webp', alt: 'App screen for setting an optional weekly water goal', caption: 'Households can set an optional goal for their combined weekly use.' },
     ],
     intro: 'Water Portrait pairs a physical display with a companion app. Two folded forms rise as the household uses water and reset at the start of each week. The display gives a quick comparison, while the app shows exact litres, past readings and an optional goal.',
     challenge: 'In Nye, treated rainwater and surface water are supplied separately for toilets and laundry. Residents can use both supplies without changing their routines, so the difference is easy to miss. I wanted people to be able to check their water use when it mattered to them.',
@@ -187,29 +187,29 @@ const previousProjects = [
     summary: 'A handheld check-in system that helps university study groups talk about workload and how they are working together.',
     title: 'TeamaGotchi',
     videos: [
-      { src: 'assets/video/teamagotchi-web.mp4', title: 'TeamaGotchi prototype demo', portrait: true },
+      { src: 'assets/projects/teamagotchi/teamagotchi-web.mp4', title: 'TeamaGotchi prototype demo', portrait: true },
     ],
-    image: 'assets/web/bachelor.webp',
+    image: 'assets/projects/teamagotchi/cover.webp',
     imageCaption: 'One of the handheld TeamaGotchi check-in devices.',
     imageAlt: 'TeamaGotchi bachelor project preview',
     gallery: [
       {
-        src: 'assets/teamagotchi-handheld.jpg',
+        src: 'assets/projects/teamagotchi/teamagotchi-handheld.jpg',
         alt: 'Disassembled pink handheld with a rotary encoder, OLED screen, battery and ESP32 board',
         caption: 'Inside a handheld check-in device. Figure 9 from the report.',
       },
       {
-        src: 'assets/teamagotchi-docking.jpg',
+        src: 'assets/projects/teamagotchi/teamagotchi-docking.jpg',
         alt: 'Two people placing their handheld devices in the shared dock beneath a tablet',
         caption: 'The shared hub waits until all three devices are docked. Figure 11 from the report.',
       },
       {
-        src: 'assets/teamagotchi-fabrication.jpg',
+        src: 'assets/projects/teamagotchi/teamagotchi-fabrication.jpg',
         alt: 'Early mock-ups, 3D-printed parts and the assembled TeamaGotchi prototype',
         caption: 'From early mock-ups to the assembled prototype. Figure 15 from the report.',
       },
     ],
-    link: 'assets/bachelor-teamagotchi.pdf',
+    link: 'assets/projects/teamagotchi/bachelor-teamagotchi.pdf',
     linkLabel: 'Read the full report (PDF) ↗',
     intro: 'TeamaGotchi gives university study groups a moment to check in before they start working. Each person answers three questions privately on a handheld device. Once everyone docks their device, a shared screen shows combined feedback for the group to discuss.',
     challenge: 'Uneven workload and unclear expectations can be hard to bring up in a study group. We wanted to give students a way to raise those issues together while keeping individual responses hidden.',
@@ -221,15 +221,15 @@ const previousProjects = [
     category: 'Shape-Changing Objects and Spaces',
     summary: "A bathroom mirror that changes shape to hint that a roommate is waiting outside.",
     title: 'Shape-Changing Mirror',
-    image: 'assets/web/mirror.webp',
+    image: 'assets/projects/shape-changing-mirror/cover.webp',
     videos: [
-      { src: 'assets/video/mirror-waiting.mp4', title: 'Waiting mode', caption: 'Waiting mode: subtle movement signals that someone is outside.', portrait: true },
-      { src: 'assets/video/mirror-urgent.mp4', title: 'Urgent mode', caption: 'Urgent mode: stronger movement signals more urgency.', portrait: true },
+      { src: 'assets/projects/shape-changing-mirror/mirror-waiting.mp4', title: 'Waiting mode', caption: 'Waiting mode: subtle movement signals that someone is outside.', portrait: true },
+      { src: 'assets/projects/shape-changing-mirror/mirror-urgent.mp4', title: 'Urgent mode', caption: 'Urgent mode: stronger movement signals more urgency.', portrait: true },
     ],
     imageCaption: 'The mirror distorts the reflection as its surface changes shape.',
     gallery: [
-      { src: 'assets/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
-      { src: 'assets/mirror-controls.jpg', alt: "Browser control panel for tuning mirror movement", caption: "We used the control panel to adjust movement and timing during prototyping." },
+      { src: 'assets/projects/shape-changing-mirror/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
+      { src: 'assets/projects/shape-changing-mirror/mirror-controls.jpg', alt: "Browser control panel for tuning mirror movement", caption: "We used the control panel to adjust movement and timing during prototyping." },
     ],
     imageAlt: "Prototype of the shape-changing bathroom mirror",
     intro: "This mirror uses movement and reflected light to communicate that someone is waiting outside a shared bathroom. Small ripples suggest someone is nearby, while stronger movements signal more urgency.",
@@ -243,7 +243,7 @@ const previousProjects = [
     category: 'Graphic design / Aarhus University',
     cardCategory: 'Poster design',
     summary: 'A graduation poster for the 2026 IT Product Development master’s graduates at Aarhus University.',
-    image: 'assets/web/graduation-poster-2026.webp',
+    image: 'assets/projects/graduation-poster/cover.webp',
     imageFit: 'contain',
     imageAlt: 'Graduation poster with a shopping cart full of objects beneath a bird and a disco ball',
     imageCaption: 'The finished poster for the IT Product Development MSc Class of 2026.',
@@ -260,13 +260,13 @@ const previousProjects = [
     summary: "A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.",
     title: "BrickBattle: A Multimodal Icebreaker for LEGO",
     videos: [
-      { src: 'assets/video/brickbattle.mp4', title: 'BrickBattle prototype demo', withSound: true },
+      { src: 'assets/projects/brickbattle/brickbattle.mp4', title: 'BrickBattle prototype demo', withSound: true },
     ],
-    image: 'assets/web/lego.webp',
+    image: 'assets/projects/brickbattle/cover.webp',
     imageCaption: 'The BrickBattle prototype in its simulated hybrid test setup.',
     gallery: [
-      { src: 'assets/brickbattle-hardware.jpg', alt: "Two brick-framed LED grids and two feedback towers connected to prototype electronics", caption: "The physical kits for the two players." },
-      { src: 'assets/brickbattle-interface.jpg', alt: "Browser interface with two game grids", caption: "Players place bricks and choose a cell in the browser." },
+      { src: 'assets/projects/brickbattle/brickbattle-hardware.jpg', alt: "Two brick-framed LED grids and two feedback towers connected to prototype electronics", caption: "The physical kits for the two players." },
+      { src: 'assets/projects/brickbattle/brickbattle-interface.jpg', alt: "Browser interface with two game grids", caption: "Players place bricks and choose a cell in the browser." },
     ],
     imageAlt: "BrickBattle prototype for hybrid meetings",
     intro: "BrickBattle is a two-player icebreaker for hybrid meetings at The LEGO Group. Players place digital bricks and take turns guessing each other’s positions. They get feedback through matching LED boards, animated towers and sound.",
@@ -279,15 +279,15 @@ const previousProjects = [
     category: 'Design som Produkter, Services, Systemer og Oplevelser',
     summary: "A series of hair dryer redesigns exploring different design movements and a repairable alternative.",
     title: 'Designing a Hair Dryer for Different Time Periods',
-    image: 'assets/web/designas.webp',
+    image: 'assets/projects/hair-dryer/cover.webp',
     imageCaption: 'The Ulm School study shows variations on the same hair dryer concept.',
     gallery: [
-      { src: 'assets/dryer-bauhaus.jpg', alt: "Bauhaus-inspired hair dryer concept with geometric forms", caption: "Bauhaus study: reducing the dryer to simple geometric forms." },
-      { src: 'assets/web/dryer-post.webp', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
-      { src: 'assets/dryer-eco-design.jpg', alt: "Eco-design proposal with a modular hair dryer and repair notes", caption: "Eco-design study: a dryer designed for repair and disassembly." },
+      { src: 'assets/projects/hair-dryer/dryer-bauhaus.jpg', alt: "Bauhaus-inspired hair dryer concept with geometric forms", caption: "Bauhaus study: reducing the dryer to simple geometric forms." },
+      { src: 'assets/projects/hair-dryer/dryer-post.webp', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
+      { src: 'assets/projects/hair-dryer/dryer-eco-design.jpg', alt: "Eco-design proposal with a modular hair dryer and repair notes", caption: "Eco-design study: a dryer designed for repair and disassembly." },
     ],
     imageAlt: "Hair dryer concepts from the design course",
-    link: 'assets/design-as.pdf',
+    link: 'assets/projects/hair-dryer/design-as.pdf',
     linkLabel: 'Open project PDF ↗',
     intro: "I used the hair dryer as a starting point for a series of design studies. Each one asked what would change if a different set of values shaped the same familiar appliance.",
     challenge: "A hair dryer has practical constraints: it needs to sit comfortably in the hand, direct airflow, and handle heat safely. I wanted to explore how different approaches to form, materials and use could change the experience of that everyday object.",
@@ -300,15 +300,15 @@ const previousProjects = [
     summary: "A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.",
     title: 'Designing an App for Vinstuen, Aarhus',
     videos: [
-      { src: 'assets/video/vinstuen.mp4?v=2', title: 'Vinstuen app walkthrough' },
+      { src: 'assets/projects/vinstuen/vinstuen.mp4?v=2', title: 'Vinstuen app walkthrough' },
     ],
-    image: 'assets/web/vinstuen.webp',
+    image: 'assets/projects/vinstuen/cover.webp',
     imageCaption: 'A selection of screens from the Vinstuen app design.',
     imageAlt: "A group of mobile screens from the Vinstuen app design",
     gallery: [
-      { src: 'assets/vinstuen-research.jpg', alt: "Sticky notes grouped on a wall", caption: "We grouped observations and interview notes to identify common needs." },
-      { src: 'assets/vinstuen-implementation.jpg', alt: "Pairs of mobile app screens comparing Figma with the implemented app", caption: "From Figma to Flask: login, home and bartender profile screens." },
-      { src: 'assets/vinstuen-contact.jpg', alt: "Contact view with reservations, messages and lost-property items", caption: "The staff view brings common guest requests together." },
+      { src: 'assets/projects/vinstuen/vinstuen-research.jpg', alt: "Sticky notes grouped on a wall", caption: "We grouped observations and interview notes to identify common needs." },
+      { src: 'assets/projects/vinstuen/vinstuen-implementation.jpg', alt: "Pairs of mobile app screens comparing Figma with the implemented app", caption: "From Figma to Flask: login, home and bartender profile screens." },
+      { src: 'assets/projects/vinstuen/vinstuen-contact.jpg', alt: "Contact view with reservations, messages and lost-property items", caption: "The staff view brings common guest requests together." },
     ],
     intro: "We designed a web app for Vinstuen, a bar in Aarhus. It gives bartenders a way to manage reservations, messages and lost property, and gives guests access to bartender profiles and drinks.",
     challenge: "Guest requests came through different channels, making them easy to lose track of between shifts. We wanted to give staff a shared overview while keeping the personal character of the bar.",
@@ -321,15 +321,15 @@ const previousProjects = [
     summary: "A physical code-breaking game where solving a four-color sequence unlocks a vault.",
     title: "ColorVault: Designing and Building a Toy",
     videos: [
-      { src: 'assets/video/colorvault-from-90s.mp4', title: 'ColorVault prototype demo', portrait: true },
+      { src: 'assets/projects/colorvault/colorvault-from-90s.mp4', title: 'ColorVault prototype demo', portrait: true },
     ],
-    image: 'assets/web/codebreaker.webp',
+    image: 'assets/projects/colorvault/cover.webp',
     imageCaption: "The ColorVault prototype with its display, vault door and colored blocks.",
     imageAlt: "Two views of the completed ColorVault toy",
     gallery: [
-      { src: 'assets/colorvault-exploded.jpg', alt: "Exploded model of the ColorVault enclosure", caption: "The enclosure laid out as an exploded model." },
-      { src: 'assets/colorvault-door.jpg', alt: "Close-up of the vault door and decorative gears", caption: "A close-up of the vault door and gears." },
-      { src: 'assets/colorvault-blocks.jpg', alt: "Colored blocks arranged in the black input tray", caption: "Players arrange colored blocks to enter their guesses." },
+      { src: 'assets/projects/colorvault/colorvault-exploded.jpg', alt: "Exploded model of the ColorVault enclosure", caption: "The enclosure laid out as an exploded model." },
+      { src: 'assets/projects/colorvault/colorvault-door.jpg', alt: "Close-up of the vault door and decorative gears", caption: "A close-up of the vault door and gears." },
+      { src: 'assets/projects/colorvault/colorvault-blocks.jpg', alt: "Colored blocks arranged in the black input tray", caption: "Players arrange colored blocks to enter their guesses." },
     ],
     intro: "ColorVault is a puzzle toy for ages ten and up, inspired by Mastermind. Players place four colored blocks to guess a hidden sequence. The display reports how many colors are correct and how many are in the right positions. Solving the code unlocks the vault.",
     challenge: "We wanted a physical toy that rewards reasoning and pattern recognition. Players needed enough feedback to make their next guess while still having a puzzle to solve.",
@@ -342,15 +342,15 @@ const previousProjects = [
     summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
     title: 'GlazeMate: Organizing Ceramic Glazes',
     videos: [
-      { src: 'assets/video/glazemate-web.mp4', title: 'GlazeMate prototype demo', portrait: true },
+      { src: 'assets/projects/glazemate/glazemate-web.mp4', title: 'GlazeMate prototype demo', portrait: true },
     ],
-    image: 'assets/web/glaze.webp',
+    image: 'assets/projects/glazemate/cover.webp',
     imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
     imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
     gallery: [
-      { src: 'assets/glazemate-workshop.jpg', alt: "Shelves with many glaze containers in the ceramics workshop", caption: "The existing glaze storage at Uldum Højskole." },
-      { src: 'assets/glazemate-rfid.jpg', alt: "Close-up of the RFID reader hardware", caption: "The RFID reader checks which bucket has been returned." },
-      { src: 'assets/glazemate-interface.jpg', alt: "Website listing ceramic glaze options", caption: "Selecting a glaze on the website lights up its position on the shelf." },
+      { src: 'assets/projects/glazemate/glazemate-workshop.jpg', alt: "Shelves with many glaze containers in the ceramics workshop", caption: "The existing glaze storage at Uldum Højskole." },
+      { src: 'assets/projects/glazemate/glazemate-rfid.jpg', alt: "Close-up of the RFID reader hardware", caption: "The RFID reader checks which bucket has been returned." },
+      { src: 'assets/projects/glazemate/glazemate-interface.jpg', alt: "Website listing ceramic glaze options", caption: "Selecting a glaze on the website lights up its position on the shelf." },
     ],
     intro: "GlazeMate helps people find and return glaze buckets at a shared ceramics workshop. Pick a glaze on the website and its shelf position lights up. When you return it, green or red feedback tells you if it is in the right spot.",
     challenge: "Students at Uldum Højskole spent time searching shelves for particular glazes, while teachers had to keep the shared storage organized. We wanted to make the right bucket and its place on the shelf easier to find.",
@@ -363,13 +363,13 @@ const previousProjects = [
     summary: "A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.",
     title: 'Study Lamp for LynFabrikken',
     videos: [
-      { src: 'assets/video/lynfabrikken-lamp.mp4', title: 'LynFabrikken study lamp demo' },
+      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp.mp4', title: 'LynFabrikken study lamp demo' },
     ],
-    image: 'assets/web/lampe.webp',
+    image: 'assets/projects/lynfabrikken-lamp/cover.webp',
     imageCaption: 'The study lamp prototype at LynFabrikken.',
     imageAlt: "The suspended planter-shaped lamp with greenery and spotlights",
     gallery: [
-      { src: 'assets/lynfabrikken-lamp-process.jpg', alt: "Collage of observations, sketches and early tests of the leaf-shaped control", caption: "From observations at LynFabrikken to testing the leaf-shaped pull control." },
+      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp-process.jpg', alt: "Collage of observations, sketches and early tests of the leaf-shaped control", caption: "From observations at LynFabrikken to testing the leaf-shaped pull control." },
     ],
     intro: "We designed a study lamp for LynFabrikken, a café and study spot. The prototype brings the feel of its planted rooftop terrace indoors with three spotlights, greenery and a leaf-shaped pull control.",
     challenge: "We wanted to add light for studying while keeping the relaxed atmosphere people liked about the café. The control also needed to make it clear that the leaf could be pulled.",
@@ -506,7 +506,7 @@ if (site.favicon) {
   document.head.append(icon);
 }
 
-const placeholderImage = 'assets/project-placeholder.svg';
+const placeholderImage = 'assets/site/project-placeholder.svg';
 // Work og Voluntary Work deler kortskabelon og casevindue.
 if (page === 'work' || page === 'volunteer') {
   document.body.insertAdjacentHTML('beforeend', `

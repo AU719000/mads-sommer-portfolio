@@ -99,6 +99,15 @@ const volunteerRoles = [
 //               ],
 //               Læg én linje ind per billede i den rækkefølge, du vil vise dem.
 //               caption er valgfri. Forsidebilledet vises automatisk først i casen.
+// videos        Valgfri liste med videoer. Læg MP4-filerne i assets/ og skriv fx:
+//               videos: [
+//                 { src: 'assets/demo.mp4', title: 'Prototype demo', caption: 'A quick walkthrough.' },
+//               ],
+//               Du kan også angive poster: 'assets/demo.jpg' og captions: 'assets/demo.vtt'.
+//               captionsLang styrer sproget for undertekster. Standard er 'en'.
+//               Brug portrait: true til videoer optaget på højkant.
+//               Brug withSound: true, hvis videoen skal starte med lyd.
+//               Upload en lydløs eksport, hvis videoen ikke skal kunne afspille lyd.
 // intro         Indledning i casevinduet.
 // challenge     Hvad var udfordringen?
 // process       Hvad gjorde du, og hvordan?
@@ -177,6 +186,9 @@ const previousProjects = [
     cardCategory: 'Bachelor project',
     summary: 'A handheld check-in system that helps university study groups talk about workload and how they are working together.',
     title: 'TeamaGotchi',
+    videos: [
+      { src: 'assets/video/teamagotchi-web.mp4', title: 'TeamaGotchi prototype demo', portrait: true },
+    ],
     image: 'assets/web/bachelor.webp',
     imageCaption: 'One of the handheld TeamaGotchi check-in devices.',
     imageAlt: 'TeamaGotchi bachelor project preview',
@@ -210,6 +222,10 @@ const previousProjects = [
     summary: "A bathroom mirror that changes shape to hint that a roommate is waiting outside.",
     title: 'Shape-Changing Mirror',
     image: 'assets/web/mirror.webp',
+    videos: [
+      { src: 'assets/video/mirror-waiting.mp4', title: 'Waiting mode', caption: 'Waiting mode: subtle movement signals that someone is outside.', portrait: true },
+      { src: 'assets/video/mirror-urgent.mp4', title: 'Urgent mode', caption: 'Urgent mode: stronger movement signals more urgency.', portrait: true },
+    ],
     imageCaption: 'The mirror distorts the reflection as its surface changes shape.',
     gallery: [
       { src: 'assets/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
@@ -243,6 +259,9 @@ const previousProjects = [
     category: 'Multimodal Interaction',
     summary: "A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.",
     title: "BrickBattle: A Multimodal Icebreaker for LEGO",
+    videos: [
+      { src: 'assets/video/brickbattle.mp4', title: 'BrickBattle prototype demo', withSound: true },
+    ],
     image: 'assets/web/lego.webp',
     imageCaption: 'The BrickBattle prototype in its simulated hybrid test setup.',
     gallery: [
@@ -280,6 +299,9 @@ const previousProjects = [
     category: "Eksperimentel Systemudvikling",
     summary: "A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.",
     title: 'Designing an App for Vinstuen, Aarhus',
+    videos: [
+      { src: 'assets/video/vinstuen.mp4?v=2', title: 'Vinstuen app walkthrough' },
+    ],
     image: 'assets/web/vinstuen.webp',
     imageCaption: 'A selection of screens from the Vinstuen app design.',
     imageAlt: "A group of mobile screens from the Vinstuen app design",
@@ -298,6 +320,9 @@ const previousProjects = [
     category: 'Physical Computing',
     summary: "A physical code-breaking game where solving a four-color sequence unlocks a vault.",
     title: "ColorVault: Designing and Building a Toy",
+    videos: [
+      { src: 'assets/video/colorvault-from-90s.mp4', title: 'ColorVault prototype demo', portrait: true },
+    ],
     image: 'assets/web/codebreaker.webp',
     imageCaption: "The ColorVault prototype with its display, vault door and colored blocks.",
     imageAlt: "Two views of the completed ColorVault toy",
@@ -316,6 +341,9 @@ const previousProjects = [
     category: 'IT Produktdesignprojekt',
     summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
     title: 'GlazeMate: Organizing Ceramic Glazes',
+    videos: [
+      { src: 'assets/video/glazemate-web.mp4', title: 'GlazeMate prototype demo', portrait: true },
+    ],
     image: 'assets/web/glaze.webp',
     imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
     imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
@@ -334,6 +362,9 @@ const previousProjects = [
     category: 'Grundlæggende IT-produktdesign',
     summary: "A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.",
     title: 'Study Lamp for LynFabrikken',
+    videos: [
+      { src: 'assets/video/lynfabrikken-lamp.mp4', title: 'LynFabrikken study lamp demo' },
+    ],
     image: 'assets/web/lampe.webp',
     imageCaption: 'The study lamp prototype at LynFabrikken.',
     imageAlt: "The suspended planter-shaped lamp with greenery and spotlights",
@@ -550,6 +581,55 @@ function renderGallery(gallery, project) {
   }
 }
 
+function renderProjectVideos(section, videos) {
+  for (const clip of videos) {
+    const figure = document.createElement('figure');
+    figure.className = 'case-video';
+    if (clip.portrait) figure.classList.add('case-video-portrait');
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.muted = !clip.withSound;
+    video.defaultMuted = !clip.withSound;
+    video.preload = 'none';
+    video.src = clip.src;
+    video.setAttribute('aria-label', clip.title || 'Project video');
+    if (clip.poster) video.poster = clip.poster;
+
+    if (clip.captions) {
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.src = clip.captions;
+      track.srclang = clip.captionsLang || 'en';
+      track.label = clip.captionsLabel || 'Captions';
+      video.append(track);
+    }
+
+    figure.append(video);
+    if (clip.caption || clip.title) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = clip.caption || clip.title;
+      figure.append(caption);
+    }
+    section.append(figure);
+  }
+}
+
+let caseVideoObserver = null;
+function observeCaseVideos() {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  caseVideoObserver = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (dialog.open && intersectionRatio >= 0.45) {
+        target.play().catch(() => {});
+      } else {
+        target.pause();
+      }
+    }
+  }, { root: dialog, threshold: 0.45 });
+  for (const video of caseBody.querySelectorAll('video')) caseVideoObserver.observe(video);
+}
+
 function openProject(project, button) {
   opener = button;
   caseBody.innerHTML = `
@@ -558,6 +638,7 @@ function openProject(project, button) {
       <h2 id="caseTitle"></h2>
       <p class="case-intro"></p>
       <div class="case-gallery"></div>
+      ${project.videos?.length ? '<section class="case-videos" aria-label="Project videos"><h3>Video</h3><div class="case-video-grid"></div></section>' : ''}
       ${page === 'work' ? `<div class="case-columns">
         <div><h3>Challenge</h3><p class="case-challenge"></p></div>
         <div><h3>Process</h3><p class="case-process"></p></div>
@@ -570,6 +651,7 @@ function openProject(project, button) {
   content.querySelector('#caseTitle').textContent = project.title;
   content.querySelector('.case-intro').textContent = project.intro;
   renderGallery(content.querySelector('.case-gallery'), project);
+  if (project.videos?.length) renderProjectVideos(content.querySelector('.case-video-grid'), project.videos);
   if (page === 'work') {
     content.querySelector('.case-challenge').textContent = project.challenge;
     content.querySelector('.case-process').textContent = project.process;
@@ -596,6 +678,7 @@ function openProject(project, button) {
   clearPointerTrail();
   dialog.showModal();
   dialog.scrollTop = 0;
+  if (project.videos?.length) observeCaseVideos();
 }
 
 if (page === 'work') {
@@ -618,6 +701,9 @@ if (dialog) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    caseVideoObserver?.disconnect();
+    caseVideoObserver = null;
+    for (const video of caseBody.querySelectorAll('video')) video.pause();
     if (!opener) return;
     opener.focus();
     const card = opener.closest('.project, .award-photo');

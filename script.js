@@ -381,6 +381,35 @@ const previousProjects = [
 
 // VISNING OG INTERAKTION — koden herunder genbruger ét layout til alle projekter.
 const fullName = `${site.firstName} ${site.lastName}`;
+const themeSwitch = document.getElementById('theme-switch');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeSwitch.setAttribute('aria-checked', String(dark));
+  themeColor.content = dark ? '#1c1720' : '#f1e8eb';
+}
+
+if (themeSwitch) {
+  let dark = false;
+  try {
+    dark = localStorage.getItem('portfolio-theme') === 'dark';
+  } catch {
+    // Knappen fungerer også uden adgang til browserens lager.
+  }
+  applyTheme(dark);
+  themeSwitch.hidden = false;
+  themeSwitch.addEventListener('click', () => {
+    dark = !dark;
+    applyTheme(dark);
+    try {
+      localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    } catch {
+      // Temaet gælder stadig på den åbne side.
+    }
+  });
+}
+
 const page = document.body.dataset.page;
 const pageTitle = { work: 'Portfolio', about: 'About', volunteer: 'Voluntary Work' };
 document.title = `${fullName} | ${pageTitle[page]}`;

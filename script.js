@@ -69,8 +69,10 @@ const volunteerRoles = [
     title: 'SOFA',
     category: 'Since 2025',
     summary: 'Website and information screen',
-    intro: 'I look after the website for SOFA, the social events association for IT Product Development. I keep the site up to date and build pages for the programme’s information screen.',
+    intro: 'I look after the website for SOFA, the social and academic association for IT Product Development students. Alongside keeping the site up to date and building pages for the programme’s information screen, I built a new website for the association.',
     gallery: [{ src: 'assets/volunteer/sofa/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
+    link: 'https://preview.sofa-it.dk/',
+    linkLabel: 'Preview the new SOFA website ↗',
   },
   {
     title: 'KapselKOOR',
@@ -117,6 +119,23 @@ const volunteerRoles = [
 
 // CURRENT WORK — igangværende projekter.
 const currentProjects = [
+  {
+    title: 'SOFA 2.0',
+    category: 'Web development',
+    summary: 'A new website for SOFA, the student association for IT Product Development.',
+    image: 'assets/projects/sofa-website/cover.webp',
+    imageAlt: 'SOFA homepage with a purple navigation bar, an introduction and the association logo',
+    imageCaption: 'The homepage introduces SOFA and links to the main sections of the site.',
+    gallery: [
+      { src: 'assets/projects/sofa-website/merchandise.webp', alt: 'SOFA merchandise page with information about ordering shirts', caption: 'The merchandise page explains how to order a shirt and where to find updates.' },
+    ],
+    intro: 'As SOFA’s web lead, I built a new website for the students who use the association and the volunteers who run it.',
+    challenge: 'The site needed to serve people looking for different things, from finding an event to contacting the board or ordering a shirt.',
+    process: 'I built a homepage that introduces the association and gave events, merchandise and contact information their own pages in the main menu.',
+    outcome: 'The preview brings the association’s practical information and activities together in one place.',
+    link: 'https://preview.sofa-it.dk/',
+    linkLabel: 'Preview the SOFA website ↗',
+  },
   {
     cardCategory: 'Creating Wearables',
     summary: "Three connected leather wristbands for taking turns and reacting without interrupting a conversation.",

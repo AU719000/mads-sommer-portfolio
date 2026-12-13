@@ -13,7 +13,7 @@ const site = {
   firstName: 'Mads',
   lastName: 'Sommer',
   location: copy('Aarhus, Denmark', 'Aarhus, Danmark'),
-  intro: copy('IT Product Development student at Aarhus University. I work with physical prototypes, UX/UI and design research.', 'Jeg læser IT-produktudvikling på Aarhus Universitet. Jeg arbejder med fysiske prototyper, UX/UI og designresearch.'),
+  intro: copy('I study IT Product Development at Aarhus University. I build physical prototypes and websites and test them with the people who’ll use them.', 'Jeg læser IT-produktudvikling på Aarhus Universitet. Jeg bygger fysiske prototyper og hjemmesider og lader brugerne prøve dem.'),
   photo: 'assets/site/mads-tivoli.jpg', // Brug '' for at skjule fotoet.
   photoAlt: copy('Mads in sunglasses and a pink shirt blowing soap bubbles at Tivoli', 'Mads med solbriller og lyserød skjorte blæser sæbebobler i Tivoli'),
   // ABOUT ME — bio, arbejdsform, frivilligt engagement og kontakt.
@@ -21,8 +21,8 @@ const site = {
   aboutPhoto: 'assets/site/mads-doorway.jpg',
   aboutPhotoAlt: copy('Mads in a pink striped shirt standing in a doorway', 'Mads står i en døråbning iført en lyserød stribet skjorte'),
   // Tomme kontaktfelter viser pladsholdere.
-  about: copy('I’m Mads, an IT Product Development student at Aarhus University. I like taking an idea from a rough sketch to something people can hold, try, and respond to.', 'Jeg hedder Mads og læser IT-produktudvikling på Aarhus Universitet. Jeg kan godt lide at tage en idé fra en grov skitse til noget, folk kan holde i hånden, prøve og give feedback på.'),
-  aboutMaking: copy('For my bachelor project, TeamaGotchi, I designed and built handheld devices that help study groups check in before working together. I made the casings, assembled the electronics, and helped shape how people use the devices. Across my group projects, my role often centers on building the prototype so we have something concrete to try together.', 'Til mit bachelorprojekt TeamaGotchi designede og byggede jeg håndholdte enheder, som hjælper studiegrupper med at tjekke ind, før de går i gang. Jeg lavede kabinetterne, samlede elektronikken og var med til at forme interaktionen. I gruppearbejde bygger jeg ofte prototypen, så vi har noget konkret at prøve sammen.'),
+  about: copy('I’m Mads and I study IT Product Development at Aarhus University. In group projects, I often build the first working prototype so we can try the idea out.', 'Jeg hedder Mads og læser IT-produktudvikling på Aarhus Universitet. I gruppeprojekter bygger jeg ofte den første fungerende prototype, så vi kan prøve idéen af.'),
+  aboutMaking: copy('I usually build something early so I can see what works in practice. For TeamaGotchi, I made the handheld cases and assembled the electronics. For BrickBattle, I built the browser interface and programmed the lights. On Water Portrait, conversations with residents in Nye helped me decide what the display should show at a glance and what belonged in the app.', 'Jeg bygger gerne noget tidligt, så jeg kan se, hvad der virker i praksis. Til TeamaGotchi lavede jeg kabinetterne og samlede elektronikken. Til BrickBattle byggede jeg brugerfladen og programmerede lyset. I Water Portrait hjalp samtaler med beboere i Nye mig med at afgøre, hvad man skulle kunne aflæse på displayet med det samme, og hvad der hørte til i appen.'),
   aboutCommunity: copy('I’m involved in student life through IT tutoring, IT-camp for piger, SOFA, and Kapsejlads planning. I received the Årets Ildsjæl award at Frivillig Galla 2026 for my voluntary work.', 'Jeg er en del af studielivet som IT-tutor og gennem IT-camp for piger, SOFA og planlægningen af Kapsejlads. Til Frivillig Galla 2026 blev jeg kåret til Årets Ildsjæl for mit frivillige arbejde.'),
   email: 'madssomski@gmail.com',
   phone: '+4520164271', // Skriv fx et nummer inkl. landekode.
@@ -36,7 +36,7 @@ const site = {
 const volunteerAward = {
   title: 'Årets Ildsjæl',
   category: 'Frivillig Galla 2026',
-  intro: copy('I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work. On this page, you can see some of the communities I volunteer with, from student tutoring and IT-camp for piger to SOFA and Kapsejlads planning.', 'Til Frivillig Galla 2026 blev jeg kåret til Årets Ildsjæl for mit frivillige arbejde. Her kan du se nogle af de fællesskaber, jeg er en del af, fra tutorholdet og IT-camp for piger til SOFA og Kapsejlads.'),
+  intro: copy('I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work.', 'Til Frivillig Galla 2026 blev jeg kåret til Årets Ildsjæl for mit frivillige arbejde.'),
   image: 'assets/volunteer/aarets-ildsjael/cover.jpg',
   imageCaption: 'Frivillig Galla 2026.',
   imageAlt: copy('Mads holding a bouquet at Frivillig Galla 2026', 'Mads med en blomsterbuket til Frivillig Galla 2026'),
@@ -83,7 +83,7 @@ const volunteerRoles = [
     title: 'KapselKOOR',
     category: copy('2026 to 2027', '2026 til 2027'),
     summary: 'PR for Kapsejlads',
-    intro: copy('I’m on the KapselKOOR PR team for 2026 to 2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.', 'Jeg er med i KapselKOORs PR-gruppe i 2026 og 2027. Arbejdet er lige begyndt, og det meste af arbejdet med PR og sociale medier er planlagt til foråret 2027.'),
+    intro: copy('I’m on the KapselKOOR PR team for 2026 to 2027. Most of our promotion and social media work is planned for spring 2027.', 'Jeg er med i KapselKOORs PR-gruppe i 2026 og 2027. Det meste af vores arbejde med PR og sociale medier ligger i foråret 2027.'),
     gallery: [{ src: 'assets/volunteer/kapselkoor/kapsel.webp', alt: copy('Person wearing a KapselKOOR crew shirt', 'Person i en KapselKOOR-trøje'), caption: copy('KapselKOOR at Kapsejlads.', 'KapselKOOR til Kapsejlads.') }],
   },
 ];
@@ -92,7 +92,7 @@ const volunteerRoles = [
 // Kopiér et helt objekt inkl. kommaet efter }, og sæt det ind i den ønskede liste.
 // Rækkefølgen her er rækkefølgen på siden. Flyt et objekt mellem listerne for at flytte kortet.
 //
-// title         Projektnavnet på kortet og i casevinduet.
+// title         Projektnavnet i casevinduet. Brug cardTitle for en kortere titel på kortet.
 // category      Kategori i casen. Brug cardCategory til en kortere kategori på kortet (valgfrit).
 // summary       Den korte beskrivelse på kortet.
 // image         Billedsti til både kort og case. Brug '' for at vise pladsholderen.
@@ -126,6 +126,8 @@ const volunteerRoles = [
 const currentProjects = [
   {
     title: 'SOFA 2.0',
+    role: copy('I built and maintain the website, including the Danish and English versions.', 'Jeg byggede og vedligeholder hjemmesiden, som findes på dansk og engelsk.'),
+    result: copy('The bilingual site is live at sofa-it.dk.', 'Den tosprogede hjemmeside er i drift på sofa-it.dk.'),
     category: copy('Web development', 'Webudvikling'),
     summary: copy('A bilingual website for SOFA, the student association for IT Product Development.', 'En tosproget hjemmeside for SOFA, studenterforeningen på IT-produktudvikling.'),
     image: 'assets/projects/sofa-website/cover.webp',
@@ -146,6 +148,7 @@ const currentProjects = [
     summary: copy("Three connected leather wristbands for taking turns and reacting without interrupting a conversation.", 'Tre forbundne læderarmbånd, der hjælper folk med at tage ordet og reagere uden at afbryde samtalen.'),
     imageAlt: copy("YourTurn wristbands worn during a group conversation", 'YourTurn-armbånd i brug under en gruppesamtale'),
     category: copy('Physical computing / Interaction design', 'Fysisk computing / Interaktionsdesign'),
+    cardTitle: 'YourTurn',
     title: copy("Soft Wearables: YourTurn", 'Bløde wearables: YourTurn'),
     image: 'assets/projects/yourturn/cover.webp',
     imageCaption: copy('Trying the YourTurn wristbands in a group conversation.', 'Vi prøver YourTurn-armbåndene i en gruppesamtale.'),
@@ -173,10 +176,10 @@ const currentProjects = [
       { src: 'assets/projects/eurovision/eurovision-bloc-points.webp', alt: copy('Grouped bar chart comparing extra points awarded within voting blocs', 'Grupperet søjlediagram over ekstra point inden for stemmeblokkene'), caption: copy('Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.', 'Point inden for blokkene: Søjlerne viser, hvor meget ekstra støtte landene giver deres egen blok under forskellige stemmesystemer.') },
       { src: 'assets/projects/eurovision/eurovision-jury-televote.webp', alt: copy('Scatter plot comparing jury and televote scores, with Sweden selected', 'Punktdiagram, der sammenligner juryens og seernes point, med Sverige valgt'), caption: copy('Jury versus televote: the diagonal marks equal scores from the two voting groups.', 'Jury mod seere: Diagonalen markerer lige mange point fra de to grupper.') },
     ],
-    intro: copy('Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.', 'Interaktive kort og visualiseringer gør det muligt at udforske årtiers stemmerelationer i Eurovision.'),
+    intro: copy('Who tends to give whom points in Eurovision? We looked at votes from 1956 to 2023.', 'Hvem giver typisk point til hvem i Eurovision? Vi undersøgte stemmerne fra 1956 til 2023.'),
     challenge: copy('Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?', 'Stemmemønstrene ændrer sig på tværs af lande, årtier og stemmesystemer. Hvordan kan man opdage sammenhænge uden at fare vild i tallene?'),
-    process: copy('We worked with Eurovision voting data from 1956 to 2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.', 'Vi arbejdede med stemmedata fra Eurovision fra 1956 til 2023 og undersøgte geografiske mønstre. Vi byggede interaktionen, så man først får et overblik og derefter kan gå i detaljer. Man kan udforske data på et kort og filtrere efter tid og stemmetype.'),
-    outcome: copy('An interactive web visualization where people can explore geographic patterns in Eurovision voting.', 'En interaktiv webvisualisering, hvor man kan udforske geografiske mønstre i Eurovisions stemmer.'),
+    process: copy('We grouped countries that often give one another higher scores and mapped those voting blocs. We added filters for time period and vote type.', 'Vi grupperede lande, der ofte giver hinanden flere point, og viste stemmeblokkene på et kort. Vi tilføjede filtre for periode og stemmetype.'),
+    outcome: copy('The charts show how much extra support countries give their own bloc and where jury and viewer scores differ.', 'Diagrammerne viser, hvor mange ekstra point landene giver deres egen blok, og hvor juryens og seernes point afviger.'),
     note: copy('University group project. The image is an illustration of voting relationships.', 'Gruppeprojekt på universitetet. Billedet illustrerer stemmerelationerne.'),
     link: 'https://mikkelflassen.github.io/DataViz/index.html', linkLabel: copy('Open live project ↗', 'Åbn projektet ↗'),
   },
@@ -185,6 +188,7 @@ const currentProjects = [
     summary: copy('A shape-changing display and app that show how a household in Nye uses its two water supplies.', 'Et display, der skifter form, og en app viser, hvordan en husstand i Nye bruger sine to vandforsyninger.'),
     imageAlt: copy('Concept sketch of blue and lilac accordion forms rising to different heights on a shared base', 'Konceptskitse med blå og lilla harmonikaformer, der hæver sig til forskellige højder på en fælles base'),
     category: copy('Sustainable design / Research', 'Bæredygtigt design / Research'),
+    cardTitle: 'Water Portrait',
     title: copy('Water Portrait: Water Awareness in Nye', 'Water Portrait: Vandforbrug i Nye'),
     image: 'assets/projects/water-portrait/cover.webp',
     imageCaption: copy('The blue form shows drinking water use and the lilac form shows secondary water use. Both rise on the same scale as litres add up during the week.', 'Den blå form viser forbruget af drikkevand, og den lilla viser forbruget af sekundavand. De stiger efter samme skala, efterhånden som literne hober sig op i ugens løb.'),
@@ -210,6 +214,8 @@ const previousProjects = [
     cardCategory: copy('Bachelor project', 'Bachelorprojekt'),
     summary: copy('A handheld check-in system that helps university study groups talk about workload and how they are working together.', 'Et håndholdt system, der hjælper studiegrupper med at tale om arbejdsbyrde og samarbejde.'),
     title: 'TeamaGotchi',
+    role: copy('I designed the handheld devices, made the cases and assembled the electronics.', 'Jeg designede de håndholdte enheder, fremstillede kabinetterne og samlede elektronikken.'),
+    result: copy('16 of 18 participants said the prototype made it easier to start a conversation about their study group.', '16 ud af 18 deltagere syntes, at prototypen gjorde det lettere at få en samtale i gang om deres studiegruppe.'),
     videos: [
       { src: 'assets/projects/teamagotchi/teamagotchi-web.mp4', title: copy('TeamaGotchi prototype demo', 'Demonstration af TeamaGotchi-prototypen'), portrait: true },
     ],
@@ -282,10 +288,13 @@ const previousProjects = [
   {
     category: copy('Multimodal Interaction', 'Multimodal interaktion'),
     summary: copy("A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.", 'Et browserspil inspireret af sænke slagskibe med fysisk lys og lyd til hybride møder.'),
+    cardTitle: 'BrickBattle',
     title: copy("BrickBattle: A Multimodal Icebreaker for LEGO", 'BrickBattle: En multimodal icebreaker for LEGO'),
+    role: copy('I built the browser interface, 3D-printed the kit and programmed the Arduino controls.', 'Jeg byggede brugerfladen, 3D-printede delene og programmerede Arduino-styringen.'),
+    result: copy('In a simulated hybrid meeting, players responded best to light and sound together.', 'I vores simulerede hybridmøde fungerede lys og lyd sammen bedst for deltagerne.'),
     playable: 'brickbattle',
     videos: [
-      { src: 'assets/projects/brickbattle/brickbattle.mp4', title: copy('BrickBattle prototype demo', 'Demonstration af BrickBattle-prototypen'), withSound: true },
+      { src: 'assets/projects/brickbattle/brickbattle.mp4', title: copy('BrickBattle prototype demo', 'Demonstration af BrickBattle-prototypen') },
     ],
     image: 'assets/projects/brickbattle/cover.webp',
     imageCaption: copy('The BrickBattle prototype in its simulated hybrid test setup.', 'BrickBattle-prototypen i opstillingen til vores simulerede hybride møder.'),
@@ -303,6 +312,7 @@ const previousProjects = [
   {
     category: copy('Design as Products, Services, Systems and Experiences', 'Design som Produkter, Services, Systemer og Oplevelser'),
     summary: copy("A series of hair dryer redesigns exploring different design movements and a repairable alternative.", 'En række bud på en ny hårtørrer med afsæt i forskellige designretninger og et forslag, der kan repareres.'),
+    cardTitle: copy('Hair Dryer Design Studies', 'Hårtørrer gennem tiden'),
     title: copy('Designing a Hair Dryer for Different Time Periods', 'Design af en hårtørrer gennem forskellige tidsperioder'),
     image: 'assets/projects/hair-dryer/cover.webp',
     imageCaption: copy('The Ulm School study shows variations on the same hair dryer concept.', 'Studiet af Ulm-skolen viser variationer over det samme hårtørrerkoncept.'),
@@ -323,6 +333,7 @@ const previousProjects = [
   {
     category: copy('Experimental Systems Development', 'Eksperimentel Systemudvikling'),
     summary: copy("A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.", 'En webapp-prototype, der samler reservationer, beskeder og glemte sager for en bar i Aarhus.'),
+    cardTitle: copy('The Vinstuen App', 'Vinstuens app'),
     title: copy('Designing an App for Vinstuen, Aarhus', 'Design af en app til Vinstuen i Aarhus'),
     videos: [
       { src: 'assets/projects/vinstuen/vinstuen.mp4?v=2', title: copy('Vinstuen app walkthrough', 'Gennemgang af Vinstuens app') },
@@ -344,6 +355,7 @@ const previousProjects = [
   {
     category: copy('Physical Computing', 'Fysisk computing'),
     summary: copy("A physical code-breaking game where solving a four-color sequence unlocks a vault.", 'Et fysisk spil, hvor man skal knække en kode på fire farver for at åbne en boks.'),
+    cardTitle: 'ColorVault',
     title: copy("ColorVault: Designing and Building a Toy", 'ColorVault: Design og bygning af et stykke legetøj'),
     playable: 'colorvault',
     videos: [
@@ -366,6 +378,7 @@ const previousProjects = [
   {
     category: copy('IT Product Design Project', 'IT Produktdesignprojekt'),
     summary: copy("An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.", 'En hylde med RFID, der hjælper keramikere med at finde den rigtige glasur og sætte spanden tilbage på plads.'),
+    cardTitle: 'GlazeMate',
     title: copy('GlazeMate: Organizing Ceramic Glazes', 'GlazeMate: Orden i keramikglasurerne'),
     videos: [
       { src: 'assets/projects/glazemate/glazemate-web.mp4', title: copy('GlazeMate prototype demo', 'Demonstration af GlazeMate-prototypen'), portrait: true },
@@ -457,7 +470,7 @@ if (page === 'work' || page === 'volunteer') {
       <img class="project-image" alt="">
       <p class="project-type"></p>
       <div class="project-copy">
-        <h3><button type="button" aria-haspopup="dialog"><span aria-hidden="true">↗</span></button></h3>
+        <h3><button type="button" aria-haspopup="dialog"><span class="case-chevron" aria-hidden="true"></span></button></h3>
         <p></p>
       </div>
     </article>
@@ -499,11 +512,16 @@ function annotatePhoto(image, arrow, fit) {
   wrapper.append(image, overlay);
 }
 
-function renderProjects(projects, grid, eagerCount = 0) {
+function projectId(project) {
+  return project.playable || project.image?.match(/^assets\/projects\/([^/]+)\//)?.[1];
+}
+
+function renderProjects(projects, grid, eagerCount = 0, featured = false) {
   grid.replaceChildren();
   for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
-    if (project.playable) card.querySelector('.project').id = project.playable;
+    const id = projectId(project);
+    if (id) card.querySelector('.project').id = id;
     const image = card.querySelector('img');
     if (project.imageFit === 'contain') image.classList.add('project-image-contained');
     image.loading = index < eagerCount ? 'eager' : 'lazy';
@@ -512,10 +530,10 @@ function renderProjects(projects, grid, eagerCount = 0) {
     const coverArrow = !project.image && project.gallery?.[0]?.arrow;
     if (coverArrow) annotatePhoto(image, coverArrow, 'slice');
     card.querySelector('.project-type').textContent = project.cardCategory || project.category;
-    card.querySelector('.project-copy p').textContent = project.summary;
+    card.querySelector('.project-copy p').textContent = featured ? project.role : project.summary;
 
     const button = card.querySelector('.project-copy button');
-    button.prepend(`${project.title} `);
+    button.prepend(`${project.cardTitle || project.title} `);
     button.addEventListener('click', () => openProject(project, button));
     if (project.playable) {
       const play = document.createElement('button');
@@ -666,8 +684,8 @@ function createColorVault() {
   game.innerHTML = `
     <h3 id="vault-title">${label('Play ColorVault', 'Spil ColorVault')}</h3>
     <p id="vault-rules">${label(
-      'Drag four different colors into the slots. You have eight tries. After each guess, you’ll see how many colors are in the right place and how many belong somewhere else.',
-      'Træk fire forskellige farver ind i felterne. Du har otte forsøg. Efter hvert gæt får du at vide, hvor mange der står rigtigt, og hvor mange der hører til på en anden plads.',
+      'Drag four different blocks into the slots, or use Tab and Enter to add them. You have eight guesses. Each guess shows how many colors are in the right place and how many belong somewhere else.',
+      'Træk fire forskellige klodser ind i felterne, eller vælg dem med Tab og Enter. Du har otte gæt. Efter hvert gæt kan du se, hvor mange farver der står rigtigt, og hvor mange der hører til på en anden plads.',
     )}</p>
     <div class="vault-layout">
       <div class="vault-shell" aria-hidden="true">
@@ -1163,24 +1181,42 @@ function createBrickBattle() {
 
 function openProject(project, button) {
   opener = button;
+  const id = projectId(project);
+  if (id && location.hash !== `#${id}` && location.hash !== `#project-${id}`) {
+    history.pushState({ portfolioCase: true }, '', `#project-${id}`);
+  }
   caseBody.innerHTML = `
     <div class="case-content">
       <div class="case-eyebrow"></div>
       <h2 id="caseTitle"></h2>
       <p class="case-intro"></p>
-      <div class="case-gallery"></div>
-      ${project.videos?.length ? `<section class="case-videos" aria-label="${text(ui.videos)}"><h3>Video</h3><div class="case-video-grid"></div></section>` : ''}
+      <div class="case-overview" hidden></div>
       ${page === 'work' ? `<div class="case-columns">
         <div><h3>${text(ui.challenge)}</h3><p class="case-challenge"></p></div>
         <div><h3>${text(ui.process)}</h3><p class="case-process"></p></div>
         <div><h3>${text(ui.outcome)}</h3><p class="case-outcome"></p></div>
       </div>` : ''}
+      <div class="case-gallery"></div>
+      ${project.videos?.length ? `<section class="case-videos" aria-label="${text(ui.videos)}"><h3>Video</h3><div class="case-video-grid"></div></section>` : ''}
     </div>`;
 
   const content = caseBody.querySelector('.case-content');
   content.querySelector('.case-eyebrow').textContent = project.category;
   content.querySelector('#caseTitle').textContent = project.title;
   content.querySelector('.case-intro').textContent = project.intro;
+  const overview = content.querySelector('.case-overview');
+  if (project.role) {
+    for (const [heading, value] of [[ui.myRole, project.role], [ui.outcome, project.result]]) {
+      const item = document.createElement('div');
+      const title = document.createElement('h3');
+      const paragraph = document.createElement('p');
+      title.textContent = text(heading);
+      paragraph.textContent = value;
+      item.append(title, paragraph);
+      overview.append(item);
+    }
+    overview.hidden = false;
+  }
   const gallery = content.querySelector('.case-gallery');
   if (project.playable === 'colorvault') gallery.before(createColorVault());
   if (project.playable === 'brickbattle') gallery.before(createBrickBattle());
@@ -1199,7 +1235,7 @@ function openProject(project, button) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = project.linkLabel || text(ui.openProject);
-    content.append(link);
+    overview.after(link);
   }
 
   if (project.note) {
@@ -1410,7 +1446,11 @@ dialog?.addEventListener('close', clearTitleSpotlight);
 
 // Sprog til menuer, knapper og andre tekster, som genbruges på tværs af sider.
 const ui = {
-  tryColorVault: copy('Try the ColorVault game', 'Prøv ColorVault-spillet'),
+  seeWork: copy('See selected work', 'Se udvalgte projekter'),
+  selectedWork: copy('Selected work', 'Udvalgte projekter'),
+  getInTouch: copy('Get in touch', 'Kontakt mig'),
+  myRole: copy('My role', 'Min rolle'),
+  tryColorVault: copy('Try ColorVault', 'Prøv ColorVault'),
   tryBrickBattle: copy('Try BrickBattle', 'Prøv BrickBattle'),
   skip: copy('Skip to content', 'Gå til indhold'),
   workNav: copy('My Work', 'Mine projekter'),
@@ -1426,7 +1466,7 @@ const ui = {
   volunteerFirst: copy('Voluntary', 'Frivilligt'),
   volunteerLast: copy('Work', 'arbejde'),
   making: copy('How I work', 'Sådan arbejder jeg'),
-  community: copy('Beyond the workshop', 'Uden for værkstedet'),
+  community: copy('Voluntary work', 'Frivilligt arbejde'),
   workLink: copy('See my projects ↗', 'Se mine projekter ↗'),
   volunteerLink: copy('See my voluntary work ↗', 'Se mit frivillige arbejde ↗'),
   contact: copy('Contact', 'Kontakt'),
@@ -1540,6 +1580,7 @@ function renderLanguage() {
     ];
 
     for (const contact of contactLinks) {
+      if (contact.title === 'CV' && !contact.href) continue;
       const item = document.createElement('div');
       const title = document.createElement('dt');
       title.textContent = contact.title;
@@ -1576,16 +1617,25 @@ function renderLanguage() {
   }
 
   if (page === 'work') {
-    renderProjects(translateContent(currentProjects), document.getElementById('current-projects'), 3);
-    renderProjects(translateContent(previousProjects), document.getElementById('previous-projects'));
+    const featuredIds = ['teamagotchi', 'sofa-website', 'brickbattle'];
+    const current = translateContent(currentProjects);
+    const previous = translateContent(previousProjects);
+    const projects = [...current, ...previous];
+    renderProjects(featuredIds.map(id => projects.find(project => projectId(project) === id)), document.getElementById('featured-projects'), 3, true);
+    renderProjects(current.filter(project => !featuredIds.includes(projectId(project))), document.getElementById('current-projects'));
+    renderProjects(previous.filter(project => !featuredIds.includes(projectId(project))), document.getElementById('previous-projects'));
   } else if (page === 'volunteer') {
     const award = translateContent(volunteerAward);
     const awardButton = document.getElementById('award-title');
     awardButton.textContent = award.title;
     document.getElementById('award-event').textContent = award.category;
-    const awardImage = document.getElementById('award-image');
+    const awardPhoto = document.querySelector('.award-photo');
+    const awardImage = awardPhoto.querySelector('img') || document.createElement('img');
+    awardImage.width = 859;
+    awardImage.height = 1050;
     awardImage.src = award.image;
     awardImage.alt = award.imageAlt;
+    if (!awardImage.isConnected) awardPhoto.prepend(awardImage);
     renderProjects(translateContent(volunteerRoles), document.getElementById('volunteer-roles'), 2);
   }
 }
@@ -1604,30 +1654,36 @@ if (page === 'work') {
   const gameLinks = document.querySelectorAll('.intro-game-links a');
   const gameHashes = new Set(Array.from(gameLinks, link => link.hash));
 
-  function openGameFromLink() {
-    if (!gameHashes.has(location.hash) || dialog.open) return;
-    const card = document.getElementById(location.hash.slice(1));
+  function openLinkedProject() {
+    const isGame = gameHashes.has(location.hash);
+    const id = isGame ? location.hash.slice(1) : location.hash.match(/^#project-([a-z0-9-]+)$/)?.[1];
+    if (!id) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    if (dialog.open) return;
+    const card = document.getElementById(id);
     if (!card) return;
     card.scrollIntoView({ block: 'center' });
     card.querySelector('.project-copy button').click();
-    focusProjectGame();
+    if (isGame) focusProjectGame();
   }
 
-  window.addEventListener('hashchange', openGameFromLink);
+  window.addEventListener('hashchange', openLinkedProject);
   dialog.addEventListener('close', () => {
-    if (gameHashes.has(location.hash)) {
-      history.replaceState(null, '', location.pathname + location.search);
-    }
+    if (!gameHashes.has(location.hash) && !location.hash.startsWith('#project-')) return;
+    if (history.state?.portfolioCase) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
   });
   for (const link of gameLinks) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      openGameFromLink();
+      if (location.hash !== link.hash) history.pushState({ portfolioCase: true }, '', link.hash);
+      openLinkedProject();
     });
   }
-  openGameFromLink();
+  openLinkedProject();
 }
 
 languageButton.hidden = false;

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f1e8eb">
   <meta name="description" content="">
   <title>Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=52">
-  <script src="script.js?v=54" defer></script>
+  <link rel="stylesheet" href="style.css?v=57">
+  <script src="script.js?v=57" defer></script>
 </head>
 <body id="top" data-page="work">
   <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
@@ -36,13 +36,16 @@
         <div class="intro-copy">
           <h1 id="name"><span id="last-name" class="pink-underline"></span></h1>
           <p id="intro-text"></p>
+          <div class="intro-actions">
+            <a class="intro-work" href="#work" data-copy="seeWork">See selected work</a>
+            <a href="about.html#contact-title" data-copy="getInTouch">Get in touch</a>
+          </div>
           <div class="intro-game-links">
             <a class="intro-game-link" href="#colorvault" aria-haspopup="dialog">
               <span class="intro-game-blocks" aria-hidden="true">
                 <span></span><span></span><span></span><span></span>
               </span>
-              <span data-copy="tryColorVault">Try the ColorVault game</span>
-              <span class="intro-game-arrow" aria-hidden="true">↓</span>
+              <span data-copy="tryColorVault">Try ColorVault</span>
             </a>
             <a class="intro-game-link" href="#brickbattle" aria-haspopup="dialog">
               <span class="intro-game-blocks intro-game-board" aria-hidden="true">
@@ -50,7 +53,6 @@
                 <span></span><span></span><span></span><span></span>
               </span>
               <span data-copy="tryBrickBattle">Try BrickBattle</span>
-              <span class="intro-game-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -58,7 +60,12 @@
       </section>
 
       <section id="work" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title"><span class="pink-underline" data-copy="current">Current</span> <span data-copy="projects">Projects</span></h2>
+        <h2 class="section-title" id="work-title" data-copy="selectedWork">Selected work</h2>
+        <div class="project-grid featured-grid" id="featured-projects"></div>
+      </section>
+
+      <section class="previous-work" aria-labelledby="current-work-title">
+        <h2 class="section-title" id="current-work-title"><span class="pink-underline" data-copy="current">Current</span> <span data-copy="projects">Projects</span></h2>
 
         <div class="project-grid" id="current-projects"></div>
       </section>
@@ -72,6 +79,7 @@
 
     <footer class="site-footer">
       <span id="copyright"></span>
+      <a href="about.html#contact-title" data-copy="getInTouch">Get in touch</a>
       <a href="#top" data-copy="back">Back to top ↑</a>
     </footer>
   </div>

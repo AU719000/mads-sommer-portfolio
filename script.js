@@ -502,6 +502,7 @@ function renderProjects(projects, grid, eagerCount = 0) {
   grid.replaceChildren();
   for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
+    if (project.playable === 'colorvault') card.querySelector('.project').id = 'colorvault';
     const image = card.querySelector('img');
     if (project.imageFit === 'contain') image.classList.add('project-image-contained');
     image.loading = index < eagerCount ? 'eager' : 'lazy';
@@ -1096,6 +1097,7 @@ dialog?.addEventListener('close', clearTitleSpotlight);
 
 // Sprog til menuer, knapper og andre tekster, som genbruges på tværs af sider.
 const ui = {
+  tryColorVault: copy('Try the ColorVault game', 'Prøv ColorVault-spillet'),
   skip: copy('Skip to content', 'Gå til indhold'),
   workNav: copy('My Work', 'Mine projekter'),
   volunteerNav: copy('Voluntary Work', 'Frivilligt arbejde'),
@@ -1283,6 +1285,36 @@ if (page === 'work') {
 }
 
 renderLanguage();
+
+if (page === 'work') {
+  function openColorVaultFromLink() {
+    if (location.hash !== '#colorvault' || dialog.open) return;
+    const card = document.getElementById('colorvault');
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    card.querySelector('.project-copy button').click();
+    const heading = document.getElementById('vault-title');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    const header = dialog.querySelector('.dialog-head');
+    dialog.scrollTop += heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+  }
+
+  window.addEventListener('hashchange', openColorVaultFromLink);
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#colorvault') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+  document.getElementById('colorvault-link').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== '#colorvault') history.pushState(null, '', '#colorvault');
+    openColorVaultFromLink();
+  });
+  openColorVaultFromLink();
+}
+
 languageButton.hidden = false;
 languageButton.addEventListener('click', () => {
   language = language === 'da' ? 'en' : 'da';

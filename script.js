@@ -283,6 +283,7 @@ const previousProjects = [
     category: copy('Multimodal Interaction', 'Multimodal interaktion'),
     summary: copy("A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.", 'Et browserspil inspireret af sænke slagskibe med fysisk lys og lyd til hybride møder.'),
     title: copy("BrickBattle: A Multimodal Icebreaker for LEGO", 'BrickBattle: En multimodal icebreaker for LEGO'),
+    playable: 'brickbattle',
     videos: [
       { src: 'assets/projects/brickbattle/brickbattle.mp4', title: copy('BrickBattle prototype demo', 'Demonstration af BrickBattle-prototypen'), withSound: true },
     ],
@@ -502,7 +503,7 @@ function renderProjects(projects, grid, eagerCount = 0) {
   grid.replaceChildren();
   for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
-    if (project.playable === 'colorvault') card.querySelector('.project').id = 'colorvault';
+    if (project.playable) card.querySelector('.project').id = project.playable;
     const image = card.querySelector('img');
     if (project.imageFit === 'contain') image.classList.add('project-image-contained');
     image.loading = index < eagerCount ? 'eager' : 'lazy';
@@ -516,8 +517,30 @@ function renderProjects(projects, grid, eagerCount = 0) {
     const button = card.querySelector('.project-copy button');
     button.prepend(`${project.title} `);
     button.addEventListener('click', () => openProject(project, button));
+    if (project.playable) {
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'project-play';
+      play.setAttribute('aria-haspopup', 'dialog');
+      play.textContent = project.playable === 'colorvault'
+        ? text(copy('Play ColorVault ↗', 'Spil ColorVault ↗'))
+        : text(copy('Play BrickBattle ↗', 'Spil BrickBattle ↗'));
+      play.addEventListener('click', () => {
+        openProject(project, play);
+        focusProjectGame();
+      });
+      card.querySelector('.project').append(play);
+    }
     grid.append(card);
   }
+}
+
+function focusProjectGame() {
+  const heading = caseBody.querySelector('.project-mini-game h3');
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  const header = dialog.querySelector('.dialog-head');
+  dialog.scrollTop += heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
 }
 
 // Galleriet laves først, når casen åbnes. Forsidebilledet er første polaroid.
@@ -638,7 +661,7 @@ function scoreVaultGuess(code, guess) {
 function createColorVault() {
   const label = (en, da) => text(copy(en, da));
   const game = document.createElement('section');
-  game.className = 'vault-game';
+  game.className = 'project-mini-game vault-game';
   game.setAttribute('aria-labelledby', 'vault-title');
   game.innerHTML = `
     <h3 id="vault-title">${label('Play ColorVault', 'Spil ColorVault')}</h3>
@@ -849,6 +872,295 @@ function createColorVault() {
   return game;
 }
 
+const brickBoardSize = 5;
+const brickShipLengths = [3, 2, 1];
+const brickCount = brickShipLengths.reduce((total, length) => total + length, 0);
+let brickAudio;
+
+function brickShipCells(start, length, vertical, occupied) {
+  const axis = vertical ? Math.floor(start / brickBoardSize) : start % brickBoardSize;
+  if (axis + length > brickBoardSize) return [];
+  const step = vertical ? brickBoardSize : 1;
+  const cells = Array.from({ length }, (_, index) => start + index * step);
+  return cells.some(cell => occupied.has(cell)) ? [] : cells;
+}
+
+function playBrickCue(hit, delay = 0) {
+  if (brickAudio?.state !== 'running') return;
+  const start = brickAudio.currentTime + delay;
+  const duration = hit ? .46 : .28;
+  const buffer = brickAudio.createBuffer(1, Math.ceil(brickAudio.sampleRate * duration), brickAudio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  let low = 0;
+  for (let index = 0; index < samples.length; index++) {
+    const time = index / brickAudio.sampleRate;
+    const noise = Math.random() * 2 - 1;
+    low += .08 * (noise - low);
+    if (hit) {
+      const thump = Math.sin(2 * Math.PI * (72 * time - 30 * time * time));
+      samples[index] = (thump * .3 + low * .9 + noise * .14) * Math.exp(-9 * time) * Math.min(1, time * 600);
+    } else {
+      const droplets = Math.sin(2 * Math.PI * (490 * time - 850 * time * time));
+      samples[index] = (noise * .28 + droplets * .07) * Math.exp(-15 * time) * Math.min(1, time * 180);
+    }
+  }
+  const cue = brickAudio.createBufferSource();
+  cue.buffer = buffer;
+  cue.connect(brickAudio.destination);
+  cue.onended = () => cue.disconnect();
+  cue.start(start);
+}
+
+function createBrickBattle() {
+  const label = (en, da) => text(copy(en, da));
+  const game = document.createElement('section');
+  game.className = 'project-mini-game brick-game';
+  game.setAttribute('aria-labelledby', 'brickbattle-title');
+  game.innerHTML = `
+    <h3 id="brickbattle-title" tabindex="-1">${label('Play BrickBattle', 'Spil BrickBattle')}</h3>
+    <p>${label(
+      'Place your three ships, then find the computer’s fleet before it finds yours. Pick a square to shoot. The computer shoots back, and the light tower shows what happened.',
+      'Placér dine tre skibe, og find så computerens flåde, før den finder din. Vælg et felt for at skyde. Computeren skyder tilbage, og lystårnet viser, hvad der skete.',
+    )}</p>
+    <div class="brick-actions brick-placement">
+      <button type="button" class="brick-rotate"></button>
+      <span class="brick-next"></span>
+    </div>
+    <div class="brick-layout">
+      <div class="brick-board-panel">
+        <h4 id="brick-opponent-title">${label('Computer’s board', 'Computerens plade')}</h4>
+        <div class="brick-board brick-opponent" role="group" aria-labelledby="brick-opponent-title"></div>
+      </div>
+      <div class="brick-tower" aria-hidden="true">
+        <span class="brick-lamp" data-lamp="player"></span>
+        <span class="brick-lamp" data-lamp="computer"></span>
+        <span class="brick-tower-base"></span>
+      </div>
+      <div class="brick-board-panel brick-player-panel">
+        <h4 id="brick-player-title">${label('Your board', 'Din plade')}</h4>
+        <div class="brick-board brick-player" role="group" aria-labelledby="brick-player-title"></div>
+      </div>
+    </div>
+    <div class="brick-display" role="status" aria-atomic="true">
+      <p class="brick-status"></p>
+      <p class="brick-score"></p>
+    </div>
+    <div class="brick-actions">
+      <button type="button" class="brick-sound" aria-pressed="false">${label('Sound', 'Lyd')}</button>
+      <button type="button" class="brick-reset">${label('New round', 'Ny runde')}</button>
+    </div>`;
+
+  const opponentBoard = game.querySelector('.brick-opponent');
+  const playerBoard = game.querySelector('.brick-player');
+  const status = game.querySelector('.brick-status');
+  const score = game.querySelector('.brick-score');
+  const sound = game.querySelector('.brick-sound');
+  const placement = game.querySelector('.brick-placement');
+  const rotate = game.querySelector('.brick-rotate');
+  const next = game.querySelector('.brick-next');
+  const lamps = [game.querySelector('[data-lamp="player"]'), game.querySelector('[data-lamp="computer"]')];
+  const positions = Array.from({ length: brickBoardSize ** 2 }, (_, index) => index);
+  const enemyTiles = [];
+  const ownTiles = [];
+  let enemyBricks;
+  let ownBricks;
+  let playerShots;
+  let computerChoices;
+  let playerHits;
+  let computerHits;
+  let finished;
+  let shipIndex;
+  let vertical;
+  let soundOn = false;
+
+  function drawCell(choices) {
+    return choices.splice(Math.floor(Math.random() * choices.length), 1)[0];
+  }
+
+  function placeFleet() {
+    const fleet = new Map();
+    for (const length of brickShipLengths) {
+      const candidates = positions.flatMap(start => [false, true]
+        .map(direction => brickShipCells(start, length, direction, fleet))
+        .filter(cells => cells.length));
+      for (const cell of drawCell(candidates)) fleet.set(cell, length);
+    }
+    return fleet;
+  }
+
+  function paintTile(tile, index, state, mark) {
+    const coordinate = `${String.fromCharCode(65 + index % brickBoardSize)}${Math.floor(index / brickBoardSize) + 1}`;
+    tile.textContent = coordinate;
+    tile.dataset.state = state;
+    tile.setAttribute('aria-label', mark ? `${coordinate}: ${mark}` : coordinate);
+  }
+
+  function updateScore() {
+    score.textContent = label(
+      `Hits: You ${playerHits}/${brickCount} · Computer ${computerHits}/${brickCount}`,
+      `Træffere: Dig ${playerHits}/${brickCount} · Computer ${computerHits}/${brickCount}`,
+    );
+  }
+
+  function markShot(tile, index, hit) {
+    paintTile(tile, index, hit ? 'hit' : 'miss', hit ? label('Hit', 'Træffer') : label('Miss', 'Forbi'));
+  }
+
+  function updatePlacement() {
+    const length = brickShipLengths[shipIndex];
+    placement.hidden = !length;
+    game.classList.toggle('brick-placing', Boolean(length));
+    rotate.textContent = vertical
+      ? label('Vertical ↕', 'Lodret ↕')
+      : label('Horizontal ↔', 'Vandret ↔');
+    rotate.disabled = length === 1;
+    next.textContent = length ? label(
+      `Place the ${length}-square ship on your board.`,
+      `Placér skibet på ${length} ${length === 1 ? 'felt' : 'felter'} på din plade.`,
+    ) : '';
+    for (const index of positions) {
+      const own = ownBricks.get(index);
+      paintTile(ownTiles[index], index, own ? 'brick' : 'empty', own ? label(`${own}-square ship`, `Skib på ${own} ${own === 1 ? 'felt' : 'felter'}`) : '');
+      ownTiles[index].dataset.ship = own || '';
+      if (length) enemyTiles[index].setAttribute('aria-disabled', 'true');
+      else enemyTiles[index].removeAttribute('aria-disabled');
+      enemyTiles[index].tabIndex = length ? -1 : 0;
+      ownTiles[index].tabIndex = length ? 0 : -1;
+      ownTiles[index].setAttribute('aria-disabled', String(!length));
+    }
+    status.textContent = length
+      ? label('Choose the first square on your board.', 'Vælg det første felt på din plade.')
+      : label('Your fleet is ready. Choose a square on the computer’s board.', 'Din flåde er klar. Vælg et felt på computerens plade.');
+  }
+
+  function previewShip(index) {
+    const length = brickShipLengths[shipIndex];
+    const cells = length && index !== null ? brickShipCells(index, length, vertical, ownBricks) : [];
+    for (const [position, tile] of ownTiles.entries()) {
+      tile.classList.toggle('brick-preview', cells.includes(position));
+    }
+  }
+
+  function placeShip(index) {
+    const length = brickShipLengths[shipIndex];
+    if (!length) return;
+    const cells = brickShipCells(index, length, vertical, ownBricks);
+    if (!cells.length) {
+      status.textContent = label('The ship must fit without overlapping another ship.', 'Skibet skal være inden for pladen og må ikke overlappe et andet skib.');
+      return;
+    }
+    for (const cell of cells) ownBricks.set(cell, length);
+    shipIndex++;
+    previewShip(null);
+    updatePlacement();
+    if (!brickShipLengths[shipIndex]) enemyTiles[0].focus();
+  }
+
+  function startRound() {
+    enemyBricks = placeFleet();
+    ownBricks = new Map();
+    shipIndex = 0;
+    vertical = false;
+    playerShots = new Set();
+    computerChoices = [...positions];
+    playerHits = 0;
+    computerHits = 0;
+    finished = false;
+    for (const index of positions) {
+      paintTile(enemyTiles[index], index, 'empty');
+    }
+    for (const lamp of lamps) lamp.dataset.signal = 'idle';
+    previewShip(null);
+    updatePlacement();
+    updateScore();
+  }
+
+  function shoot(index) {
+    if (brickShipLengths[shipIndex] || finished || playerShots.has(index)) return;
+    playerShots.add(index);
+    const hit = enemyBricks.has(index);
+    playerHits += Number(hit);
+    markShot(enemyTiles[index], index, hit);
+    enemyTiles[index].setAttribute('aria-disabled', 'true');
+    lamps[0].dataset.signal = hit ? 'hit' : 'miss';
+    lamps[1].dataset.signal = 'idle';
+
+    const won = playerHits === brickCount;
+    const playerResult = hit ? label('You hit a ship.', 'Du ramte et skib.') : label('You missed.', 'Du skød forbi.');
+    let computerResult = '';
+    let computerHit;
+    if (!won) {
+      const reply = drawCell(computerChoices);
+      computerHit = ownBricks.has(reply);
+      computerHits += Number(computerHit);
+      markShot(ownTiles[reply], reply, computerHit);
+      lamps[1].dataset.signal = computerHit ? 'hit' : 'miss';
+      computerResult = computerHit ? label('The computer hit one of yours.', 'Computeren ramte en af dine.') : label('The computer missed.', 'Computeren skød forbi.');
+    }
+
+    finished = won || computerHits === brickCount;
+    status.textContent = won
+      ? label('You win! You hit every part of the computer’s fleet.', 'Du vinder! Du ramte alle felter i computerens flåde.')
+      : finished
+        ? label('The computer wins. It hit your whole fleet.', 'Computeren vinder. Den ramte hele din flåde.')
+        : `${playerResult} ${computerResult}`;
+    if (finished) {
+      for (const tile of enemyTiles) tile.setAttribute('aria-disabled', 'true');
+      for (const [cell, length] of enemyBricks) {
+        if (!playerShots.has(cell)) {
+          paintTile(enemyTiles[cell], cell, 'brick', label('Hidden ship', 'Skjult skib'));
+          enemyTiles[cell].dataset.ship = length;
+        }
+      }
+    }
+    if (soundOn) {
+      playBrickCue(hit);
+      if (!won) playBrickCue(computerHit, hit ? .49 : .31);
+    }
+    updateScore();
+  }
+
+  for (const index of positions) {
+    const enemyTile = document.createElement('button');
+    enemyTile.type = 'button';
+    enemyTile.addEventListener('click', () => shoot(index));
+    enemyTiles.push(enemyTile);
+    opponentBoard.append(enemyTile);
+    const ownTile = document.createElement('button');
+    ownTile.type = 'button';
+    ownTile.addEventListener('click', () => placeShip(index));
+    ownTile.addEventListener('pointerenter', () => previewShip(index));
+    ownTile.addEventListener('pointerleave', () => previewShip(null));
+    ownTile.addEventListener('focus', () => previewShip(index));
+    ownTile.addEventListener('blur', () => previewShip(null));
+    ownTiles.push(ownTile);
+    playerBoard.append(ownTile);
+  }
+  rotate.addEventListener('click', () => {
+    vertical = !vertical;
+    updatePlacement();
+  });
+
+  sound.addEventListener('click', async () => {
+    if (soundOn) {
+      soundOn = false;
+    } else {
+      try {
+        brickAudio ??= new AudioContext();
+        await brickAudio.resume();
+        soundOn = brickAudio.state === 'running';
+      } catch {
+        status.textContent = label('Sound is unavailable in this browser.', 'Lyd er ikke tilgængelig i denne browser.');
+      }
+    }
+    sound.setAttribute('aria-pressed', String(soundOn));
+    if (soundOn) playBrickCue(false);
+  });
+  game.querySelector('.brick-reset').addEventListener('click', startRound);
+  startRound();
+  return game;
+}
+
 function openProject(project, button) {
   opener = button;
   caseBody.innerHTML = `
@@ -871,6 +1183,7 @@ function openProject(project, button) {
   content.querySelector('.case-intro').textContent = project.intro;
   const gallery = content.querySelector('.case-gallery');
   if (project.playable === 'colorvault') gallery.before(createColorVault());
+  if (project.playable === 'brickbattle') gallery.before(createBrickBattle());
   renderGallery(gallery, project);
   if (project.videos?.length) renderProjectVideos(content.querySelector('.case-video-grid'), project.videos);
   if (page === 'work') {
@@ -1098,6 +1411,7 @@ dialog?.addEventListener('close', clearTitleSpotlight);
 // Sprog til menuer, knapper og andre tekster, som genbruges på tværs af sider.
 const ui = {
   tryColorVault: copy('Try the ColorVault game', 'Prøv ColorVault-spillet'),
+  tryBrickBattle: copy('Try BrickBattle', 'Prøv BrickBattle'),
   skip: copy('Skip to content', 'Gå til indhold'),
   workNav: copy('My Work', 'Mine projekter'),
   volunteerNav: copy('Voluntary Work', 'Frivilligt arbejde'),
@@ -1287,32 +1601,33 @@ if (page === 'work') {
 renderLanguage();
 
 if (page === 'work') {
-  function openColorVaultFromLink() {
-    if (location.hash !== '#colorvault' || dialog.open) return;
-    const card = document.getElementById('colorvault');
+  const gameLinks = document.querySelectorAll('.intro-game-links a');
+  const gameHashes = new Set(Array.from(gameLinks, link => link.hash));
+
+  function openGameFromLink() {
+    if (!gameHashes.has(location.hash) || dialog.open) return;
+    const card = document.getElementById(location.hash.slice(1));
     if (!card) return;
     card.scrollIntoView({ block: 'center' });
     card.querySelector('.project-copy button').click();
-    const heading = document.getElementById('vault-title');
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    const header = dialog.querySelector('.dialog-head');
-    dialog.scrollTop += heading.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12;
+    focusProjectGame();
   }
 
-  window.addEventListener('hashchange', openColorVaultFromLink);
+  window.addEventListener('hashchange', openGameFromLink);
   dialog.addEventListener('close', () => {
-    if (location.hash === '#colorvault') {
+    if (gameHashes.has(location.hash)) {
       history.replaceState(null, '', location.pathname + location.search);
     }
   });
-  document.getElementById('colorvault-link').addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== '#colorvault') history.pushState(null, '', '#colorvault');
-    openColorVaultFromLink();
-  });
-  openColorVaultFromLink();
+  for (const link of gameLinks) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openGameFromLink();
+    });
+  }
+  openGameFromLink();
 }
 
 languageButton.hidden = false;

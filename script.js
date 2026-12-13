@@ -344,6 +344,7 @@ const previousProjects = [
     category: copy('Physical Computing', 'Fysisk computing'),
     summary: copy("A physical code-breaking game where solving a four-color sequence unlocks a vault.", 'Et fysisk spil, hvor man skal knække en kode på fire farver for at åbne en boks.'),
     title: copy("ColorVault: Designing and Building a Toy", 'ColorVault: Design og bygning af et stykke legetøj'),
+    playable: 'colorvault',
     videos: [
       { src: 'assets/projects/colorvault/colorvault-from-90s.mp4', title: copy('ColorVault prototype demo', 'Demonstration af ColorVault-prototypen'), portrait: true },
     ],
@@ -600,6 +601,253 @@ function observeCaseVideos() {
   for (const video of caseBody.querySelectorAll('video')) caseVideoObserver.observe(video);
 }
 
+const vaultColors = [
+  { key: 'A', name: copy('Pink', 'Pink'), fill: '#ff9dcb' },
+  { key: 'B', name: copy('Blue', 'Blå'), fill: '#9ed3ff' },
+  { key: 'C', name: copy('Yellow', 'Gul'), fill: '#ffe080' },
+  { key: 'D', name: copy('Green', 'Grøn'), fill: '#a8e7ae' },
+  { key: 'E', name: copy('Purple', 'Lilla'), fill: '#c4b1f5' },
+  { key: 'F', name: copy('Orange', 'Orange'), fill: '#ffb28e' },
+];
+const vaultCodeLength = 4;
+const vaultAttempts = 8;
+
+function scoreVaultGuess(code, guess) {
+  let exact = 0;
+  const unused = [];
+  const misplaced = [];
+  for (const [index, color] of code.entries()) {
+    if (color === guess[index]) {
+      exact++;
+    } else {
+      unused.push(color);
+      misplaced.push(guess[index]);
+    }
+  }
+  let elsewhere = 0;
+  for (const color of misplaced) {
+    const index = unused.indexOf(color);
+    if (index === -1) continue;
+    unused.splice(index, 1);
+    elsewhere++;
+  }
+  return { exact, elsewhere };
+}
+
+function createColorVault() {
+  const label = (en, da) => text(copy(en, da));
+  const game = document.createElement('section');
+  game.className = 'vault-game';
+  game.setAttribute('aria-labelledby', 'vault-title');
+  game.innerHTML = `
+    <h3 id="vault-title">${label('Play ColorVault', 'Spil ColorVault')}</h3>
+    <p id="vault-rules">${label(
+      'Drag four different colors into the slots. You have eight tries. After each guess, you’ll see how many colors are in the right place and how many belong somewhere else.',
+      'Træk fire forskellige farver ind i felterne. Du har otte forsøg. Efter hvert gæt får du at vide, hvor mange der står rigtigt, og hvor mange der hører til på en anden plads.',
+    )}</p>
+    <div class="vault-layout">
+      <div class="vault-shell" aria-hidden="true">
+        <div class="vault-interior"><span>★</span></div>
+        <div class="vault-door"><span class="vault-wheel"></span></div>
+      </div>
+      <form class="vault-controls" aria-describedby="vault-rules">
+        <div class="vault-display">
+          <div class="vault-slots" role="group" aria-label="${label('Your guess', 'Dit gæt')}"></div>
+          <p class="vault-status" role="status" aria-atomic="true"></p>
+        </div>
+        <div class="vault-palette" role="group" aria-label="${label('Choose a color', 'Vælg en farve')}"></div>
+        <div class="vault-actions">
+          <button type="submit" class="vault-submit" disabled>${label('Check guess', 'Tjek gæt')}</button>
+          <button type="button" class="vault-undo" disabled>${label('Remove last', 'Fjern sidste')}</button>
+          <button type="button" class="vault-reset">${label('New code', 'Ny kode')}</button>
+        </div>
+      </form>
+    </div>
+    <div class="vault-reveal" hidden>
+      <strong>${label('The code:', 'Koden:')}</strong>
+      <div class="vault-solution"></div>
+    </div>
+    <ol class="vault-history" aria-label="${label('Previous guesses', 'Tidligere gæt')}" hidden></ol>`;
+  const form = game.querySelector('form');
+  const slots = game.querySelector('.vault-slots');
+  const palette = game.querySelector('.vault-palette');
+  const status = game.querySelector('.vault-status');
+  const submit = game.querySelector('.vault-submit');
+  const undo = game.querySelector('.vault-undo');
+  const reset = game.querySelector('.vault-reset');
+  const history = game.querySelector('.vault-history');
+  const reveal = game.querySelector('.vault-reveal');
+  let code;
+  let guess;
+  let attempts;
+  let finished;
+  let drag = null;
+
+  function showColor(element, color) {
+    element.classList.add('vault-block');
+    element.style.setProperty('--block', color.fill);
+    element.textContent = color.key;
+    element.setAttribute('aria-label', text(color.name));
+  }
+
+  function makeBlock(color) {
+    const block = document.createElement('span');
+    block.setAttribute('role', 'img');
+    showColor(block, color);
+    return block;
+  }
+
+  function updateGuess() {
+    slots.replaceChildren(...guess.map((color, index) => {
+      const slot = document.createElement('span');
+      slot.className = 'vault-empty';
+      slot.dataset.vaultSlot = index;
+      if (color) {
+        slot.append(makeBlock(color));
+        slot.addEventListener('pointerdown', event => beginDrag(event, color, index));
+      } else {
+        slot.setAttribute('aria-hidden', 'true');
+        slot.textContent = index + 1;
+      }
+      return slot;
+    }));
+    submit.disabled = finished || guess.includes(null);
+    undo.disabled = finished || !guess.some(Boolean);
+    for (const [index, button] of Array.from(palette.children).entries()) {
+      button.disabled = finished || guess.includes(vaultColors[index]);
+    }
+  }
+
+  function slotAt(event) {
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-vault-slot]');
+    return slots.contains(target) ? target : null;
+  }
+
+  function moveDrag(event) {
+    if (drag?.pointer !== event.pointerId) return;
+    drag.ghost.style.left = `${event.clientX}px`;
+    drag.ghost.style.top = `${event.clientY}px`;
+    drag.target?.classList.remove('vault-drop-target');
+    drag.target = slotAt(event);
+    drag.target?.classList.add('vault-drop-target');
+  }
+
+  function finishDrag(event) {
+    if (drag?.pointer !== event.pointerId) return;
+    const target = event.type === 'pointerup' ? slotAt(event) : null;
+    const { color, source, ghost } = drag;
+    drag.target?.classList.remove('vault-drop-target');
+    ghost.remove();
+    drag = null;
+    if (!target || finished) return;
+    const index = Number(target.dataset.vaultSlot);
+    if (source !== null) guess[source] = guess[index];
+    guess[index] = color;
+    updateGuess();
+  }
+
+  function beginDrag(event, color, source = null) {
+    if (event.button !== 0 || drag || finished) return;
+    event.preventDefault();
+    const ghost = makeBlock(color);
+    ghost.classList.add('vault-drag-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    game.append(ghost);
+    drag = { pointer: event.pointerId, color, source, ghost, target: null };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    moveDrag(event);
+  }
+
+  game.addEventListener('pointermove', moveDrag);
+  game.addEventListener('pointerup', finishDrag);
+  game.addEventListener('pointercancel', finishDrag);
+  game.addEventListener('lostpointercapture', finishDrag);
+
+  for (const color of vaultColors) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    showColor(button, color);
+    button.title = text(color.name);
+    button.addEventListener('pointerdown', event => beginDrag(event, color));
+    button.addEventListener('click', event => {
+      const empty = guess.indexOf(null);
+      if (event.detail !== 0 || finished || empty === -1 || guess.includes(color)) return;
+      guess[empty] = color;
+      updateGuess();
+      (submit.disabled ? palette.querySelector('button:enabled') : submit).focus();
+    });
+    palette.append(button);
+  }
+
+  function startRound() {
+    const available = [...vaultColors];
+    code = Array.from({ length: vaultCodeLength }, () =>
+      available.splice(Math.floor(Math.random() * available.length), 1)[0],
+    );
+    guess = Array(vaultCodeLength).fill(null);
+    attempts = 0;
+    finished = false;
+    game.classList.remove('vault-unlocked');
+    history.replaceChildren();
+    history.hidden = true;
+    reveal.hidden = true;
+    status.textContent = label('8 guesses left.', '8 gæt tilbage.');
+    updateGuess();
+  }
+
+  reset.addEventListener('click', () => {
+    startRound();
+    palette.firstElementChild.focus();
+  });
+  undo.addEventListener('click', () => {
+    guess[guess.findLastIndex(Boolean)] = null;
+    updateGuess();
+    if (undo.disabled) palette.firstElementChild.focus();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (finished || guess.includes(null)) return;
+    const { exact, elsewhere } = scoreVaultGuess(code, guess);
+    const left = vaultAttempts - ++attempts;
+    const won = exact === vaultCodeLength;
+    const feedback = label(
+      `${exact} in the right place, ${elsewhere} in the wrong place.`,
+      `${exact} på rette plads, ${elsewhere} på forkert plads.`,
+    );
+    const row = document.createElement('li');
+    const blocks = document.createElement('div');
+    blocks.className = 'vault-history-blocks';
+    blocks.append(...guess.map(makeBlock));
+    const result = document.createElement('span');
+    result.textContent = feedback;
+    row.append(blocks, result);
+    history.prepend(row);
+    history.hidden = false;
+
+    finished = won || left === 0;
+    if (finished) {
+      game.classList.toggle('vault-unlocked', won);
+      reveal.querySelector('.vault-solution').replaceChildren(...code.map(makeBlock));
+      reveal.hidden = false;
+      status.textContent = won
+        ? label('Code cracked! The vault is open.', 'Koden er knækket! Boksen er åben.')
+        : label('Out of guesses. The vault stays locked.', 'Du har brugt alle dine gæt. Boksen forbliver låst.');
+      reset.focus();
+    } else {
+      status.textContent = `${feedback} ${label(
+        left === 1 ? '1 guess left.' : `${left} guesses left.`,
+        left === 1 ? '1 gæt tilbage.' : `${left} gæt tilbage.`,
+      )}`;
+      guess = Array(vaultCodeLength).fill(null);
+    }
+    updateGuess();
+    if (!finished) palette.firstElementChild.focus();
+  });
+
+  startRound();
+  return game;
+}
+
 function openProject(project, button) {
   opener = button;
   caseBody.innerHTML = `
@@ -608,7 +856,7 @@ function openProject(project, button) {
       <h2 id="caseTitle"></h2>
       <p class="case-intro"></p>
       <div class="case-gallery"></div>
-      ${project.videos?.length ? '<section class="case-videos" aria-label="${text(ui.videos)}"><h3>Video</h3><div class="case-video-grid"></div></section>' : ''}
+      ${project.videos?.length ? `<section class="case-videos" aria-label="${text(ui.videos)}"><h3>Video</h3><div class="case-video-grid"></div></section>` : ''}
       ${page === 'work' ? `<div class="case-columns">
         <div><h3>${text(ui.challenge)}</h3><p class="case-challenge"></p></div>
         <div><h3>${text(ui.process)}</h3><p class="case-process"></p></div>
@@ -620,7 +868,9 @@ function openProject(project, button) {
   content.querySelector('.case-eyebrow').textContent = project.category;
   content.querySelector('#caseTitle').textContent = project.title;
   content.querySelector('.case-intro').textContent = project.intro;
-  renderGallery(content.querySelector('.case-gallery'), project);
+  const gallery = content.querySelector('.case-gallery');
+  if (project.playable === 'colorvault') gallery.before(createColorVault());
+  renderGallery(gallery, project);
   if (project.videos?.length) renderProjectVideos(content.querySelector('.case-video-grid'), project.videos);
   if (page === 'work') {
     content.querySelector('.case-challenge').textContent = project.challenge;
@@ -883,12 +1133,17 @@ const ui = {
 
 const pageTitle = { work: 'Portfolio', about: copy('About', 'Om mig'), volunteer: ui.volunteerNav };
 const languageButton = document.getElementById('language-switch');
-let language = 'en';
-try {
-  if (localStorage.getItem('portfolio-language') === 'da') language = 'da';
-} catch {
-  // Sprogskift fungerer også uden adgang til browserens lager.
+function getInitialLanguage() {
+  try {
+    const savedLanguage = localStorage.getItem('portfolio-language');
+    if (savedLanguage === 'da' || savedLanguage === 'en') return savedLanguage;
+  } catch {
+    // Brug browserens sprog, hvis lageret er slået fra.
+  }
+  const browserLanguage = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
+  return browserLanguage.split('-')[0] === 'da' ? 'da' : 'en';
 }
+let language = getInitialLanguage();
 
 function text(value) {
   return typeof value === 'string' ? value : value[language];

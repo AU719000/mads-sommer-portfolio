@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
   <rect width="1200" height="850" fill="#f5eaf0"/>
+  <style>#da { display: none } #da:target { display: inline } #da:target + text { display: none }</style>
+  <text id="da" x="600" y="425" text-anchor="middle" dominant-baseline="central"
+    fill="#565952" font-family="Arial, sans-serif" font-size="54">Projektbillede</text>
   <text x="600" y="425" text-anchor="middle" dominant-baseline="central"
     fill="#565952" font-family="Arial, sans-serif" font-size="54">Project image</text>
 </svg>

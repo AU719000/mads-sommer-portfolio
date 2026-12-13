@@ -6,22 +6,28 @@
   <meta name="theme-color" content="#f1e8eb">
   <meta name="description" content="">
   <title>Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=46">
-  <script src="script.js?v=47" defer></script>
+  <link rel="stylesheet" href="style.css?v=47">
+  <script src="script.js?v=48" defer></script>
 </head>
 <body id="top" data-page="work">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
   <div class="page">
     <header class="site-header">
-      <span id="location"></span>
+      <div class="header-location">
+        <span id="location"></span>
+        <button class="language-switch" id="language-switch" type="button" hidden>
+          <span class="language-flag" aria-hidden="true"></span>
+          <span id="language-code" aria-hidden="true"></span>
+        </button>
+      </div>
       <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">My Work</a>
-        <a href="volunteer.html">Voluntary Work</a>
-        <a href="about.html">About Me</a>
+        <a href="index.html" aria-current="page" data-copy="workNav">My Work</a>
+        <a href="volunteer.html" data-copy="volunteerNav">Voluntary Work</a>
+        <a href="about.html" data-copy="aboutNav">About Me</a>
       </nav>
       <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" hidden>
         <span class="theme-switch-track" aria-hidden="true"></span>
-        Dark mode
+        <span data-copy="darkMode">Dark mode</span>
       </button>
     </header>
 
@@ -35,13 +41,13 @@
       </section>
 
       <section id="work" aria-labelledby="work-title">
-        <h2 class="section-title" id="work-title"><span class="pink-underline">Current</span> Projects</h2>
+        <h2 class="section-title" id="work-title"><span class="pink-underline" data-copy="current">Current</span> <span data-copy="projects">Projects</span></h2>
 
         <div class="project-grid" id="current-projects"></div>
       </section>
 
       <section class="previous-work" id="previous-work" aria-labelledby="previous-work-title">
-        <h2 class="section-title" id="previous-work-title"><span class="pink-underline">Previous</span> Projects</h2>
+        <h2 class="section-title" id="previous-work-title"><span class="pink-underline" data-copy="previous">Previous</span> <span data-copy="projects">Projects</span></h2>
         <div class="project-grid" id="previous-projects"></div>
       </section>
 
@@ -49,7 +55,7 @@
 
     <footer class="site-footer">
       <span id="copyright"></span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top" data-copy="back">Back to top ↑</a>
     </footer>
   </div>
 

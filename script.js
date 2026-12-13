@@ -1,29 +1,34 @@
 // INDHOLD TIL PORTFOLIOET
-// Redigér værdierne mellem anførselstegn. Skriv almindelig tekst, uden HTML.
+// Skriv tekster som copy('Engelsk tekst', 'Dansk tekst'). Skriv almindelig tekst, uden HTML.
+// Et navn eller en tekst, der er ens på begge sprog, kan stå alene mellem anførselstegn.
 // Brug dobbelte anførselstegn, hvis teksten indeholder en apostrof.
 // Læg nye billeder i assets-mappen, og skriv stien her, fx 'assets/projects/mit-projekt/cover.webp'.
+
+function copy(en, da) {
+  return { en, da };
+}
 
 // FORSIDEN — navn, tekst og foto ved overskriften.
 const site = {
   firstName: 'Mads',
   lastName: 'Sommer',
-  location: 'Aarhus, Denmark',
-  intro: 'IT Product Development student at Aarhus University. I work with physical prototypes, UX/UI and design research.',
+  location: copy('Aarhus, Denmark', 'Aarhus, Danmark'),
+  intro: copy('IT Product Development student at Aarhus University. I work with physical prototypes, UX/UI and design research.', 'Jeg læser IT-produktudvikling på Aarhus Universitet. Jeg arbejder med fysiske prototyper, UX/UI og designresearch.'),
   photo: 'assets/site/mads-tivoli.jpg', // Brug '' for at skjule fotoet.
-  photoAlt: 'Mads in sunglasses and a pink shirt blowing soap bubbles at Tivoli',
+  photoAlt: copy('Mads in sunglasses and a pink shirt blowing soap bubbles at Tivoli', 'Mads med solbriller og lyserød skjorte blæser sæbebobler i Tivoli'),
   // ABOUT ME — bio, arbejdsform, frivilligt engagement og kontakt.
   // About Me viser forsidefotoet og dette ekstra foto. Brug '' for at skjule det ekstra.
   aboutPhoto: 'assets/site/mads-doorway.jpg',
-  aboutPhotoAlt: 'Mads in a pink striped shirt standing in a doorway',
+  aboutPhotoAlt: copy('Mads in a pink striped shirt standing in a doorway', 'Mads står i en døråbning iført en lyserød stribet skjorte'),
   // Tomme kontaktfelter viser pladsholdere.
-  about: 'I’m Mads, an IT Product Development student at Aarhus University. I like taking an idea from a rough sketch to something people can hold, try, and respond to.',
-  aboutMaking: 'For my bachelor project, TeamaGotchi, I designed and built handheld devices that help study groups check in before working together. I made the casings, assembled the electronics, and helped shape how people use the devices. Across my group projects, my role often centers on building the prototype so we have something concrete to try together.',
-  aboutCommunity: 'I’m involved in student life through IT tutoring, IT-camp for piger, SOFA, and Kapsejlads planning. I received the Årets Ildsjæl award at Frivillig Galla 2026 for my voluntary work.',
+  about: copy('I’m Mads, an IT Product Development student at Aarhus University. I like taking an idea from a rough sketch to something people can hold, try, and respond to.', 'Jeg hedder Mads og læser IT-produktudvikling på Aarhus Universitet. Jeg kan godt lide at tage en idé fra en grov skitse til noget, folk kan holde i hånden, prøve og give feedback på.'),
+  aboutMaking: copy('For my bachelor project, TeamaGotchi, I designed and built handheld devices that help study groups check in before working together. I made the casings, assembled the electronics, and helped shape how people use the devices. Across my group projects, my role often centers on building the prototype so we have something concrete to try together.', 'Til mit bachelorprojekt TeamaGotchi designede og byggede jeg håndholdte enheder, som hjælper studiegrupper med at tjekke ind, før de går i gang. Jeg lavede kabinetterne, samlede elektronikken og var med til at forme interaktionen. I gruppearbejde bygger jeg ofte prototypen, så vi har noget konkret at prøve sammen.'),
+  aboutCommunity: copy('I’m involved in student life through IT tutoring, IT-camp for piger, SOFA, and Kapsejlads planning. I received the Årets Ildsjæl award at Frivillig Galla 2026 for my voluntary work.', 'Jeg er en del af studielivet som IT-tutor og gennem IT-camp for piger, SOFA og planlægningen af Kapsejlads. Til Frivillig Galla 2026 blev jeg kåret til Årets Ildsjæl for mit frivillige arbejde.'),
   email: 'madssomski@gmail.com',
   phone: '+4520164271', // Skriv fx et nummer inkl. landekode.
   linkedin: 'https://www.linkedin.com/in/madshsommer/',
   cv: '', // Skriv fx 'assets/site/cv.pdf', når filen ligger i assets/.
-  description: 'Mads Sommer, IT Product Development student at Aarhus University. Selected work in physical computing, data visualization and design research.',
+  description: copy('Mads Sommer, IT Product Development student at Aarhus University. Selected work in physical computing, data visualization and design research.', 'Mads Sommer, studerende på IT-produktudvikling ved Aarhus Universitet. Udvalgte projekter inden for fysisk computing, datavisualisering og designresearch.'),
   favicon: '', // Valgfrit faneikon, fx 'assets/site/favicon.png'.
 };
 
@@ -31,10 +36,10 @@ const site = {
 const volunteerAward = {
   title: 'Årets Ildsjæl',
   category: 'Frivillig Galla 2026',
-  intro: 'I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work. On this page, you can see some of the communities I volunteer with, from student tutoring and IT-camp for piger to SOFA and Kapsejlads planning.',
+  intro: copy('I was named Årets Ildsjæl at Frivillig Galla 2026 in recognition of my voluntary work. On this page, you can see some of the communities I volunteer with, from student tutoring and IT-camp for piger to SOFA and Kapsejlads planning.', 'Til Frivillig Galla 2026 blev jeg kåret til Årets Ildsjæl for mit frivillige arbejde. Her kan du se nogle af de fællesskaber, jeg er en del af, fra tutorholdet og IT-camp for piger til SOFA og Kapsejlads.'),
   image: 'assets/volunteer/aarets-ildsjael/cover.jpg',
   imageCaption: 'Frivillig Galla 2026.',
-  imageAlt: 'Mads holding a bouquet at Frivillig Galla 2026',
+  imageAlt: copy('Mads holding a bouquet at Frivillig Galla 2026', 'Mads med en blomsterbuket til Frivillig Galla 2026'),
 };
 
 // VOLUNTARY WORK — felterne her udfylder både kort og case.
@@ -42,44 +47,44 @@ const volunteerAward = {
 // image er valgfrit. Uden image bruges det første foto fra gallery som forsidebillede.
 // Læg billeder i den relevante mappe under assets/volunteer/, og tilføj en linje per billede i gallery, fx:
 // arrow er valgfri. viewBox beskriver billedformatet, og path tegner pilen oven på fotoet.
-// { src: 'assets/volunteer/it-camp/it-camp-1.jpg', alt: 'Beskrivelse af billedet', caption: 'Valgfri billedtekst' },
+// { src: 'assets/volunteer/it-camp/it-camp-1.jpg', alt: copy('Photo description', 'Billedbeskrivelse'), caption: copy('Caption', 'Billedtekst') },
 const volunteerRoles = [
   {
     title: 'IT-camp for piger',
     category: '2026',
-    summary: 'Branding, print and merchandise',
-    intro: 'I was responsible for the visual identity for IT-camp for piger in 2026. I designed the posters and brochure, then carried the same look through to T-shirts, tote bags, keyrings and stickers.',
+    summary: copy('Branding, print and merchandise', 'Visuel identitet, tryksager og merchandise'),
+    intro: copy('I was responsible for the visual identity for IT-camp for piger in 2026. I designed the posters and brochure, then carried the same look through to T-shirts, tote bags, keyrings and stickers.', 'Jeg stod for den visuelle identitet til IT-camp for piger i 2026. Jeg designede plakaterne og brochuren og brugte samme udtryk på T-shirts, muleposer, nøgleringe og klistermærker.'),
     gallery: [
-      { src: 'assets/volunteer/it-camp/itcamp.webp', alt: 'IT camp team at Aarhus University. Mads is in the back row, just left of center.', caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },
-      { src: 'assets/volunteer/it-camp/itcamp2.webp', alt: 'Four IT camp volunteers around a table. Mads is second from the left.', caption: 'The IT camp team', arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } },
-      { src: 'assets/volunteer/it-camp/itcamp-poster.webp', alt: 'Olive and pink IT-Camp poster with retro computer illustrations', caption: 'The poster I designed for the 2026 camp.' },
-      { src: 'assets/volunteer/it-camp/itcamp-keyrings.webp', alt: 'Pink carabiner with colorful acrylic IT-Camp charms', caption: 'Keyrings from the camp merchandise.' },
-      { src: 'assets/volunteer/it-camp/itcamp-stickers.webp', alt: 'Printed IT-Camp stickers with retro computer motifs', caption: 'Printed stickers using the camp’s visual identity.' },
+      { src: 'assets/volunteer/it-camp/itcamp.webp', alt: copy('IT camp team at Aarhus University. Mads is in the back row, just left of center.', 'Holdet bag IT-camp på Aarhus Universitet. Mads står lidt til venstre for midten på bagerste række.'), caption: 'IT-camp for piger, 2026', arrow: { viewBox: '0 0 950 638', path: 'M252 113 Q294 117 322 165 M293 154 L322 165 L318 137' } },
+      { src: 'assets/volunteer/it-camp/itcamp2.webp', alt: copy('Four IT camp volunteers around a table. Mads is second from the left.', 'Fire frivillige fra IT-camp rundt om et bord. Mads sidder som nummer to fra venstre.'), caption: copy('The IT camp team', 'Holdet bag IT-camp'), arrow: { viewBox: '0 0 950 855', path: 'M308 165 Q359 174 393 238 M362 222 L393 238 L391 203' } },
+      { src: 'assets/volunteer/it-camp/itcamp-poster.webp', alt: copy('Olive and pink IT-Camp poster with retro computer illustrations', 'Olivengrøn og lyserød IT-camp-plakat med illustrationer af retrocomputere'), caption: copy('The poster I designed for the 2026 camp.', 'Plakaten, jeg designede til campen i 2026.') },
+      { src: 'assets/volunteer/it-camp/itcamp-keyrings.webp', alt: copy('Pink carabiner with colorful acrylic IT-Camp charms', 'Lyserød karabinhage med farverige IT-camp-vedhæng i akryl'), caption: copy('Keyrings from the camp merchandise.', 'Nøgleringe fra campens merchandise.') },
+      { src: 'assets/volunteer/it-camp/itcamp-stickers.webp', alt: copy('Printed IT-Camp stickers with retro computer motifs', 'Trykte IT-camp-klistermærker med retrocomputere'), caption: copy('Printed stickers using the camp’s visual identity.', 'Trykte klistermærker med campens visuelle identitet.') },
     ],
   },
   {
     title: 'IT-Tutor',
-    category: 'Since 2024',
-    summary: 'Student tutoring',
-    intro: 'I have volunteered as an IT-Tutor since 2024.',
-    gallery: [{ src: 'assets/volunteer/it-tutor/tutor.webp', alt: 'Tutor group in pink shirts. Mads is near the middle of the back row.', caption: 'The IT tutor team', arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
+    category: copy('Since 2024', 'Siden 2024'),
+    summary: copy('Student tutoring', 'Tutorarbejde'),
+    intro: copy('I have volunteered as an IT-Tutor since 2024.', 'Jeg har været frivillig IT-tutor siden 2024.'),
+    gallery: [{ src: 'assets/volunteer/it-tutor/tutor.webp', alt: copy('Tutor group in pink shirts. Mads is near the middle of the back row.', 'Tutorholdet i lyserøde trøjer. Mads står omtrent midt på bagerste række.'), caption: copy('The IT tutor team', 'IT-tutorholdet'), arrow: { viewBox: '0 0 950 639', path: 'M413 130 Q467 145 487 198 M457 182 L487 198 L484 165' } }],
 
   },
   {
     title: 'SOFA',
-    category: 'Since 2025',
-    summary: 'Website and information screen',
-    intro: 'I look after the website for SOFA, the social and academic association for IT Product Development students. I built the association’s new website in Danish and English, keep it up to date and build pages for the programme’s information screen.',
-    gallery: [{ src: 'assets/volunteer/sofa/sofa.webp', alt: 'SOFA group at the gala. Mads is standing on the far right.', caption: 'SOFA at the gala', arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
+    category: copy('Since 2025', 'Siden 2025'),
+    summary: copy('Website and information screen', 'Hjemmeside og infoskærm'),
+    intro: copy('I look after the website for SOFA, the social and academic association for IT Product Development students. I built the association’s new website in Danish and English, keep it up to date and build pages for the programme’s information screen.', 'Jeg er webansvarlig i SOFA, den sociale og faglige forening for studerende på IT-produktudvikling. Jeg har bygget foreningens nye hjemmeside på dansk og engelsk, holder den opdateret og laver sider til studiets infoskærm.'),
+    gallery: [{ src: 'assets/volunteer/sofa/sofa.webp', alt: copy('SOFA group at the gala. Mads is standing on the far right.', 'SOFA-gruppen til galla. Mads står yderst til højre.'), caption: copy('SOFA at the gala', 'SOFA til galla'), arrow: { viewBox: '0 0 950 936', path: 'M880 172 Q873 194 834 231 M843 201 L834 231 L863 223' } }],
     link: 'https://sofa-it.dk/',
-    linkLabel: 'Visit the SOFA website ↗',
+    linkLabel: copy('Visit the SOFA website ↗', 'Besøg SOFAs hjemmeside ↗'),
   },
   {
     title: 'KapselKOOR',
-    category: '2026 to 2027',
+    category: copy('2026 to 2027', '2026 til 2027'),
     summary: 'PR for Kapsejlads',
-    intro: 'I’m on the KapselKOOR PR team for 2026 to 2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.',
-    gallery: [{ src: 'assets/volunteer/kapselkoor/kapsel.webp', alt: 'Person wearing a KapselKOOR crew shirt', caption: 'KapselKOOR at Kapsejlads.' }],
+    intro: copy('I’m on the KapselKOOR PR team for 2026 to 2027. My work is still getting started, with most of the promotion and social media work planned for spring 2027.', 'Jeg er med i KapselKOORs PR-gruppe i 2026 og 2027. Arbejdet er lige begyndt, og det meste af arbejdet med PR og sociale medier er planlagt til foråret 2027.'),
+    gallery: [{ src: 'assets/volunteer/kapselkoor/kapsel.webp', alt: copy('Person wearing a KapselKOOR crew shirt', 'Person i en KapselKOOR-trøje'), caption: copy('KapselKOOR at Kapsejlads.', 'KapselKOOR til Kapsejlads.') }],
   },
 ];
 
@@ -96,14 +101,14 @@ const volunteerRoles = [
 // imageFit      Sæt til 'contain' for at vise hele forsidebilledet uden beskæring.
 // gallery       Ekstra billeder i casen. Indsæt fx dette lige under imageAlt:
 //               gallery: [
-//                 { src: 'assets/projects/mit-projekt/prototype.jpg', alt: 'Prototype set fra siden', caption: 'Første prototype' },
+//                 { src: 'assets/projects/mit-projekt/prototype.jpg', alt: copy('Prototype from the side', 'Prototype set fra siden'), caption: copy('First prototype', 'Første prototype') },
 //                 { src: 'assets/projects/mit-projekt/skitse.png', alt: 'Skitse med tre forslag' },
 //               ],
 //               Læg én linje ind per billede i den rækkefølge, du vil vise dem.
 //               caption er valgfri. Forsidebilledet vises automatisk først i casen.
 // videos        Valgfri liste med videoer. Læg MP4-filerne i projektets mappe og skriv fx:
 //               videos: [
-//                 { src: 'assets/projects/mit-projekt/demo.mp4', title: 'Prototype demo', caption: 'A quick walkthrough.' },
+//                 { src: 'assets/projects/mit-projekt/demo.mp4', title: copy('Prototype demo', 'Demonstration af prototypen') },
 //               ],
 //               Du kan også angive poster: 'assets/projects/mit-projekt/demo.jpg' og captions: 'assets/projects/mit-projekt/demo.vtt'.
 //               captionsLang styrer sproget for undertekster. Standard er 'en'.
@@ -121,280 +126,280 @@ const volunteerRoles = [
 const currentProjects = [
   {
     title: 'SOFA 2.0',
-    category: 'Web development',
-    summary: 'A bilingual website for SOFA, the student association for IT Product Development.',
+    category: copy('Web development', 'Webudvikling'),
+    summary: copy('A bilingual website for SOFA, the student association for IT Product Development.', 'En tosproget hjemmeside for SOFA, studenterforeningen på IT-produktudvikling.'),
     image: 'assets/projects/sofa-website/cover.webp',
-    imageAlt: 'SOFA homepage with a purple navigation bar, an introduction and the association logo',
-    imageCaption: 'The homepage introduces SOFA and links to the main sections of the site.',
+    imageAlt: copy('SOFA homepage with a purple navigation bar, an introduction and the association logo', 'SOFAs forside med lilla menu, introduktion og foreningens logo'),
+    imageCaption: copy('The homepage introduces SOFA and links to the main sections of the site.', 'Forsiden præsenterer SOFA og linker til hjemmesidens vigtigste sektioner.'),
     gallery: [
-      { src: 'assets/projects/sofa-website/merchandise.webp', alt: 'SOFA merchandise page with information about ordering shirts', caption: 'The merchandise page explains how to order a shirt and where to find updates.' },
+      { src: 'assets/projects/sofa-website/merchandise.webp', alt: copy('SOFA merchandise page with information about ordering shirts', 'SOFAs merchside med oplysninger om bestilling af T-shirts'), caption: copy('The merchandise page explains how to order a shirt and where to find updates.', 'Merchsiden forklarer, hvordan man bestiller en T-shirt, og hvor man kan følge med.') },
     ],
-    intro: 'As SOFA’s web lead, I built a new website for the students who use the association and the volunteers who run it.',
-    challenge: 'The site needed to serve people looking for different things, from finding an event to contacting the board or ordering a shirt.',
-    process: 'I built a homepage that introduces the association and gave events, merchandise and contact information their own pages in the main menu.',
-    outcome: 'The site is live at sofa-it.dk. Students can browse events, contact details and the association’s statutes in Danish or English, and the site remembers their language choice.',
+    intro: copy('As SOFA’s web lead, I built a new website for the students who use the association and the volunteers who run it.', 'Som webansvarlig i SOFA byggede jeg en ny hjemmeside til foreningens studerende og frivillige.'),
+    challenge: copy('The site needed to serve people looking for different things, from finding an event to contacting the board or ordering a shirt.', 'Hjemmesiden skulle gøre det let at finde et arrangement, kontakte bestyrelsen eller bestille en T-shirt.'),
+    process: copy('I built a homepage that introduces the association and gave events, merchandise and contact information their own pages in the main menu.', 'Jeg byggede en forside, der præsenterer foreningen, og gav arrangementer, merchandise og kontaktoplysninger hver deres side i hovedmenuen.'),
+    outcome: copy('The site is live at sofa-it.dk. Students can browse events, contact details and the association’s statutes in Danish or English, and the site remembers their language choice.', 'Siden er udgivet på sofa-it.dk. Studerende kan finde arrangementer, kontaktoplysninger og foreningens vedtægter på dansk og engelsk. Siden husker deres sprogvalg.'),
     link: 'https://sofa-it.dk/',
-    linkLabel: 'Visit the SOFA website ↗',
+    linkLabel: copy('Visit the SOFA website ↗', 'Besøg SOFAs hjemmeside ↗'),
   },
   {
-    cardCategory: 'Creating Wearables',
-    summary: "Three connected leather wristbands for taking turns and reacting without interrupting a conversation.",
-    imageAlt: "YourTurn wristbands worn during a group conversation",
-    category: 'Physical computing / Interaction design',
-    title: "Soft Wearables: YourTurn",
+    cardCategory: copy('Creating Wearables', 'Design af wearables'),
+    summary: copy("Three connected leather wristbands for taking turns and reacting without interrupting a conversation.", 'Tre forbundne læderarmbånd, der hjælper folk med at tage ordet og reagere uden at afbryde samtalen.'),
+    imageAlt: copy("YourTurn wristbands worn during a group conversation", 'YourTurn-armbånd i brug under en gruppesamtale'),
+    category: copy('Physical computing / Interaction design', 'Fysisk computing / Interaktionsdesign'),
+    title: copy("Soft Wearables: YourTurn", 'Bløde wearables: YourTurn'),
     image: 'assets/projects/yourturn/cover.webp',
-    imageCaption: 'Trying the YourTurn wristbands in a group conversation.',
+    imageCaption: copy('Trying the YourTurn wristbands in a group conversation.', 'Vi prøver YourTurn-armbåndene i en gruppesamtale.'),
     gallery: [
-      { src: 'assets/projects/yourturn/yourturn-pointer.jpg', alt: "A wearer adjusting the leather pointer on a wristband", caption: "The movable pointer snaps into different positions to select a signal." },
-      { src: 'assets/projects/yourturn/yourturn-leather.jpg', alt: "Cut leather pieces and wristband shells on a work surface", caption: "We tried different ways to cut, layer and fasten the leather." },
-      { src: 'assets/projects/yourturn/yourturn-electronics.webp', alt: "ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", caption: "The electronics inside each wristband." },
+      { src: 'assets/projects/yourturn/yourturn-pointer.jpg', alt: copy("A wearer adjusting the leather pointer on a wristband", 'En bruger justerer læderviseren på et armbånd'), caption: copy("The movable pointer snaps into different positions to select a signal.", 'Viseren klikker på plads i forskellige positioner, alt efter hvilket signal man vil sende.') },
+      { src: 'assets/projects/yourturn/yourturn-leather.jpg', alt: copy("Cut leather pieces and wristband shells on a work surface", 'Udskårne læderstykker og armbåndenes ydre dele på et arbejdsbord'), caption: copy("We tried different ways to cut, layer and fasten the leather.", 'Vi prøvede forskellige måder at skære, lægge og fastgøre læderet på.') },
+      { src: 'assets/projects/yourturn/yourturn-electronics.webp', alt: copy("ESP32, battery, vibration motor, buttons and charging module laid out on a cutting mat", 'ESP32, batteri, vibrationsmotor, knapper og lademodul på en skæremåtte'), caption: copy("The electronics inside each wristband.", 'Elektronikken i hvert armbånd.') },
     ],
-    intro: "YourTurn is a set of three wirelessly connected leather wristbands. Wearers can ask for a turn, signal agreement or disagreement, or request a break. The wristbands pass these signals through vibration.",
-    challenge: "In a group conversation, asking to speak or reacting can interrupt the person talking. We wanted to see whether a tactile interface could make those intentions easier to share without drawing attention to a screen.",
-    process: "We tried early interactions on our own bodies and explored how to cut and layer leather. I helped turn those material tests into three working wristbands with ESP32 boards. A movable leather pointer snaps into different positions, while buttons beneath the leather register agreement and disagreement. We tried the bands in two of our own meetings and ran a guided session with one external participant.",
-    outcome: "People could feel the vibrations, but several patterns were difficult to tell apart while talking. Our familiarity with the devices had made them seem more intuitive than they were. The tests also showed that layering the leather around the electronics made some parts of the bands stiffer than we expected.",
-    note: "University group project with Mikkel Lassen and Anton Emil Juhl.",
+    intro: copy("YourTurn is a set of three wirelessly connected leather wristbands. Wearers can ask for a turn, signal agreement or disagreement, or request a break. The wristbands pass these signals through vibration.", 'YourTurn består af tre trådløst forbundne læderarmbånd. Man kan bede om ordet, vise enighed eller uenighed eller foreslå en pause. Armbåndene sender signalerne videre med vibrationer.'),
+    challenge: copy("In a group conversation, asking to speak or reacting can interrupt the person talking. We wanted to see whether a tactile interface could make those intentions easier to share without drawing attention to a screen.", 'At bede om ordet eller reagere i en gruppesamtale kan afbryde den, der taler. Vi ville se, om man kunne dele de signaler gennem berøring, uden at nogen skulle kigge på en skærm.'),
+    process: copy("We tried early interactions on our own bodies and explored how to cut and layer leather. I helped turn those material tests into three working wristbands with ESP32 boards. A movable leather pointer snaps into different positions, while buttons beneath the leather register agreement and disagreement. We tried the bands in two of our own meetings and ran a guided session with one external participant.", 'Vi prøvede de første interaktioner på os selv og undersøgte, hvordan vi kunne skære og lægge læderet i lag. Jeg var med til at omsætte materialeforsøgene til tre fungerende armbånd med ESP32. En bevægelig læderviser klikker på plads i forskellige positioner, mens knapper under læderet registrerer enighed og uenighed. Vi prøvede armbåndene på to af vores egne møder og i en guidet session med én ekstern deltager.'),
+    outcome: copy("People could feel the vibrations, but several patterns were difficult to tell apart while talking. Our familiarity with the devices had made them seem more intuitive than they were. The tests also showed that layering the leather around the electronics made some parts of the bands stiffer than we expected.", 'Deltagerne kunne mærke vibrationerne, men flere mønstre var svære at skelne fra hinanden midt i en samtale. Vi kendte armbåndene så godt, at de virkede mere intuitive for os. Forsøgene viste også, at læderlagene omkring elektronikken gjorde dele af armbåndene stivere end forventet.'),
+    note: copy("University group project with Mikkel Lassen and Anton Emil Juhl.", 'Gruppeprojekt på Aarhus Universitet med Mikkel Lassen og Anton Emil Juhl.'),
   },
   {
-    cardCategory: 'Data visualization',
-    summary: 'Interactive maps of Eurovision voting patterns from 1956 to 2023.',
-    imageAlt: 'Illustrated network of Eurovision voting relationships',
-    category: 'Data visualization / Interactive web',
-    title: 'Eurovision Geography',
+    cardCategory: copy('Data visualization', 'Datavisualisering'),
+    summary: copy('Interactive maps of Eurovision voting patterns from 1956 to 2023.', 'Interaktive kort over stemmemønstre i Eurovision fra 1956 til 2023.'),
+    imageAlt: copy('Illustrated network of Eurovision voting relationships', 'Illustration af et netværk af stemmerelationer i Eurovision'),
+    category: copy('Data visualization / Interactive web', 'Datavisualisering / Interaktivt web'),
+    title: copy('Eurovision Geography', 'Eurovisions geografi'),
     image: 'assets/projects/eurovision/cover.webp',
-    imageCaption: 'The interactive map shows how Eurovision voting varies across countries.',
+    imageCaption: copy('The interactive map shows how Eurovision voting varies across countries.', 'Det interaktive kort viser, hvordan stemmerne i Eurovision fordeler sig på tværs af lande.'),
     gallery: [
-      { src: 'assets/projects/eurovision/eurovision-voting-blocs.webp', alt: 'Voting matrix with outlined clusters and a map of the voting blocs', caption: 'Voting blocs: the matrix groups countries that tend to give one another higher scores.' },
-      { src: 'assets/projects/eurovision/eurovision-bloc-points.webp', alt: 'Grouped bar chart comparing extra points awarded within voting blocs', caption: 'Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.' },
-      { src: 'assets/projects/eurovision/eurovision-jury-televote.webp', alt: 'Scatter plot comparing jury and televote scores, with Sweden selected', caption: 'Jury versus televote: the diagonal marks equal scores from the two voting groups.' },
+      { src: 'assets/projects/eurovision/eurovision-voting-blocs.webp', alt: copy('Voting matrix with outlined clusters and a map of the voting blocs', 'Stemmematrix med markerede grupper og et kort over stemmeblokkene'), caption: copy('Voting blocs: the matrix groups countries that tend to give one another higher scores.', 'Stemmeblokke: Matricen grupperer lande, der ofte giver hinanden flere point.') },
+      { src: 'assets/projects/eurovision/eurovision-bloc-points.webp', alt: copy('Grouped bar chart comparing extra points awarded within voting blocs', 'Grupperet søjlediagram over ekstra point inden for stemmeblokkene'), caption: copy('Points within blocs: the bars compare how much extra support countries give their own bloc under different voting systems.', 'Point inden for blokkene: Søjlerne viser, hvor meget ekstra støtte landene giver deres egen blok under forskellige stemmesystemer.') },
+      { src: 'assets/projects/eurovision/eurovision-jury-televote.webp', alt: copy('Scatter plot comparing jury and televote scores, with Sweden selected', 'Punktdiagram, der sammenligner juryens og seernes point, med Sverige valgt'), caption: copy('Jury versus televote: the diagonal marks equal scores from the two voting groups.', 'Jury mod seere: Diagonalen markerer lige mange point fra de to grupper.') },
     ],
-    intro: 'Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.',
-    challenge: 'Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?',
-    process: 'We worked with Eurovision voting data from 1956 to 2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.',
-    outcome: 'An interactive web visualization where people can explore geographic patterns in Eurovision voting.',
-    note: 'University group project. The image is an illustration of voting relationships.',
-    link: 'https://mikkelflassen.github.io/DataViz/index.html', linkLabel: 'Open live project ↗',
+    intro: copy('Making decades of Eurovision voting relationships explorable through interactive maps and visual analysis.', 'Interaktive kort og visualiseringer gør det muligt at udforske årtiers stemmerelationer i Eurovision.'),
+    challenge: copy('Voting patterns are complex and unfold across countries, decades and voting systems. How can people discover relationships without getting lost in the data?', 'Stemmemønstrene ændrer sig på tværs af lande, årtier og stemmesystemer. Hvordan kan man opdage sammenhænge uden at fare vild i tallene?'),
+    process: copy('We worked with Eurovision voting data from 1956 to 2023, explored geographic patterns and designed interactions around overview first, details on demand. The project includes map-based exploration and filtering across time and vote types.', 'Vi arbejdede med stemmedata fra Eurovision fra 1956 til 2023 og undersøgte geografiske mønstre. Vi byggede interaktionen, så man først får et overblik og derefter kan gå i detaljer. Man kan udforske data på et kort og filtrere efter tid og stemmetype.'),
+    outcome: copy('An interactive web visualization where people can explore geographic patterns in Eurovision voting.', 'En interaktiv webvisualisering, hvor man kan udforske geografiske mønstre i Eurovisions stemmer.'),
+    note: copy('University group project. The image is an illustration of voting relationships.', 'Gruppeprojekt på universitetet. Billedet illustrerer stemmerelationerne.'),
+    link: 'https://mikkelflassen.github.io/DataViz/index.html', linkLabel: copy('Open live project ↗', 'Åbn projektet ↗'),
   },
   {
-    cardCategory: 'Sustainable Interaction Design',
-    summary: 'A shape-changing display and app that show how a household in Nye uses its two water supplies.',
-    imageAlt: 'Concept sketch of blue and lilac accordion forms rising to different heights on a shared base',
-    category: 'Sustainable design / Research',
-    title: 'Water Portrait: Water Awareness in Nye',
+    cardCategory: copy('Sustainable Interaction Design', 'Bæredygtigt interaktionsdesign'),
+    summary: copy('A shape-changing display and app that show how a household in Nye uses its two water supplies.', 'Et display, der skifter form, og en app viser, hvordan en husstand i Nye bruger sine to vandforsyninger.'),
+    imageAlt: copy('Concept sketch of blue and lilac accordion forms rising to different heights on a shared base', 'Konceptskitse med blå og lilla harmonikaformer, der hæver sig til forskellige højder på en fælles base'),
+    category: copy('Sustainable design / Research', 'Bæredygtigt design / Research'),
+    title: copy('Water Portrait: Water Awareness in Nye', 'Water Portrait: Vandforbrug i Nye'),
     image: 'assets/projects/water-portrait/cover.webp',
-    imageCaption: 'The blue form shows drinking water use and the lilac form shows secondary water use. Both rise on the same scale as litres add up during the week.',
+    imageCaption: copy('The blue form shows drinking water use and the lilac form shows secondary water use. Both rise on the same scale as litres add up during the week.', 'Den blå form viser forbruget af drikkevand, og den lilla viser forbruget af sekundavand. De stiger efter samme skala, efterhånden som literne hober sig op i ugens løb.'),
     gallery: [
-      { src: 'assets/projects/water-portrait/water-portrait-nye.webp', alt: 'Homes in Nye beside a pond surrounded by greenery', caption: 'Nye, Aarhus, the neighbourhood the project was designed for.' },
-      { src: 'assets/projects/water-portrait/water-portrait-mechanism.webp', alt: 'Sketch of a scissor lift under a folding surface', caption: 'An early sketch of a possible mechanism for raising each form.' },
-      { src: 'assets/projects/water-portrait/water-portrait-overview.webp', alt: 'App overview showing example water readings and the two display forms', caption: 'The app overview shows exact litres for both supplies using example readings.' },
-      { src: 'assets/projects/water-portrait/water-portrait-history.webp', alt: 'App history view with a bar chart of water use', caption: 'The history view lets residents compare their use with an earlier week.' },
-      { src: 'assets/projects/water-portrait/water-portrait-goal.webp', alt: 'App screen for setting an optional weekly water goal', caption: 'Households can set an optional goal for their combined weekly use.' },
+      { src: 'assets/projects/water-portrait/water-portrait-nye.webp', alt: copy('Homes in Nye beside a pond surrounded by greenery', 'Boliger i Nye ved en dam omgivet af grønt'), caption: copy('Nye, Aarhus, the neighbourhood the project was designed for.', 'Nye ved Aarhus, hvor projektet er tænkt ind.') },
+      { src: 'assets/projects/water-portrait/water-portrait-mechanism.webp', alt: copy('Sketch of a scissor lift under a folding surface', 'Skitse af en sakselift under en foldet flade'), caption: copy('An early sketch of a possible mechanism for raising each form.', 'En tidlig skitse af en mekanisme, der kunne løfte hver form.') },
+      { src: 'assets/projects/water-portrait/water-portrait-overview.webp', alt: copy('App overview showing example water readings and the two display forms', 'Appens overblik med eksempeldata og de to former fra displayet'), caption: copy('The app overview shows exact litres for both supplies using example readings.', 'Appens overblik viser det præcise antal liter fra begge forsyninger med eksempeldata.') },
+      { src: 'assets/projects/water-portrait/water-portrait-history.webp', alt: copy('App history view with a bar chart of water use', 'Appens historik med et søjlediagram over vandforbruget'), caption: copy('The history view lets residents compare their use with an earlier week.', 'I historikken kan beboerne sammenligne deres forbrug med en tidligere uge.') },
+      { src: 'assets/projects/water-portrait/water-portrait-goal.webp', alt: copy('App screen for setting an optional weekly water goal', 'Skærmbillede fra appen, hvor man kan sætte et ugentligt mål for vandforbruget'), caption: copy('Households can set an optional goal for their combined weekly use.', 'Husstanden kan sætte et frivilligt mål for sit samlede vandforbrug.') },
     ],
-    intro: 'Water Portrait pairs a physical display with a companion app. Two folded forms rise as the household uses water and reset at the start of each week. The display gives a quick comparison, while the app shows exact litres, past readings and an optional goal.',
-    challenge: 'In Nye, treated rainwater and surface water are supplied separately for toilets and laundry. Residents can use both supplies without changing their routines, so the difference is easy to miss. I wanted people to be able to check their water use when it mattered to them.',
-    process: 'I visited Nye, spoke informally with residents and mapped how household routines connect to the water service. Those conversations helped me decide what the display should show at a glance and what belonged in the app. I sketched a possible lifting mechanism and prototyped the app views with example readings.',
-    outcome: 'The project produced a display concept, an app prototype and a plan for a household pilot. The pilot would compare the same app with and without the display to see how each setup changes when people check their water use. Water savings have yet to be measured.',
-    note: 'Individual project in Sustainable Interaction Design, 2026.',
+    intro: copy('Water Portrait pairs a physical display with a companion app. Two folded forms rise as the household uses water and reset at the start of each week. The display gives a quick comparison, while the app shows exact litres, past readings and an optional goal.', 'Water Portrait kombinerer et fysisk display med en app. To foldede former hæver sig, når husstanden bruger vand, og starter forfra hver uge. Displayet gør det let at sammenligne forbruget, mens appen viser det præcise antal liter, tidligere målinger og et valgfrit mål.'),
+    challenge: copy('In Nye, treated rainwater and surface water are supplied separately for toilets and laundry. Residents can use both supplies without changing their routines, so the difference is easy to miss. I wanted people to be able to check their water use when it mattered to them.', 'I Nye forsynes toiletter og vaskemaskiner separat med behandlet regnvand og overfladevand. Beboerne kan bruge begge vandforsyninger uden at ændre deres vaner, så forskellen er let at overse. Jeg ville gøre det muligt at tjekke vandforbruget, når det gav mening i hverdagen.'),
+    process: copy('I visited Nye, spoke informally with residents and mapped how household routines connect to the water service. Those conversations helped me decide what the display should show at a glance and what belonged in the app. I sketched a possible lifting mechanism and prototyped the app views with example readings.', 'Jeg besøgte Nye, talte uformelt med beboerne og kortlagde, hvordan husstandenes vaner hænger sammen med vandforsyningen. Samtalerne hjalp mig med at afgøre, hvad displayet skulle vise med et blik, og hvad der hørte til i appen. Jeg skitserede en mulig løftemekanisme og byggede en prototype af appens visninger med eksempeldata.'),
+    outcome: copy('The project produced a display concept, an app prototype and a plan for a household pilot. The pilot would compare the same app with and without the display to see how each setup changes when people check their water use. Water savings have yet to be measured.', 'Projektet resulterede i et displaykoncept, en app-prototype og en plan for et forsøg i husstande. Forsøget skulle sammenligne appen med og uden display for at se, om opsætningen ændrer, hvornår folk tjekker deres vandforbrug. Eventuelle vandbesparelser er endnu ikke målt.'),
+    note: copy('Individual project in Sustainable Interaction Design, 2026.', 'Individuelt projekt i bæredygtigt interaktionsdesign, 2026.'),
   },
 ];
 
 // PREVIOUS WORK — dine tidligere projekter.
 const previousProjects = [
   {
-    category: 'Bachelor project / Physical computing and interaction design',
-    cardCategory: 'Bachelor project',
-    summary: 'A handheld check-in system that helps university study groups talk about workload and how they are working together.',
+    category: copy('Bachelor project / Physical computing and interaction design', 'Bachelorprojekt / Fysisk computing og interaktionsdesign'),
+    cardCategory: copy('Bachelor project', 'Bachelorprojekt'),
+    summary: copy('A handheld check-in system that helps university study groups talk about workload and how they are working together.', 'Et håndholdt system, der hjælper studiegrupper med at tale om arbejdsbyrde og samarbejde.'),
     title: 'TeamaGotchi',
     videos: [
-      { src: 'assets/projects/teamagotchi/teamagotchi-web.mp4', title: 'TeamaGotchi prototype demo', portrait: true },
+      { src: 'assets/projects/teamagotchi/teamagotchi-web.mp4', title: copy('TeamaGotchi prototype demo', 'Demonstration af TeamaGotchi-prototypen'), portrait: true },
     ],
     image: 'assets/projects/teamagotchi/cover.webp',
-    imageCaption: 'One of the handheld TeamaGotchi check-in devices.',
-    imageAlt: 'TeamaGotchi bachelor project preview',
+    imageCaption: copy('One of the handheld TeamaGotchi check-in devices.', 'En af de håndholdte enheder, man bruger til at tjekke ind med TeamaGotchi.'),
+    imageAlt: copy('TeamaGotchi bachelor project preview', 'Bachelorprojektet TeamaGotchi'),
     gallery: [
       {
         src: 'assets/projects/teamagotchi/teamagotchi-handheld.jpg',
-        alt: 'Disassembled pink handheld with a rotary encoder, OLED screen, battery and ESP32 board',
-        caption: 'Inside a handheld check-in device. Figure 9 from the report.',
+        alt: copy('Disassembled pink handheld with a rotary encoder, OLED screen, battery and ESP32 board', 'Adskilt lyserød enhed med drejeknap, OLED-skærm, batteri og ESP32-kort'),
+        caption: copy('Inside a handheld check-in device. Figure 9 from the report.', 'Indmaden i en håndholdt enhed. Figur 9 fra rapporten.'),
       },
       {
         src: 'assets/projects/teamagotchi/teamagotchi-docking.jpg',
-        alt: 'Two people placing their handheld devices in the shared dock beneath a tablet',
-        caption: 'The shared hub waits until all three devices are docked. Figure 11 from the report.',
+        alt: copy('Two people placing their handheld devices in the shared dock beneath a tablet', 'To personer sætter deres enheder i den fælles dockingstation under en tablet'),
+        caption: copy('The shared hub waits until all three devices are docked. Figure 11 from the report.', 'Den fælles station venter, til alle tre enheder er sat i. Figur 11 fra rapporten.'),
       },
       {
         src: 'assets/projects/teamagotchi/teamagotchi-fabrication.jpg',
-        alt: 'Early mock-ups, 3D-printed parts and the assembled TeamaGotchi prototype',
-        caption: 'From early mock-ups to the assembled prototype. Figure 15 from the report.',
+        alt: copy('Early mock-ups, 3D-printed parts and the assembled TeamaGotchi prototype', 'Tidlige modeller, 3D-printede dele og den samlede TeamaGotchi-prototype'),
+        caption: copy('From early mock-ups to the assembled prototype. Figure 15 from the report.', 'Fra tidlige modeller til den samlede prototype. Figur 15 fra rapporten.'),
       },
     ],
     link: 'assets/projects/teamagotchi/bachelor-teamagotchi.pdf',
-    linkLabel: 'Read the full report (PDF) ↗',
-    intro: 'TeamaGotchi gives university study groups a moment to check in before they start working. Each person answers three questions privately on a handheld device. Once everyone docks their device, a shared screen shows combined feedback for the group to discuss.',
-    challenge: 'Uneven workload and unclear expectations can be hard to bring up in a study group. We wanted to give students a way to raise those issues together while keeping individual responses hidden.',
-    process: 'A student survey informed the design. I designed and fabricated the handheld devices, assembled the electronics, and helped shape the interaction on the devices. As a team, we built a working system with ESP32 handhelds, RFID docking detection, a Flask backend and a tablet interface. We compared ordinary group work, verbal check-ins and TeamaGotchi check-ins with six study groups.',
-    outcome: 'In the study, 16 of 18 participants agreed that the device made it easier to start a conversation about the group. The shared feedback gave them something concrete to discuss. The study also showed where to improve the prototype: explain why everyone needs to dock their device and make the hub feedback easier to read.',
-    note: 'Bachelor project, Aarhus University, 2026. Developed with Anton Emil Juhl and Lea Marie Nielsen.',
+    linkLabel: copy('Read the full report (PDF) ↗', 'Læs hele rapporten (PDF) ↗'),
+    intro: copy('TeamaGotchi gives university study groups a moment to check in before they start working. Each person answers three questions privately on a handheld device. Once everyone docks their device, a shared screen shows combined feedback for the group to discuss.', 'TeamaGotchi giver studiegrupper tid til at tjekke ind, før de går i gang. Hver person svarer på tre spørgsmål på sin egen håndholdte enhed. Når alle har sat deres enhed i den fælles station, viser en skærm de samlede svar som oplæg til en samtale.'),
+    challenge: copy('Uneven workload and unclear expectations can be hard to bring up in a study group. We wanted to give students a way to raise those issues together while keeping individual responses hidden.', 'Ujævn arbejdsbyrde og uklare forventninger kan være svære at tage op i en studiegruppe. Vi ville give de studerende en måde at tale om det sammen, hvor den enkeltes svar forbliver private.'),
+    process: copy('A student survey informed the design. I designed and fabricated the handheld devices, assembled the electronics, and helped shape the interaction on the devices. As a team, we built a working system with ESP32 handhelds, RFID docking detection, a Flask backend and a tablet interface. We compared ordinary group work, verbal check-ins and TeamaGotchi check-ins with six study groups.', 'Vi brugte en spørgeskemaundersøgelse blandt studerende som afsæt for designet. Jeg designede og fremstillede enhederne, samlede elektronikken og var med til at forme interaktionen. Sammen byggede vi et fungerende system med ESP32-enheder, RFID til at registrere enheder i stationen, en Flask-backend og en brugerflade til tablet. Vi sammenlignede almindeligt gruppearbejde, mundtlig indtjekning og indtjekning med TeamaGotchi i seks studiegrupper.'),
+    outcome: copy('In the study, 16 of 18 participants agreed that the device made it easier to start a conversation about the group. The shared feedback gave them something concrete to discuss. The study also showed where to improve the prototype: explain why everyone needs to dock their device and make the hub feedback easier to read.', 'I undersøgelsen var 16 ud af 18 deltagere enige i, at enheden gjorde det nemmere at starte en samtale om gruppen. De samlede svar gav dem noget konkret at tale om. Testen pegede også på to forbedringer: at forklare hvorfor alle skal sætte deres enhed i stationen, og at gøre de samlede svar lettere at læse.'),
+    note: copy('Bachelor project, Aarhus University, 2026. Developed with Anton Emil Juhl and Lea Marie Nielsen.', 'Bachelorprojekt, Aarhus Universitet, 2026. Udviklet med Anton Emil Juhl og Lea Marie Nielsen.'),
   },
   {
-    category: 'Shape-Changing Objects and Spaces',
-    summary: "A bathroom mirror that changes shape to hint that a roommate is waiting outside.",
-    title: 'Shape-Changing Mirror',
+    category: copy('Shape-Changing Objects and Spaces', 'Formskiftende objekter og rum'),
+    summary: copy("A bathroom mirror that changes shape to hint that a roommate is waiting outside.", 'Et badeværelsesspejl, der ændrer form for at antyde, at en bofælle venter udenfor.'),
+    title: copy('Shape-Changing Mirror', 'Spejl, der skifter form'),
     image: 'assets/projects/shape-changing-mirror/cover.webp',
     videos: [
-      { src: 'assets/projects/shape-changing-mirror/mirror-waiting.mp4', title: 'Waiting mode', caption: 'Waiting mode: subtle movement signals that someone is outside.', portrait: true },
-      { src: 'assets/projects/shape-changing-mirror/mirror-urgent.mp4', title: 'Urgent mode', caption: 'Urgent mode: stronger movement signals more urgency.', portrait: true },
+      { src: 'assets/projects/shape-changing-mirror/mirror-waiting.mp4', title: copy('Waiting mode', 'Ventetilstand'), caption: copy('Waiting mode: subtle movement signals that someone is outside.', 'Ventetilstand: En lille bevægelse signalerer, at nogen står udenfor.'), portrait: true },
+      { src: 'assets/projects/shape-changing-mirror/mirror-urgent.mp4', title: copy('Urgent mode', 'Hastetilstand'), caption: copy('Urgent mode: stronger movement signals more urgency.', 'Hastetilstand: Større bevægelser signalerer, at det haster mere.'), portrait: true },
     ],
-    imageCaption: 'The mirror distorts the reflection as its surface changes shape.',
+    imageCaption: copy('The mirror distorts the reflection as its surface changes shape.', 'Spejlbilledet forvrænges, når overfladen ændrer form.'),
     gallery: [
-      { src: 'assets/projects/shape-changing-mirror/mirror-actuators.jpg', alt: "Back of the mirror frame with hardware attached at the four corners", caption: "Behind the reflective surface, four servos can move independently." },
-      { src: 'assets/projects/shape-changing-mirror/mirror-controls.jpg', alt: "Browser control panel for tuning mirror movement", caption: "We used the control panel to adjust movement and timing during prototyping." },
+      { src: 'assets/projects/shape-changing-mirror/mirror-actuators.jpg', alt: copy("Back of the mirror frame with hardware attached at the four corners", 'Bagsiden af spejlrammen med elektronik og mekanik i de fire hjørner'), caption: copy("Behind the reflective surface, four servos can move independently.", 'Bag spejlfladen kan fire servomotorer bevæge sig uafhængigt af hinanden.') },
+      { src: 'assets/projects/shape-changing-mirror/mirror-controls.jpg', alt: copy("Browser control panel for tuning mirror movement", 'Kontrolpanel i browseren til at justere spejlets bevægelser'), caption: copy("We used the control panel to adjust movement and timing during prototyping.", 'Vi brugte kontrolpanelet til at justere bevægelse og timing under udviklingen.') },
     ],
-    imageAlt: "Prototype of the shape-changing bathroom mirror",
-    intro: "This mirror uses movement and reflected light to communicate that someone is waiting outside a shared bathroom. Small ripples suggest someone is nearby, while stronger movements signal more urgency.",
-    challenge: "Knocking on a bathroom door can feel intrusive, but it can also be awkward to wait without knowing when the room will be free. We wanted to make someone’s presence noticeable while respecting the privacy of the person inside.",
-    process: "We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. I helped build the working mirror, which uses a flexible reflective surface, four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.",
-    outcome: "In our prototype explorations, small rhythmic movements were often enough to make someone’s presence felt. Stronger deformations could feel more unsettling. The mirror received Prototype of the Year at the 2026 SOFA Awards at Aarhus University.",
-    note: "University group project with Anton Emil Juhl and Lea Marie R. Nielsen.",
+    imageAlt: copy("Prototype of the shape-changing bathroom mirror", 'Prototype af badeværelsesspejlet, der skifter form'),
+    intro: copy("This mirror uses movement and reflected light to communicate that someone is waiting outside a shared bathroom. Small ripples suggest someone is nearby, while stronger movements signal more urgency.", 'Spejlet bruger bevægelse og reflekteret lys til at vise, at nogen venter uden for et fælles badeværelse. Små bølger antyder, at nogen er i nærheden, mens større bevægelser signalerer, at det haster mere.'),
+    challenge: copy("Knocking on a bathroom door can feel intrusive, but it can also be awkward to wait without knowing when the room will be free. We wanted to make someone’s presence noticeable while respecting the privacy of the person inside.", 'Det kan føles påtrængende at banke på badeværelsesdøren, men det kan også være akavet at vente uden at vide, hvornår rummet bliver ledigt. Vi ville gøre opmærksom på den, der ventede, og samtidig respektere privatlivet for personen indenfor.'),
+    process: copy("We explored the door handle, floor mat and mirror before choosing the object people already look at during their bathroom routine. I helped build the working mirror, which uses a flexible reflective surface, four servos, hallway motion sensing and an LED strip. A browser-based control panel let us tune how far, how fast and in what rhythm the surface moved.", 'Vi undersøgte dørhåndtaget, gulvmåtten og spejlet og valgte den ting, folk alligevel kigger på, når de er på badeværelset. Jeg var med til at bygge det fungerende spejl med fleksibel spejlflade, fire servomotorer, bevægelsesregistrering i gangen og en LED-stribe. I et kontrolpanel i browseren kunne vi justere, hvor langt, hvor hurtigt og i hvilken rytme fladen bevægede sig.'),
+    outcome: copy("In our prototype explorations, small rhythmic movements were often enough to make someone’s presence felt. Stronger deformations could feel more unsettling. The mirror received Prototype of the Year at the 2026 SOFA Awards at Aarhus University.", 'I vores forsøg med prototypen var små rytmiske bevægelser ofte nok til at fornemme, at nogen var der. Større deformationer kunne virke mere forstyrrende. Spejlet vandt prisen Prototype of the Year ved SOFA Awards 2026 på Aarhus Universitet.'),
+    note: copy("University group project with Anton Emil Juhl and Lea Marie R. Nielsen.", 'Gruppeprojekt på universitetet med Anton Emil Juhl og Lea Marie R. Nielsen.'),
   },
   {
-    title: 'Graduation Poster 2026',
-    category: 'Graphic design / Aarhus University',
-    cardCategory: 'Poster design',
-    summary: 'A graduation poster for the 2026 IT Product Development master’s graduates at Aarhus University.',
+    title: copy('Graduation Poster 2026', 'Kandidatplakat 2026'),
+    category: copy('Graphic design / Aarhus University', 'Grafisk design / Aarhus Universitet'),
+    cardCategory: copy('Poster design', 'Plakatdesign'),
+    summary: copy('A graduation poster for the 2026 IT Product Development master’s graduates at Aarhus University.', 'En dimissionsplakat for kandidaterne i IT-produktudvikling fra Aarhus Universitet i 2026.'),
     image: 'assets/projects/graduation-poster/cover.webp',
     imageFit: 'contain',
-    imageAlt: 'Graduation poster with a shopping cart full of objects beneath a bird and a disco ball',
-    imageCaption: 'The finished poster for the IT Product Development MSc Class of 2026.',
-    intro: 'I worked with Pernille Lund and Lea Nielsen on the 2026 graduation poster for the IT Product Development master’s graduates at Aarhus University.',
-    challenge: 'We wanted the poster to bring back memories of studying together, from late nights debugging to the friendships that grew through shared projects.',
-    process: 'We built the composition around a shopping cart filled with objects. The details give graduates things to spot and connect to their own memories of the programme.',
-    outcome: 'Aarhus University published the finished design in its graduation poster archive.',
-    note: 'Designed by Mads Sommer, Pernille Lund and Lea Nielsen.',
+    imageAlt: copy('Graduation poster with a shopping cart full of objects beneath a bird and a disco ball', 'Dimissionsplakat med en indkøbsvogn fuld af genstande under en fugl og en diskokugle'),
+    imageCaption: copy('The finished poster for the IT Product Development MSc Class of 2026.', 'Den færdige plakat til kandidaterne i IT-produktudvikling i 2026.'),
+    intro: copy('I worked with Pernille Lund and Lea Nielsen on the 2026 graduation poster for the IT Product Development master’s graduates at Aarhus University.', 'Jeg lavede dimissionsplakaten for kandidaterne i IT-produktudvikling på Aarhus Universitet i 2026 sammen med Pernille Lund og Lea Nielsen.'),
+    challenge: copy('We wanted the poster to bring back memories of studying together, from late nights debugging to the friendships that grew through shared projects.', 'Vi ville lave en plakat, der vækker minder om studietiden, fra sene aftener med fejlfinding til de venskaber, der voksede frem gennem fælles projekter.'),
+    process: copy('We built the composition around a shopping cart filled with objects. The details give graduates things to spot and connect to their own memories of the programme.', 'Vi byggede kompositionen op omkring en indkøbsvogn fuld af genstande. Detaljerne giver kandidaterne noget at gå på opdagelse i og forbinde med deres egne minder fra studiet.'),
+    outcome: copy('Aarhus University published the finished design in its graduation poster archive.', 'Aarhus Universitet offentliggjorde den færdige plakat i sit arkiv over dimissionsplakater.'),
+    note: copy('Designed by Mads Sommer, Pernille Lund and Lea Nielsen.', 'Designet af Mads Sommer, Pernille Lund og Lea Nielsen.'),
     link: 'https://cs.au.dk/education/graduation/graduation-posters#c71315',
-    linkLabel: 'See the poster at Aarhus University ↗',
+    linkLabel: copy('See the poster at Aarhus University ↗', 'Se plakaten hos Aarhus Universitet ↗'),
   },
   {
-    category: 'Multimodal Interaction',
-    summary: "A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.",
-    title: "BrickBattle: A Multimodal Icebreaker for LEGO",
+    category: copy('Multimodal Interaction', 'Multimodal interaktion'),
+    summary: copy("A Battleship-inspired browser game with physical light and sound feedback for hybrid meetings.", 'Et browserspil inspireret af sænke slagskibe med fysisk lys og lyd til hybride møder.'),
+    title: copy("BrickBattle: A Multimodal Icebreaker for LEGO", 'BrickBattle: En multimodal icebreaker for LEGO'),
     videos: [
-      { src: 'assets/projects/brickbattle/brickbattle.mp4', title: 'BrickBattle prototype demo', withSound: true },
+      { src: 'assets/projects/brickbattle/brickbattle.mp4', title: copy('BrickBattle prototype demo', 'Demonstration af BrickBattle-prototypen'), withSound: true },
     ],
     image: 'assets/projects/brickbattle/cover.webp',
-    imageCaption: 'The BrickBattle prototype in its simulated hybrid test setup.',
+    imageCaption: copy('The BrickBattle prototype in its simulated hybrid test setup.', 'BrickBattle-prototypen i opstillingen til vores simulerede hybride møder.'),
     gallery: [
-      { src: 'assets/projects/brickbattle/brickbattle-hardware.jpg', alt: "Two brick-framed LED grids and two feedback towers connected to prototype electronics", caption: "The physical kits for the two players." },
-      { src: 'assets/projects/brickbattle/brickbattle-interface.jpg', alt: "Browser interface with two game grids", caption: "Players place bricks and choose a cell in the browser." },
+      { src: 'assets/projects/brickbattle/brickbattle-hardware.jpg', alt: copy("Two brick-framed LED grids and two feedback towers connected to prototype electronics", 'To LED-gitre med klodsrammer og to tårne tilsluttet prototypens elektronik'), caption: copy("The physical kits for the two players.", 'Det fysiske udstyr til de to spillere.') },
+      { src: 'assets/projects/brickbattle/brickbattle-interface.jpg', alt: copy("Browser interface with two game grids", 'Brugerflade i browseren med to spilleplader'), caption: copy("Players place bricks and choose a cell in the browser.", 'Spillerne placerer klodser og vælger et felt i browseren.') },
     ],
-    imageAlt: "BrickBattle prototype for hybrid meetings",
-    intro: "BrickBattle is a two-player icebreaker for hybrid meetings at The LEGO Group. Players place digital bricks and take turns guessing each other’s positions. They get feedback through matching LED boards, animated towers and sound.",
-    challenge: "When some people are in a meeting room and others join remotely, the people in the room pick up more social cues. We wanted to give both sides an active role and the same feedback during a short game before the meeting.",
-    process: "I built the browser interface, designed and 3D-printed the physical components, and programmed the Arduino controls for the LED grid and feedback tower. Anton developed the game backend and led the study questionnaires. We compared light, sound and combined feedback with 14 participants in a simulated hybrid setup.",
-    outcome: "Sound was particularly helpful for noticing game events. Combining sound and light gave participants the strongest overall experience in our study. We tested in a simulated setup, so the next step would be to try it in real hybrid meetings.",
-    note: "University group project with Anton Emil Juhl.",
+    imageAlt: copy("BrickBattle prototype for hybrid meetings", 'BrickBattle-prototype til hybride møder'),
+    intro: copy("BrickBattle is a two-player icebreaker for hybrid meetings at The LEGO Group. Players place digital bricks and take turns guessing each other’s positions. They get feedback through matching LED boards, animated towers and sound.", 'BrickBattle er et kort spil for to personer, udviklet til hybride møder hos LEGO Group. Spillerne placerer digitale klodser og skiftes til at gætte hinandens placeringer. De får feedback på hver deres LED-plade og via animerede tårne og lyd.'),
+    challenge: copy("When some people are in a meeting room and others join remotely, the people in the room pick up more social cues. We wanted to give both sides an active role and the same feedback during a short game before the meeting.", 'Når nogle sidder i mødelokalet, og andre deltager på afstand, opfanger deltagerne i rummet flere sociale signaler. Vi ville give begge sider en aktiv rolle og samme feedback i et kort spil før mødet.'),
+    process: copy("I built the browser interface, designed and 3D-printed the physical components, and programmed the Arduino controls for the LED grid and feedback tower. Anton developed the game backend and led the study questionnaires. We compared light, sound and combined feedback with 14 participants in a simulated hybrid setup.", 'Jeg byggede brugerfladen i browseren, designede og 3D-printede de fysiske dele og programmerede Arduino-styringen til LED-gitteret og tårnet. Anton udviklede spillets backend og stod for undersøgelsens spørgeskemaer. Vi sammenlignede lys, lyd og kombinationen af de to med 14 deltagere i en simuleret hybridopstilling.'),
+    outcome: copy("Sound was particularly helpful for noticing game events. Combining sound and light gave participants the strongest overall experience in our study. We tested in a simulated setup, so the next step would be to try it in real hybrid meetings.", 'Lyd hjalp især deltagerne med at opdage, hvad der skete i spillet. Kombinationen af lys og lyd gav den bedste samlede oplevelse i undersøgelsen. Vi testede i en simuleret opstilling, så næste skridt ville være at prøve spillet til rigtige hybride møder.'),
+    note: copy("University group project with Anton Emil Juhl.", 'Gruppeprojekt på universitetet med Anton Emil Juhl.'),
   },
   {
-    category: 'Design som Produkter, Services, Systemer og Oplevelser',
-    summary: "A series of hair dryer redesigns exploring different design movements and a repairable alternative.",
-    title: 'Designing a Hair Dryer for Different Time Periods',
+    category: copy('Design as Products, Services, Systems and Experiences', 'Design som Produkter, Services, Systemer og Oplevelser'),
+    summary: copy("A series of hair dryer redesigns exploring different design movements and a repairable alternative.", 'En række bud på en ny hårtørrer med afsæt i forskellige designretninger og et forslag, der kan repareres.'),
+    title: copy('Designing a Hair Dryer for Different Time Periods', 'Design af en hårtørrer gennem forskellige tidsperioder'),
     image: 'assets/projects/hair-dryer/cover.webp',
-    imageCaption: 'The Ulm School study shows variations on the same hair dryer concept.',
+    imageCaption: copy('The Ulm School study shows variations on the same hair dryer concept.', 'Studiet af Ulm-skolen viser variationer over det samme hårtørrerkoncept.'),
     gallery: [
-      { src: 'assets/projects/hair-dryer/dryer-bauhaus.jpg', alt: "Bauhaus-inspired hair dryer concept with geometric forms", caption: "Bauhaus study: reducing the dryer to simple geometric forms." },
-      { src: 'assets/projects/hair-dryer/dryer-post.webp', alt: "Postmodern hair dryer concept styled as a cigarette pack", caption: "Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes." },
-      { src: 'assets/projects/hair-dryer/dryer-eco-design.jpg', alt: "Eco-design proposal with a modular hair dryer and repair notes", caption: "Eco-design study: a dryer designed for repair and disassembly." },
+      { src: 'assets/projects/hair-dryer/dryer-bauhaus.jpg', alt: copy("Bauhaus-inspired hair dryer concept with geometric forms", 'Bauhaus-inspireret hårtørrer med geometriske former'), caption: copy("Bauhaus study: reducing the dryer to simple geometric forms.", 'Bauhaus-studie: Hårtørreren er kogt ned til simple geometriske former.') },
+      { src: 'assets/projects/hair-dryer/dryer-post.webp', alt: copy("Postmodern hair dryer concept styled as a cigarette pack", 'Postmoderne hårtørrer udformet som en cigaretpakke'), caption: copy("Postmodernism study: the hair dryer and its accessories are styled as a pack of cigarettes.", 'Postmodernisme: Hårtørreren og dens tilbehør er udformet som en pakke cigaretter.') },
+      { src: 'assets/projects/hair-dryer/dryer-eco-design.jpg', alt: copy("Eco-design proposal with a modular hair dryer and repair notes", 'Forslag til en modulær hårtørrer med noter om reparation'), caption: copy("Eco-design study: a dryer designed for repair and disassembly.", 'Økodesign: En hårtørrer, der er tænkt til at kunne repareres og skilles ad.') },
     ],
-    imageAlt: "Hair dryer concepts from the design course",
+    imageAlt: copy("Hair dryer concepts from the design course", 'Hårtørrerkoncepter fra designfaget'),
     link: 'assets/projects/hair-dryer/design-as.pdf',
-    linkLabel: 'Open project PDF ↗',
-    intro: "I used the hair dryer as a starting point for a series of design studies. Each one asked what would change if a different set of values shaped the same familiar appliance.",
-    challenge: "A hair dryer has practical constraints: it needs to sit comfortably in the hand, direct airflow, and handle heat safely. I wanted to explore how different approaches to form, materials and use could change the experience of that everyday object.",
-    process: "I worked through Arts & Crafts, Bauhaus, Streamline, the Ulm School and Postmodernism using mood boards, sketches and concept renderings. I also explored the appliance through service design and analyzed an existing low-cost dryer to see what made it difficult to repair and recycle.",
-    outcome: "The final portfolio shows how different design priorities change the same object. The eco-design proposal makes the trade-offs concrete: screwed construction, a washable filter and replaceable parts make the dryer easier to maintain and take apart.",
-    note: "Individual design coursework, 2025.",
+    linkLabel: copy('Open project PDF ↗', 'Åbn projektet som PDF ↗'),
+    intro: copy("I used the hair dryer as a starting point for a series of design studies. Each one asked what would change if a different set of values shaped the same familiar appliance.", 'Jeg brugte hårtørreren som udgangspunkt for en række designstudier. I hvert studie undersøgte jeg, hvordan det velkendte apparat ville ændre sig, hvis andre værdier styrede designet.'),
+    challenge: copy("A hair dryer has practical constraints: it needs to sit comfortably in the hand, direct airflow, and handle heat safely. I wanted to explore how different approaches to form, materials and use could change the experience of that everyday object.", 'En hårtørrer skal ligge godt i hånden, lede luften det rigtige sted hen og håndtere varme sikkert. Jeg ville undersøge, hvordan forskellige tilgange til form, materialer og brug ændrer oplevelsen af den samme hverdagsting.'),
+    process: copy("I worked through Arts & Crafts, Bauhaus, Streamline, the Ulm School and Postmodernism using mood boards, sketches and concept renderings. I also explored the appliance through service design and analyzed an existing low-cost dryer to see what made it difficult to repair and recycle.", 'Jeg undersøgte Arts & Crafts, Bauhaus, Streamline, Ulm-skolen og postmodernismen gennem moodboards, skitser og visualiseringer. Jeg så også på hårtørreren gennem servicedesign og analyserede en eksisterende billig model for at se, hvad der gjorde den svær at reparere og genanvende.'),
+    outcome: copy("The final portfolio shows how different design priorities change the same object. The eco-design proposal makes the trade-offs concrete: screwed construction, a washable filter and replaceable parts make the dryer easier to maintain and take apart.", 'Den færdige portfolio viser, hvordan forskellige designprioriteter ændrer den samme genstand. Økodesignet gør valgene konkrete: Skruer, et vaskbart filter og udskiftelige dele gør hårtørreren nemmere at vedligeholde og skille ad.'),
+    note: copy("Individual design coursework, 2025.", 'Individuel opgave i designfaget, 2025.'),
   },
   {
-    category: "Eksperimentel Systemudvikling",
-    summary: "A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.",
-    title: 'Designing an App for Vinstuen, Aarhus',
+    category: copy('Experimental Systems Development', 'Eksperimentel Systemudvikling'),
+    summary: copy("A web app prototype that brings reservations, messages and lost property into one place for an Aarhus bar.", 'En webapp-prototype, der samler reservationer, beskeder og glemte sager for en bar i Aarhus.'),
+    title: copy('Designing an App for Vinstuen, Aarhus', 'Design af en app til Vinstuen i Aarhus'),
     videos: [
-      { src: 'assets/projects/vinstuen/vinstuen.mp4?v=2', title: 'Vinstuen app walkthrough' },
+      { src: 'assets/projects/vinstuen/vinstuen.mp4?v=2', title: copy('Vinstuen app walkthrough', 'Gennemgang af Vinstuens app') },
     ],
     image: 'assets/projects/vinstuen/cover.webp',
-    imageCaption: 'A selection of screens from the Vinstuen app design.',
-    imageAlt: "A group of mobile screens from the Vinstuen app design",
+    imageCaption: copy('A selection of screens from the Vinstuen app design.', 'Udvalgte skærmbilleder fra Vinstuens appdesign.'),
+    imageAlt: copy("A group of mobile screens from the Vinstuen app design", 'Samling af mobilvisninger fra Vinstuens appdesign'),
     gallery: [
-      { src: 'assets/projects/vinstuen/vinstuen-research.jpg', alt: "Sticky notes grouped on a wall", caption: "We grouped observations and interview notes to identify common needs." },
-      { src: 'assets/projects/vinstuen/vinstuen-implementation.jpg', alt: "Pairs of mobile app screens comparing Figma with the implemented app", caption: "From Figma to Flask: login, home and bartender profile screens." },
-      { src: 'assets/projects/vinstuen/vinstuen-contact.jpg', alt: "Contact view with reservations, messages and lost-property items", caption: "The staff view brings common guest requests together." },
+      { src: 'assets/projects/vinstuen/vinstuen-research.jpg', alt: copy("Sticky notes grouped on a wall", 'Sedler grupperet på en væg'), caption: copy("We grouped observations and interview notes to identify common needs.", 'Vi grupperede observationer og interviewnoter for at finde fælles behov.') },
+      { src: 'assets/projects/vinstuen/vinstuen-implementation.jpg', alt: copy("Pairs of mobile app screens comparing Figma with the implemented app", 'Par af mobilvisninger, der sammenligner Figma med den færdige prototype'), caption: copy("From Figma to Flask: login, home and bartender profile screens.", 'Fra Figma til Flask: login, forside og bartenderprofil.') },
+      { src: 'assets/projects/vinstuen/vinstuen-contact.jpg', alt: copy("Contact view with reservations, messages and lost-property items", 'Kontaktvisning med reservationer, beskeder og glemte sager'), caption: copy("The staff view brings common guest requests together.", 'Medarbejdernes visning samler de mest almindelige henvendelser fra gæsterne.') },
     ],
-    intro: "We designed a web app for Vinstuen, a bar in Aarhus. It gives bartenders a way to manage reservations, messages and lost property, and gives guests access to bartender profiles and drinks.",
-    challenge: "Guest requests came through different channels, making them easy to lose track of between shifts. We wanted to give staff a shared overview while keeping the personal character of the bar.",
-    process: "We observed work at Vinstuen, interviewed staff and ran a Future Workshop with bartenders. We turned those insights into Figma wireframes, then built a working Flask and SQLite prototype with separate staff and guest views.",
-    outcome: "Four bartenders evaluated the prototype. They saw value in bringing reservations, messages and lost property together, and wanted to reply directly to lost-property reports. They liked the personal profiles, while the drinks leaderboard drew mixed reactions.",
-    note: "Experimental Systems Development group project, 2025. Developed with Anton Juhl, Marie Olesen and Pernille Lund.",
+    intro: copy("We designed a web app for Vinstuen, a bar in Aarhus. It gives bartenders a way to manage reservations, messages and lost property, and gives guests access to bartender profiles and drinks.", 'Vi designede en webapp til Vinstuen, en bar i Aarhus. Bartenderne kan håndtere reservationer, beskeder og glemte sager, mens gæsterne kan se bartenderprofiler og drinks.'),
+    challenge: copy("Guest requests came through different channels, making them easy to lose track of between shifts. We wanted to give staff a shared overview while keeping the personal character of the bar.", 'Gæsternes henvendelser kom ind ad flere kanaler, så det var let at miste overblikket mellem vagterne. Vi ville give personalet et fælles overblik og samtidig bevare barens personlige præg.'),
+    process: copy("We observed work at Vinstuen, interviewed staff and ran a Future Workshop with bartenders. We turned those insights into Figma wireframes, then built a working Flask and SQLite prototype with separate staff and guest views.", 'Vi observerede arbejdet på Vinstuen, interviewede personalet og lavede et fremtidsværksted med bartenderne. Vi omsatte deres input til skitser i Figma og byggede en fungerende prototype i Flask og SQLite med separate visninger til personale og gæster.'),
+    outcome: copy("Four bartenders evaluated the prototype. They saw value in bringing reservations, messages and lost property together, and wanted to reply directly to lost-property reports. They liked the personal profiles, while the drinks leaderboard drew mixed reactions.", 'Fire bartendere evaluerede prototypen. De kunne se værdien af at samle reservationer, beskeder og glemte sager og ville gerne kunne svare direkte på henvendelser om glemte sager. De kunne lide profilerne, mens ranglisten over drinks fik blandede reaktioner.'),
+    note: copy("Experimental Systems Development group project, 2025. Developed with Anton Juhl, Marie Olesen and Pernille Lund.", 'Gruppeprojekt i Eksperimentel Systemudvikling, 2025. Udviklet med Anton Juhl, Marie Olesen og Pernille Lund.'),
   },
   {
-    category: 'Physical Computing',
-    summary: "A physical code-breaking game where solving a four-color sequence unlocks a vault.",
-    title: "ColorVault: Designing and Building a Toy",
+    category: copy('Physical Computing', 'Fysisk computing'),
+    summary: copy("A physical code-breaking game where solving a four-color sequence unlocks a vault.", 'Et fysisk spil, hvor man skal knække en kode på fire farver for at åbne en boks.'),
+    title: copy("ColorVault: Designing and Building a Toy", 'ColorVault: Design og bygning af et stykke legetøj'),
     videos: [
-      { src: 'assets/projects/colorvault/colorvault-from-90s.mp4', title: 'ColorVault prototype demo', portrait: true },
+      { src: 'assets/projects/colorvault/colorvault-from-90s.mp4', title: copy('ColorVault prototype demo', 'Demonstration af ColorVault-prototypen'), portrait: true },
     ],
     image: 'assets/projects/colorvault/cover.webp',
-    imageCaption: "The ColorVault prototype with its display, vault door and colored blocks.",
-    imageAlt: "Two views of the completed ColorVault toy",
+    imageCaption: copy("The ColorVault prototype with its display, vault door and colored blocks.", 'ColorVault-prototypen med display, boksdør og farvede klodser.'),
+    imageAlt: copy("Two views of the completed ColorVault toy", 'Den færdige ColorVault-prototype set fra to vinkler'),
     gallery: [
-      { src: 'assets/projects/colorvault/colorvault-exploded.jpg', alt: "Exploded model of the ColorVault enclosure", caption: "The enclosure laid out as an exploded model." },
-      { src: 'assets/projects/colorvault/colorvault-door.jpg', alt: "Close-up of the vault door and decorative gears", caption: "A close-up of the vault door and gears." },
-      { src: 'assets/projects/colorvault/colorvault-blocks.jpg', alt: "Colored blocks arranged in the black input tray", caption: "Players arrange colored blocks to enter their guesses." },
+      { src: 'assets/projects/colorvault/colorvault-exploded.jpg', alt: copy("Exploded model of the ColorVault enclosure", 'Eksploderet model af ColorVaults kabinet'), caption: copy("The enclosure laid out as an exploded model.", 'Kabinettets enkelte dele vist i en eksploderet model.') },
+      { src: 'assets/projects/colorvault/colorvault-door.jpg', alt: copy("Close-up of the vault door and decorative gears", 'Nærbillede af boksdøren og de dekorative tandhjul'), caption: copy("A close-up of the vault door and gears.", 'Boksdøren og tandhjulene tæt på.') },
+      { src: 'assets/projects/colorvault/colorvault-blocks.jpg', alt: copy("Colored blocks arranged in the black input tray", 'Farvede klodser placeret i en sort bakke'), caption: copy("Players arrange colored blocks to enter their guesses.", 'Spillerne placerer farvede klodser i bakken for at indtaste deres gæt.') },
     ],
-    intro: "ColorVault is a puzzle toy for ages ten and up, inspired by Mastermind. Players place four colored blocks to guess a hidden sequence. The display reports how many colors are correct and how many are in the right positions. Solving the code unlocks the vault.",
-    challenge: "We wanted a physical toy that rewards reasoning and pattern recognition. Players needed enough feedback to make their next guess while still having a puzzle to solve.",
-    process: "I helped build the physical vault and turn the game rules into a working prototype with four color sensors, a display and a motorized lock. Two microcontrollers split the work of reading the blocks and controlling the game.",
-    outcome: "We built a working prototype that turns a correct guess into a physical reward: the vault opens. The project ended before testing with children, so the clarity of the interface and the reliability of the color readings were still open questions.",
-    note: "Physical Computing group project, 2024. Developed with Anton Juhl.",
+    intro: copy("ColorVault is a puzzle toy for ages ten and up, inspired by Mastermind. Players place four colored blocks to guess a hidden sequence. The display reports how many colors are correct and how many are in the right positions. Solving the code unlocks the vault.", 'ColorVault er et puslespil for børn fra ti år, inspireret af Mastermind. Man placerer fire farvede klodser for at gætte en skjult kombination. Displayet fortæller, hvor mange farver der er rigtige, og hvor mange der står på den rigtige plads. Når koden er knækket, åbner boksen.'),
+    challenge: copy("We wanted a physical toy that rewards reasoning and pattern recognition. Players needed enough feedback to make their next guess while still having a puzzle to solve.", 'Vi ville lave et fysisk stykke legetøj, der belønner logik og mønstergenkendelse. Spillerne skulle have nok feedback til at gætte igen og stadig have noget at regne ud.'),
+    process: copy("I helped build the physical vault and turn the game rules into a working prototype with four color sensors, a display and a motorized lock. Two microcontrollers split the work of reading the blocks and controlling the game.", 'Jeg var med til at bygge boksen og omsætte spillereglerne til en prototype med fire farvesensorer, et display og en motoriseret lås. To mikrocontrollere deler arbejdet med at aflæse klodserne og styre spillet.'),
+    outcome: copy("We built a working prototype that turns a correct guess into a physical reward: the vault opens. The project ended before testing with children, so the clarity of the interface and the reliability of the color readings were still open questions.", 'Vi byggede en fungerende prototype, hvor et rigtigt gæt giver en fysisk belønning: Boksen åbner. Projektet sluttede før test med børn, så vi manglede stadig at undersøge, hvor let spillet er at forstå, og hvor pålideligt det aflæser farverne.'),
+    note: copy("Physical Computing group project, 2024. Developed with Anton Juhl.", 'Gruppeprojekt i fysisk computing, 2024. Udviklet med Anton Juhl.'),
   },
   {
-    category: 'IT Produktdesignprojekt',
-    summary: "An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.",
-    title: 'GlazeMate: Organizing Ceramic Glazes',
+    category: copy('IT Product Design Project', 'IT Produktdesignprojekt'),
+    summary: copy("An RFID-enabled shelf that helps ceramicists find the right glaze and return buckets to the right spot.", 'En hylde med RFID, der hjælper keramikere med at finde den rigtige glasur og sætte spanden tilbage på plads.'),
+    title: copy('GlazeMate: Organizing Ceramic Glazes', 'GlazeMate: Orden i keramikglasurerne'),
     videos: [
-      { src: 'assets/projects/glazemate/glazemate-web.mp4', title: 'GlazeMate prototype demo', portrait: true },
+      { src: 'assets/projects/glazemate/glazemate-web.mp4', title: copy('GlazeMate prototype demo', 'Demonstration af GlazeMate-prototypen'), portrait: true },
     ],
     image: 'assets/projects/glazemate/cover.webp',
-    imageCaption: 'The GlazeMate system for organizing ceramic glazes.',
-    imageAlt: "Glaze buckets stored in the GlazeMate shelf prototype",
+    imageCaption: copy('The GlazeMate system for organizing ceramic glazes.', 'GlazeMate-systemet til at holde styr på glasurer.'),
+    imageAlt: copy("Glaze buckets stored in the GlazeMate shelf prototype", 'Glasurspande på GlazeMate-hylden'),
     gallery: [
-      { src: 'assets/projects/glazemate/glazemate-workshop.jpg', alt: "Shelves with many glaze containers in the ceramics workshop", caption: "The existing glaze storage at Uldum Højskole." },
-      { src: 'assets/projects/glazemate/glazemate-rfid.jpg', alt: "Close-up of the RFID reader hardware", caption: "The RFID reader checks which bucket has been returned." },
-      { src: 'assets/projects/glazemate/glazemate-interface.jpg', alt: "Website listing ceramic glaze options", caption: "Selecting a glaze on the website lights up its position on the shelf." },
+      { src: 'assets/projects/glazemate/glazemate-workshop.jpg', alt: copy("Shelves with many glaze containers in the ceramics workshop", 'Hylder med mange glasurbeholdere i keramikværkstedet'), caption: copy("The existing glaze storage at Uldum Højskole.", 'Den eksisterende opbevaring af glasurer på Uldum Højskole.') },
+      { src: 'assets/projects/glazemate/glazemate-rfid.jpg', alt: copy("Close-up of the RFID reader hardware", 'Nærbillede af RFID-læseren'), caption: copy("The RFID reader checks which bucket has been returned.", 'RFID-læseren genkender den spand, der er sat tilbage.') },
+      { src: 'assets/projects/glazemate/glazemate-interface.jpg', alt: copy("Website listing ceramic glaze options", 'Hjemmeside med et udvalg af keramikglasurer'), caption: copy("Selecting a glaze on the website lights up its position on the shelf.", 'Når man vælger en glasur på hjemmesiden, lyser dens plads på hylden op.') },
     ],
-    intro: "GlazeMate helps people find and return glaze buckets at a shared ceramics workshop. Pick a glaze on the website and its shelf position lights up. When you return it, green or red feedback tells you if it is in the right spot.",
-    challenge: "Students at Uldum Højskole spent time searching shelves for particular glazes, while teachers had to keep the shared storage organized. We wanted to make the right bucket and its place on the shelf easier to find.",
-    process: "We observed a ceramics class and interviewed students and the teacher. I helped build the working shelf prototype, which combines tagged buckets, RFID readers, ESP32 controllers and LEDs with a website for selecting glazes.",
-    outcome: "Two former ceramics students tried the prototype and found it fairly easy to use. They said they would have liked to have it in class. The next steps were to improve the website and find a cheaper hardware setup for a full workshop.",
-    note: "IT Product Design group project. Developed with Anton Juhl, Emma Jespersen and Lea Nielsen.",
+    intro: copy("GlazeMate helps people find and return glaze buckets at a shared ceramics workshop. Pick a glaze on the website and its shelf position lights up. When you return it, green or red feedback tells you if it is in the right spot.", 'GlazeMate hjælper brugerne i et fælles keramikværksted med at finde og sætte glasurspande tilbage. Når man vælger en glasur på hjemmesiden, lyser dens plads op på hylden. Når man sætter spanden tilbage, viser grønt eller rødt lys, om den står rigtigt.'),
+    challenge: copy("Students at Uldum Højskole spent time searching shelves for particular glazes, while teachers had to keep the shared storage organized. We wanted to make the right bucket and its place on the shelf easier to find.", 'Elever på Uldum Højskole brugte tid på at lede efter bestemte glasurer, mens underviserne skulle holde orden i den fælles opbevaring. Vi ville gøre det lettere at finde både spanden og dens plads på hylden.'),
+    process: copy("We observed a ceramics class and interviewed students and the teacher. I helped build the working shelf prototype, which combines tagged buckets, RFID readers, ESP32 controllers and LEDs with a website for selecting glazes.", 'Vi observerede keramikundervisningen og interviewede elever og underviseren. Jeg var med til at bygge en fungerende hylde med mærkede spande, RFID-læsere, ESP32-kort og lysdioder. Glasuren vælges på en hjemmeside.'),
+    outcome: copy("Two former ceramics students tried the prototype and found it fairly easy to use. They said they would have liked to have it in class. The next steps were to improve the website and find a cheaper hardware setup for a full workshop.", 'To tidligere keramikelever prøvede prototypen og syntes, at den var forholdsvis let at bruge. De ville gerne have haft den i undervisningen. Næste skridt var at forbedre hjemmesiden og finde en billigere løsning til et helt værksted.'),
+    note: copy("IT Product Design group project. Developed with Anton Juhl, Emma Jespersen and Lea Nielsen.", 'Gruppeprojekt i IT-produktdesign. Udviklet med Anton Juhl, Emma Jespersen og Lea Nielsen.'),
   },
   {
-    category: 'Grundlæggende IT-produktdesign',
-    summary: "A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.",
-    title: 'Study Lamp for LynFabrikken',
+    category: copy('Fundamentals of IT Product Design', 'Grundlæggende IT-produktdesign'),
+    summary: copy("A planter-shaped study lamp with a pull-leaf dimmer, inspired by LynFabrikken’s rooftop terrace.", 'En studielampe formet som en plantekasse med lysdæmper i et blad, inspireret af LynFabrikkens tagterrasse.'),
+    title: copy('Study Lamp for LynFabrikken', 'Studielampe til LynFabrikken'),
     videos: [
-      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp.mp4', title: 'LynFabrikken study lamp demo' },
+      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp.mp4', title: copy('LynFabrikken study lamp demo', 'Demonstration af studielampen til LynFabrikken') },
     ],
     image: 'assets/projects/lynfabrikken-lamp/cover.webp',
-    imageCaption: 'The study lamp prototype at LynFabrikken.',
-    imageAlt: "The suspended planter-shaped lamp with greenery and spotlights",
+    imageCaption: copy('The study lamp prototype at LynFabrikken.', 'Prototypen af studielampen hos LynFabrikken.'),
+    imageAlt: copy("The suspended planter-shaped lamp with greenery and spotlights", 'Den ophængte plantekasseformede lampe med planter og spots'),
     gallery: [
-      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp-process.jpg', alt: "Collage of observations, sketches and early tests of the leaf-shaped control", caption: "From observations at LynFabrikken to testing the leaf-shaped pull control." },
+      { src: 'assets/projects/lynfabrikken-lamp/lynfabrikken-lamp-process.jpg', alt: copy("Collage of observations, sketches and early tests of the leaf-shaped control", 'Collage med observationer, skitser og tidlige forsøg med det bladformede greb'), caption: copy("From observations at LynFabrikken to testing the leaf-shaped pull control.", 'Fra observationer hos LynFabrikken til forsøg med at trække i bladet.') },
     ],
-    intro: "We designed a study lamp for LynFabrikken, a café and study spot. The prototype brings the feel of its planted rooftop terrace indoors with three spotlights, greenery and a leaf-shaped pull control.",
-    challenge: "We wanted to add light for studying while keeping the relaxed atmosphere people liked about the café. The control also needed to make it clear that the leaf could be pulled.",
-    process: "We observed the space and interviewed two visitors. After grouping our observations and sketching alternatives, I helped build the planter-shaped lamp. A sliding potentiometer sits inside the foam leaf, and a downward-pointing wooden arrow shows how to move it.",
-    outcome: "We built the lamp with three adjustable spots and a string of lights for softer background lighting. One spotlight was unreliable, and the dimmer responded with a delay. A further iteration would make the brightness respond immediately and make the pull control clearer.",
-    note: "IT Product Design group project. Developed with Anton Juhl, Lea Nilsen and Victoria Divya Pilegaard Thomsen.",
+    intro: copy("We designed a study lamp for LynFabrikken, a café and study spot. The prototype brings the feel of its planted rooftop terrace indoors with three spotlights, greenery and a leaf-shaped pull control.", 'Vi designede en studielampe til LynFabrikken, en café og et sted at læse. Prototypen tager noget af stemningen fra den grønne tagterrasse med indenfor med tre spots, planter og et bladformet greb.'),
+    challenge: copy("We wanted to add light for studying while keeping the relaxed atmosphere people liked about the café. The control also needed to make it clear that the leaf could be pulled.", 'Vi ville give bedre lys til at læse og arbejde ved og samtidig bevare den afslappede stemning, som gæsterne satte pris på. Betjeningen skulle også gøre det tydeligt, at man kunne trække i bladet.'),
+    process: copy("We observed the space and interviewed two visitors. After grouping our observations and sketching alternatives, I helped build the planter-shaped lamp. A sliding potentiometer sits inside the foam leaf, and a downward-pointing wooden arrow shows how to move it.", 'Vi observerede stedet og interviewede to gæster. Efter at have grupperet observationerne og skitseret alternativer var jeg med til at bygge lampen. Inde i skumbladet sidder et skydepotentiometer, og en lille træpil viser, hvilken vej man skal trække.'),
+    outcome: copy("We built the lamp with three adjustable spots and a string of lights for softer background lighting. One spotlight was unreliable, and the dimmer responded with a delay. A further iteration would make the brightness respond immediately and make the pull control clearer.", 'Vi byggede lampen med tre justerbare spots og en lyskæde til blødere baggrundslys. Ét spot virkede ustabilt, og lysdæmperen reagerede med forsinkelse. I en ny version ville vi få lysstyrken til at reagere med det samme og gøre grebet tydeligere.'),
+    note: copy("IT Product Design group project. Developed with Anton Juhl, Lea Nilsen and Victoria Divya Pilegaard Thomsen.", 'Gruppeprojekt i IT-produktdesign. Udviklet med Anton Juhl, Lea Nilsen og Victoria Divya Pilegaard Thomsen.'),
   },
 ];
 
@@ -430,93 +435,6 @@ if (themeSwitch) {
 }
 
 const page = document.body.dataset.page;
-const pageTitle = { work: 'Portfolio', about: 'About', volunteer: 'Voluntary Work' };
-document.title = `${fullName} | ${pageTitle[page]}`;
-document.querySelector('meta[name="description"]').content =
-  page === 'about' ? site.about : page === 'volunteer' ? `Volunteer work by ${fullName}` : site.description;
-document.getElementById('location').textContent = site.location;
-document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} ${fullName}`;
-
-if (page === 'work') {
-  document.getElementById('name').prepend(`${site.firstName} `);
-  document.getElementById('last-name').textContent = site.lastName;
-  document.getElementById('intro-text').textContent = site.intro;
-
-  if (site.photo) {
-    const figure = document.getElementById('intro-photo');
-    const photo = document.createElement('img');
-    photo.src = site.photo;
-    photo.alt = site.photoAlt;
-    figure.append(photo);
-    makePhotoZoomable(photo);
-    figure.hidden = false;
-  }
-}
-
-if (page === 'about') {
-  document.getElementById('about-text').textContent = site.about;
-  document.getElementById('about-making').textContent = site.aboutMaking;
-  document.getElementById('about-community').textContent = site.aboutCommunity;
-  const aboutPhotos = document.getElementById('about-photos');
-  for (const { src, alt } of [
-    { src: site.photo, alt: site.photoAlt },
-    { src: site.aboutPhoto, alt: site.aboutPhotoAlt },
-  ]) {
-    if (!src) continue;
-    const figure = document.createElement('figure');
-    figure.className = 'intro-photo';
-    const photo = document.createElement('img');
-    photo.src = src;
-    photo.alt = alt;
-    figure.append(photo);
-    makePhotoZoomable(photo);
-    aboutPhotos.append(figure);
-  }
-  aboutPhotos.hidden = !aboutPhotos.childElementCount;
-
-  const contacts = document.getElementById('contact-links');
-  const contactLinks = [
-    { title: 'Email', label: site.email, href: site.email && `mailto:${site.email}`, placeholder: 'name@example.com', copy: true },
-    { title: 'Phone', label: site.phone, href: site.phone && `tel:${site.phone.replaceAll(' ', '')}`, placeholder: '+45 12 34 56 78', copy: true },
-    { title: 'LinkedIn', label: 'View profile ↗', href: site.linkedin, placeholder: 'Profile link coming soon' },
-    { title: 'CV', label: 'Read my CV ↗', href: site.cv, placeholder: 'CV coming soon' },
-  ];
-
-  for (const contact of contactLinks) {
-    const item = document.createElement('div');
-    const title = document.createElement('dt');
-    title.textContent = contact.title;
-    const value = document.createElement('dd');
-    if (contact.href) {
-      const link = document.createElement('a');
-      link.href = contact.href;
-      link.textContent = contact.label;
-      value.append(link);
-      if (contact.copy) {
-        const button = document.createElement('button');
-        const status = document.getElementById('contact-copy-status');
-        button.type = 'button';
-        button.className = 'contact-copy';
-        button.title = `Copy ${contact.title.toLowerCase()}`;
-        button.setAttribute('aria-label', button.title);
-        button.addEventListener('click', async () => {
-          status.textContent = '';
-          try {
-            await navigator.clipboard.writeText(contact.label);
-            status.textContent = `${contact.title} copied.`;
-          } catch {
-            status.textContent = 'Could not copy. You can select and copy the text manually.';
-          }
-        });
-        value.append(button);
-      }
-    } else {
-      value.textContent = contact.placeholder;
-    }
-    item.append(title, value);
-    contacts.append(item);
-  }
-}
 
 if (site.favicon) {
   const icon = document.createElement('link');
@@ -526,6 +444,9 @@ if (site.favicon) {
 }
 
 const placeholderImage = 'assets/site/project-placeholder.svg';
+function placeholderSource() {
+  return `${placeholderImage}#${language}`;
+}
 // Work og Voluntary Work deler kortskabelon og casevindue.
 if (page === 'work' || page === 'volunteer') {
   document.body.insertAdjacentHTML('beforeend', `
@@ -542,7 +463,7 @@ if (page === 'work' || page === 'volunteer') {
 
   <dialog class="case-dialog" id="caseDialog" aria-labelledby="caseTitle">
     <div class="dialog-head">
-      <button type="button" id="closeDialog" autofocus>Close <span aria-hidden="true">×</span></button>
+      <button type="button" id="closeDialog" autofocus><span id="case-close-label"></span> <span aria-hidden="true">×</span></button>
     </div>
     <div id="caseBody"></div>
   </dialog>`);
@@ -556,7 +477,7 @@ let opener = null;
 
 function setProjectImage(image, project) {
   const firstPhoto = project.gallery?.[0];
-  image.src = project.image || firstPhoto?.src || placeholderImage;
+  image.src = project.image || firstPhoto?.src || placeholderSource();
   image.alt = (project.image ? project.imageAlt : firstPhoto?.alt) || '';
 }
 
@@ -577,6 +498,7 @@ function annotatePhoto(image, arrow, fit) {
 }
 
 function renderProjects(projects, grid, eagerCount = 0) {
+  grid.replaceChildren();
   for (const [index, project] of projects.entries()) {
     const card = cardTemplate.content.cloneNode(true);
     const image = card.querySelector('img');
@@ -611,7 +533,7 @@ function renderGallery(gallery, project) {
     frame.className = 'case-polaroid';
 
     const image = document.createElement('img');
-    image.src = photo.src;
+    image.src = photo.src === placeholderImage ? placeholderSource() : photo.src;
     image.alt = photo.alt || '';
     image.loading = shown.size === 1 ? 'eager' : 'lazy';
     image.decoding = 'async';
@@ -641,7 +563,7 @@ function renderProjectVideos(section, videos) {
     video.defaultMuted = !clip.withSound;
     video.preload = 'none';
     video.src = clip.src;
-    video.setAttribute('aria-label', clip.title || 'Project video');
+    video.setAttribute('aria-label', clip.title || text(ui.video));
     if (clip.poster) video.poster = clip.poster;
 
     if (clip.captions) {
@@ -649,7 +571,7 @@ function renderProjectVideos(section, videos) {
       track.kind = 'captions';
       track.src = clip.captions;
       track.srclang = clip.captionsLang || 'en';
-      track.label = clip.captionsLabel || 'Captions';
+      track.label = clip.captionsLabel || text(ui.captions);
       video.append(track);
     }
 
@@ -686,11 +608,11 @@ function openProject(project, button) {
       <h2 id="caseTitle"></h2>
       <p class="case-intro"></p>
       <div class="case-gallery"></div>
-      ${project.videos?.length ? '<section class="case-videos" aria-label="Project videos"><h3>Video</h3><div class="case-video-grid"></div></section>' : ''}
+      ${project.videos?.length ? '<section class="case-videos" aria-label="${text(ui.videos)}"><h3>Video</h3><div class="case-video-grid"></div></section>' : ''}
       ${page === 'work' ? `<div class="case-columns">
-        <div><h3>Challenge</h3><p class="case-challenge"></p></div>
-        <div><h3>Process</h3><p class="case-process"></p></div>
-        <div><h3>Outcome</h3><p class="case-outcome"></p></div>
+        <div><h3>${text(ui.challenge)}</h3><p class="case-challenge"></p></div>
+        <div><h3>${text(ui.process)}</h3><p class="case-process"></p></div>
+        <div><h3>${text(ui.outcome)}</h3><p class="case-outcome"></p></div>
       </div>` : ''}
     </div>`;
 
@@ -712,7 +634,7 @@ function openProject(project, button) {
     link.href = project.link;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = project.linkLabel || 'Open live project ↗';
+    link.textContent = project.linkLabel || text(ui.openProject);
     content.append(link);
   }
 
@@ -729,19 +651,6 @@ function openProject(project, button) {
   if (project.videos?.length) observeCaseVideos();
 }
 
-if (page === 'work') {
-  renderProjects(currentProjects, document.getElementById('current-projects'), 3);
-  renderProjects(previousProjects, document.getElementById('previous-projects'));
-} else if (page === 'volunteer') {
-  const awardButton = document.getElementById('award-title');
-  awardButton.textContent = volunteerAward.title;
-  awardButton.addEventListener('click', () => openProject(volunteerAward, awardButton));
-  document.getElementById('award-event').textContent = volunteerAward.category;
-  const awardImage = document.getElementById('award-image');
-  awardImage.src = volunteerAward.image;
-  awardImage.alt = volunteerAward.imageAlt;
-  renderProjects(volunteerRoles, document.getElementById('volunteer-roles'), 2);
-}
 
 if (dialog) {
   closeButton.addEventListener('click', () => dialog.close());
@@ -764,10 +673,9 @@ if (dialog) {
 // Én billedviser deles af forsiden, About Me og alle åbne cases.
 const photoViewer = document.createElement('dialog');
 photoViewer.className = 'photo-viewer';
-photoViewer.setAttribute('aria-label', 'Enlarged photo');
 photoViewer.innerHTML = `
-  <button class="photo-viewer-close" type="button" aria-label="Close photo" autofocus>×</button>
-  <button class="photo-viewer-image" type="button" aria-label="Close enlarged photo"><img alt=""></button>`;
+  <button class="photo-viewer-close" type="button" autofocus>×</button>
+  <button class="photo-viewer-image" type="button"><img alt=""></button>`;
 document.body.append(photoViewer);
 const enlargedPhoto = photoViewer.querySelector('img');
 let photoOpener = null;
@@ -778,7 +686,7 @@ function makePhotoZoomable(image, label) {
   button.type = 'button';
   button.className = 'photo-zoom';
   button.setAttribute('aria-haspopup', 'dialog');
-  button.setAttribute('aria-label', `Enlarge photo: ${label || image.alt || 'Portfolio photo'}`);
+  button.setAttribute('aria-label', `${text(ui.enlarge)}: ${label || image.alt || text(ui.portfolioPhoto)}`);
   preview.replaceWith(button);
   button.append(preview);
   button.addEventListener('click', () => {
@@ -935,3 +843,200 @@ document.addEventListener('pointermove', event => {
 document.documentElement.addEventListener('pointerleave', clearTitleSpotlight);
 window.addEventListener('blur', clearTitleSpotlight);
 dialog?.addEventListener('close', clearTitleSpotlight);
+
+// Sprog til menuer, knapper og andre tekster, som genbruges på tværs af sider.
+const ui = {
+  skip: copy('Skip to content', 'Gå til indhold'),
+  workNav: copy('My Work', 'Mine projekter'),
+  volunteerNav: copy('Voluntary Work', 'Frivilligt arbejde'),
+  aboutNav: copy('About Me', 'Om mig'),
+  darkMode: copy('Dark mode', 'Mørk tilstand'),
+  back: copy('Back to top ↑', 'Til toppen ↑'),
+  current: copy('Current', 'Aktuelle'),
+  previous: copy('Previous', 'Tidligere'),
+  projects: copy('Projects', 'projekter'),
+  aboutFirst: copy('About', 'Om'),
+  aboutLast: copy('Me', 'mig'),
+  volunteerFirst: copy('Voluntary', 'Frivilligt'),
+  volunteerLast: copy('Work', 'arbejde'),
+  making: copy('How I work', 'Sådan arbejder jeg'),
+  community: copy('Beyond the workshop', 'Uden for værkstedet'),
+  workLink: copy('See my projects ↗', 'Se mine projekter ↗'),
+  volunteerLink: copy('See my voluntary work ↗', 'Se mit frivillige arbejde ↗'),
+  contact: copy('Contact', 'Kontakt'),
+  nav: copy('Main navigation', 'Hovedmenu'),
+  language: copy('Language: English. Switch to Danish', 'Sprog: Dansk. Skift til engelsk'),
+  close: copy('Close', 'Luk'),
+  videos: copy('Project videos', 'Projektvideoer'),
+  video: copy('Project video', 'Projektvideo'),
+  captions: copy('Captions', 'Undertekster'),
+  challenge: copy('Challenge', 'Udfordring'),
+  process: copy('Process', 'Proces'),
+  outcome: copy('Outcome', 'Resultat'),
+  openProject: copy('Open live project ↗', 'Åbn projektet ↗'),
+  enlarged: copy('Enlarged photo', 'Forstørret billede'),
+  closePhoto: copy('Close photo', 'Luk billede'),
+  closeEnlarged: copy('Close enlarged photo', 'Luk forstørret billede'),
+  enlarge: copy('Enlarge photo', 'Forstør billede'),
+  portfolioPhoto: copy('Portfolio photo', 'Billede fra portfolio'),
+};
+
+const pageTitle = { work: 'Portfolio', about: copy('About', 'Om mig'), volunteer: ui.volunteerNav };
+const languageButton = document.getElementById('language-switch');
+let language = 'en';
+try {
+  if (localStorage.getItem('portfolio-language') === 'da') language = 'da';
+} catch {
+  // Sprogskift fungerer også uden adgang til browserens lager.
+}
+
+function text(value) {
+  return typeof value === 'string' ? value : value[language];
+}
+
+function translateContent(value) {
+  if (!value || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(translateContent);
+  if ('en' in value && 'da' in value) return text(value);
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateContent(item)]));
+}
+
+function renderLanguage() {
+  document.documentElement.lang = language;
+  languageButton.setAttribute('aria-label', text(ui.language));
+  languageButton.title = text(ui.language);
+  document.getElementById('language-code').textContent = language.toUpperCase();
+  for (const element of document.querySelectorAll('[data-copy]')) {
+    element.textContent = text(ui[element.dataset.copy]);
+  }
+  document.querySelector('.site-header nav').setAttribute('aria-label', text(ui.nav));
+  if (closeButton) document.getElementById('case-close-label').textContent = text(ui.close);
+  photoViewer.setAttribute('aria-label', text(ui.enlarged));
+  photoViewer.querySelector('.photo-viewer-close').setAttribute('aria-label', text(ui.closePhoto));
+  photoViewer.querySelector('.photo-viewer-image').setAttribute('aria-label', text(ui.closeEnlarged));
+
+  const profile = translateContent(site);
+  document.title = `${fullName} | ${text(pageTitle[page])}`;
+  document.querySelector('meta[name="description"]').content =
+    page === 'about' ? profile.about : page === 'volunteer' ? text(copy(`Volunteer work by ${fullName}`, `Frivilligt arbejde af ${fullName}`)) : profile.description;
+  document.getElementById('location').textContent = profile.location;
+  document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} ${fullName}`;
+
+  if (page === 'work') {
+    document.getElementById('intro-text').textContent = profile.intro;
+
+    if (profile.photo) {
+      const figure = document.getElementById('intro-photo');
+      const photo = document.createElement('img');
+      photo.src = profile.photo;
+      photo.alt = profile.photoAlt;
+      figure.replaceChildren(photo);
+      makePhotoZoomable(photo);
+      figure.hidden = false;
+    }
+  }
+
+  if (page === 'about') {
+    document.getElementById('about-text').textContent = profile.about;
+    document.getElementById('about-making').textContent = profile.aboutMaking;
+    document.getElementById('about-community').textContent = profile.aboutCommunity;
+    const aboutPhotos = document.getElementById('about-photos');
+    aboutPhotos.replaceChildren();
+    for (const { src, alt } of [
+      { src: profile.photo, alt: profile.photoAlt },
+      { src: profile.aboutPhoto, alt: profile.aboutPhotoAlt },
+    ]) {
+      if (!src) continue;
+      const figure = document.createElement('figure');
+      figure.className = 'intro-photo';
+      const photo = document.createElement('img');
+      photo.src = src;
+      photo.alt = alt;
+      figure.append(photo);
+      makePhotoZoomable(photo);
+      aboutPhotos.append(figure);
+    }
+    aboutPhotos.hidden = !aboutPhotos.childElementCount;
+
+    const contacts = document.getElementById('contact-links');
+    contacts.replaceChildren();
+    document.getElementById('contact-copy-status').textContent = '';
+    const contactLinks = [
+      { title: text(copy('Email', 'E-mail')), label: profile.email, href: profile.email && `mailto:${profile.email}`, placeholder: 'name@example.com', copy: true },
+      { title: text(copy('Phone', 'Telefon')), label: profile.phone, href: profile.phone && `tel:${profile.phone.replaceAll(' ', '')}`, placeholder: '+45 12 34 56 78', copy: true },
+      { title: 'LinkedIn', label: text(copy('View profile ↗', 'Se profil ↗')), href: profile.linkedin, placeholder: text(copy('Profile link coming soon', 'Link til profil kommer snart')) },
+      { title: 'CV', label: text(copy('Read my CV ↗', 'Læs mit CV ↗')), href: profile.cv, placeholder: text(copy('CV coming soon', 'CV kommer snart')) },
+    ];
+
+    for (const contact of contactLinks) {
+      const item = document.createElement('div');
+      const title = document.createElement('dt');
+      title.textContent = contact.title;
+      const value = document.createElement('dd');
+      if (contact.href) {
+        const link = document.createElement('a');
+        link.href = contact.href;
+        link.textContent = contact.label;
+        value.append(link);
+        if (contact.copy) {
+          const button = document.createElement('button');
+          const status = document.getElementById('contact-copy-status');
+          button.type = 'button';
+          button.className = 'contact-copy';
+          button.title = text(copy(`Copy ${contact.title.toLowerCase()}`, `Kopiér ${contact.title.toLowerCase()}`));
+          button.setAttribute('aria-label', button.title);
+          button.addEventListener('click', async () => {
+            status.textContent = '';
+            try {
+              await navigator.clipboard.writeText(contact.label);
+              status.textContent = text(copy(`${contact.title} copied.`, `${contact.title} kopieret.`));
+            } catch {
+              status.textContent = text(copy('Could not copy. You can select and copy the text manually.', 'Kunne ikke kopiere. Du kan markere og kopiere teksten manuelt.'));
+            }
+          });
+          value.append(button);
+        }
+      } else {
+        value.textContent = contact.placeholder;
+      }
+      item.append(title, value);
+      contacts.append(item);
+    }
+  }
+
+  if (page === 'work') {
+    renderProjects(translateContent(currentProjects), document.getElementById('current-projects'), 3);
+    renderProjects(translateContent(previousProjects), document.getElementById('previous-projects'));
+  } else if (page === 'volunteer') {
+    const award = translateContent(volunteerAward);
+    const awardButton = document.getElementById('award-title');
+    awardButton.textContent = award.title;
+    document.getElementById('award-event').textContent = award.category;
+    const awardImage = document.getElementById('award-image');
+    awardImage.src = award.image;
+    awardImage.alt = award.imageAlt;
+    renderProjects(translateContent(volunteerRoles), document.getElementById('volunteer-roles'), 2);
+  }
+}
+
+if (page === 'work') {
+  document.getElementById('name').prepend(`${site.firstName} `);
+  document.getElementById('last-name').textContent = site.lastName;
+} else if (page === 'volunteer') {
+  const awardButton = document.getElementById('award-title');
+  awardButton.addEventListener('click', () => openProject(translateContent(volunteerAward), awardButton));
+}
+
+renderLanguage();
+languageButton.hidden = false;
+languageButton.addEventListener('click', () => {
+  language = language === 'da' ? 'en' : 'da';
+  try {
+    localStorage.setItem('portfolio-language', language);
+  } catch {
+    // Sproget gælder stadig på den åbne side.
+  }
+  clearPointerTrail();
+  clearTitleSpotlight();
+  renderLanguage();
+});
